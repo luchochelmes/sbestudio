@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#F3EBDD;color:#2B1A17;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#5C1A26;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#2B1A17}
+::selection{background:#5C1A26;color:#F3EBDD}
+::placeholder{color:#CDB7A8}
+@keyframes skelOut{to{opacity:0}}
+@keyframes skel{0%{background-position:150% 0}100%{background-position:-50% 0}}
+[data-card] [data-zoom]{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+[data-card]:hover [data-zoom]{transform:scale(1.045)}
+[data-line]{background-size:0% 1px;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+[data-card]:hover [data-line],[data-row]:hover [data-line]{background-size:100% 1px}
+[data-arrow]{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+[data-card]:hover [data-arrow],[data-btn]:hover [data-arrow],[data-row]:hover [data-arrow]{transform:translateX(6px)}
+[data-rowtitle]{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+[data-row]:hover [data-rowtitle]{transform:translateX(14px)}
+@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}}
+
+/* ---- Modo comentarios ---- */
+body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
+#sb-comment-toggle{position:fixed;right:20px;bottom:20px;z-index:9000;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border:0;border-radius:24px;background:#5C1A26;color:#F3EBDD;font:600 14px/1 'Hanken Grotesk',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(43,26,23,.3);transition:background .25s,transform .15s}
+#sb-comment-toggle:hover{background:#44121C}
+#sb-comment-toggle:active{transform:scale(.96)}
+#sb-comment-toggle.sb-active{background:#2B1A17}
+#sb-comment-panel-toggle{position:fixed;right:20px;bottom:76px;z-index:9000;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid rgba(92,26,38,.3);border-radius:20px;background:#F3EBDD;color:#5C1A26;font:600 13px/1 'Hanken Grotesk',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(43,26,23,.18)}
+#sb-comment-panel-toggle:hover{background:#E6D9C4}
+#sb-hover-box{position:fixed;z-index:8990;pointer-events:none;border:2px solid #c96442;background:rgba(201,100,66,.12);border-radius:4px;display:none;transition:left .05s linear,top .05s linear,width .05s linear,height .05s linear}
+#sb-comment-pins{position:absolute;top:0;left:0;width:1px;height:1px;z-index:8995;pointer-events:none}
+.sb-pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#c96442;color:#fff;font:700 12px/26px 'Hanken Grotesk',sans-serif;text-align:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.35);border:2px solid #fff}
+.sb-pin.sb-resolved{background:#7a8a6a}
+#sb-comment-form{position:fixed;z-index:9010;width:300px;max-width:88vw;background:#fff;color:#2B1A17;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:16px;display:none;font-family:'Hanken Grotesk',sans-serif}
+#sb-comment-form textarea{width:100%;min-height:80px;padding:10px;border-radius:6px;border:1px solid #CDB7A8;font:14px/1.5 'Hanken Grotesk',sans-serif;resize:vertical;box-sizing:border-box}
+#sb-comment-form .sb-meta{font-size:12px;color:#6B4A45;margin-bottom:8px}
+#sb-comment-form .sb-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+#sb-comment-form button{border:0;border-radius:6px;padding:8px 14px;font:600 13px/1 'Hanken Grotesk',sans-serif;cursor:pointer}
+#sb-comment-form .sb-save{background:#5C1A26;color:#F3EBDD}
+#sb-comment-form .sb-save:hover{background:#44121C}
+#sb-comment-form .sb-cancel{background:transparent;color:#6B4A45}
+#sb-comment-panel{position:fixed;top:0;right:0;height:100%;width:360px;max-width:92vw;background:#F3EBDD;color:#2B1A17;z-index:9005;box-shadow:-8px 0 30px rgba(0,0,0,.25);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+#sb-comment-panel.sb-open{transform:translateX(0)}
+#sb-comment-panel .sb-panel-head{padding:20px 20px 12px;border-bottom:1px solid rgba(92,26,38,.2);display:flex;align-items:center;justify-content:space-between}
+#sb-comment-panel .sb-panel-head h2{margin:0;font-family:Gloock,serif;font-size:22px;color:#5C1A26}
+#sb-comment-panel .sb-close{all:unset;cursor:pointer;font-size:20px;color:#5C1A26;padding:4px}
+#sb-comment-panel .sb-list{flex:1;overflow-y:auto;padding:12px 16px}
+#sb-comment-panel .sb-empty{color:#6B4A45;font-size:14px;padding:20px 4px}
+#sb-comment-panel .sb-item{background:#fff;border-radius:8px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#sb-comment-panel .sb-item.sb-resolved{opacity:.55}
+#sb-comment-panel .sb-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5C1A26;background:#E6D9C4;border-radius:4px;padding:2px 6px;margin-bottom:6px}
+#sb-comment-panel .sb-snippet{font-size:12px;color:#6B4A45;font-style:italic;margin:0 0 6px}
+#sb-comment-panel .sb-text{font-size:14px;line-height:1.5;margin:0 0 8px;white-space:pre-wrap}
+#sb-comment-panel .sb-item-actions{display:flex;gap:10px;font-size:12px}
+#sb-comment-panel .sb-item-actions button{all:unset;cursor:pointer;color:#5C1A26;font-weight:600}
+#sb-comment-panel .sb-item-actions button:hover{text-decoration:underline}
+#sb-comment-panel .sb-panel-foot{padding:12px 16px;border-top:1px solid rgba(92,26,38,.2);display:flex;gap:10px}
+#sb-comment-panel .sb-panel-foot button{flex:1;border:1px solid rgba(92,26,38,.3);background:transparent;color:#5C1A26;border-radius:6px;padding:9px 0;font:600 12px/1 'Hanken Grotesk',sans-serif;cursor:pointer}
+#sb-comment-panel .sb-panel-foot button:hover{background:#E6D9C4}
+#sb-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);z-index:9020;background:#2B1A17;color:#F3EBDD;padding:10px 18px;border-radius:20px;font:600 13px/1 'Hanken Grotesk',sans-serif;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+#sb-toast.sb-show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</helmet>
+
+<nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:50;height:72px;background:rgba(243,235,221,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s">
+  <div style="max-width:1440px;height:100%;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <button onClick="{{ goHome }}" style="all:unset;cursor:pointer;display:flex;align-items:baseline;gap:12px">
+      <span style="font-family:Gloock,serif;font-size:30px;line-height:1;color:#5C1A26;letter-spacing:-.01em">SB</span>
+      <span data-hide-sm="" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6B4A45">Diseño de interiores</span>
+    </button>
+    <div style="display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)">
+      <div data-hide-sm="" style="display:flex;gap:clamp(16px,2.4vw,32px);font-size:15px">
+        <button onClick="{{ toProjects }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#5C1A26">Proyectos</button>
+        <button onClick="{{ toStudio }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#5C1A26">Estudio</button>
+        <button onClick="{{ toProcess }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#5C1A26">Proceso</button>
+      </div>
+      <button data-btn="" onClick="{{ toContact }}" style="display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:0;border-radius:6px;background:#5C1A26;color:#F3EBDD;font:500 15px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .3s,transform .2s" style-hover="background:#44121C" style-active="transform:scale(.97)">Reservar consulta <span data-arrow="">→</span></button>
+    </div>
+  </div>
+</nav>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<main>
+  <section ref="{{ heroRef }}" data-screen-label="Hero" style="position:relative;height:280vh">
+    <div style="position:sticky;top:0;height:100vh;overflow:hidden">
+      <div ref="{{ headRef }}" style="position:absolute;left:0;right:0;top:calc(72px + 7vh);will-change:transform,opacity">
+        <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
+          <p style="grid-column:1 / 13;margin:0 0 24px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">SB — Estudio de interiorismo</p>
+          <h1 style="grid-column:1 / 10;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,min(7vw,10vh),116px);line-height:.98;letter-spacing:-.02em;color:#5C1A26;text-wrap:balance">Espacios serenos, hechos para quedarse.</h1>
+        </div>
+      </div>
+      <div ref="{{ leftRef }}" data-hide-sm="" style="position:absolute;left:clamp(20px,4vw,64px);bottom:12vh;width:13vw;aspect-ratio:3/4;border-radius:6px;overflow:hidden;will-change:transform">
+        <image-slot id="hero-l" shape="rect" src="uploads/portada.webp" placeholder="Detalle material"></image-slot>
+        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+      </div>
+      <div ref="{{ rightRef }}" data-hide-sm="" style="position:absolute;right:clamp(20px,4vw,64px);bottom:26vh;width:10vw;aspect-ratio:4/5;border-radius:6px;overflow:hidden;will-change:transform">
+        <image-slot id="hero-r" shape="rect" src="uploads/portada-f36aa089.jpg" placeholder="Objeto"></image-slot>
+        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+      </div>
+      <div ref="{{ frameRef }}" style="position:absolute;left:50%;bottom:6vh;width:36vw;height:42vh;transform:translateX(-50%);border-radius:6px;overflow:hidden;will-change:width,height">
+        <image-slot id="hero-main" shape="rect" src="uploads/portada-961e6819.jpg" placeholder="Foto principal — ambiente insignia"></image-slot>
+        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+      </div>
+      <p ref="{{ cueRef }}" style="position:absolute;left:clamp(20px,4vw,64px);bottom:4vh;margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">Desliza para entrar ↓</p>
+    </div>
+  </section>
+
+  <section data-screen-label="Enfoque" style="padding:clamp(112px,14vw,200px) 0">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:40px">
+      <p data-reveal="0" style="grid-column:1 / 4;margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(01) Enfoque</p>
+      <h2 data-reveal="80" style="grid-column:4 / 12;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(30px,3.4vw,52px);line-height:1.15;letter-spacing:-.01em;color:#5C1A26;text-wrap:pretty">Un espacio bien resuelto se nota en cómo se vive, no solo en cómo se ve.</h2>
+      <p data-reveal="160" style="grid-column:4 / 10;margin:0;max-width:62ch;font-size:18px;line-height:1.65;color:#2B1A17;text-wrap:pretty">Cada proyecto empieza escuchando: rutinas, objetos que importan, la luz de cada ambiente y el presupuesto real. Con eso definimos una dirección material clara y la acompañamos hasta el último detalle de obra.</p>
+    </div>
+  </section>
+
+  <section id="proyectos" data-screen-label="Proyectos" style="padding:0 0 clamp(112px,14vw,200px)">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:clamp(56px,7vw,112px)">
+      <div data-reveal="0" style="grid-column:1 / 13;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(02) Proyectos</p>
+          <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#5C1A26">Trabajo seleccionado</h2>
+        </div>
+      </div>
+
+      <article data-card="" data-reveal="0" onClick="{{ open0 }}" style="grid-column:1 / 8;cursor:pointer;display:flex;flex-direction:column;gap:20px">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#E6D9C4">
+          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p1" shape="rect" src="uploads/portada-52634290.jpg" placeholder="Casa Alameda — portada"></image-slot></div>
+          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
+          <span style="font-size:13px;color:#6B4A45">01</span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Casa Alameda</span></h3>
+            <p style="margin:0;font-size:15px;color:#6B4A45">Vivienda · Buenos Aires · 2025</p>
+          </div>
+          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
+        </div>
+      </article>
+
+      <article data-card="" data-reveal="120" onClick="{{ open1 }}" style="grid-column:9 / 13;margin-top:22%;cursor:pointer;display:flex;flex-direction:column;gap:20px">
+        <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#E6D9C4">
+          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p2" shape="rect" src="uploads/despues.jpg" placeholder="Departamento Lumen — portada"></image-slot></div>
+          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
+          <span style="font-size:13px;color:#6B4A45">02</span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Departamento Lumen</span></h3>
+            <p style="margin:0;font-size:15px;color:#6B4A45">Reforma · Rosario · 2024</p>
+          </div>
+          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
+        </div>
+      </article>
+
+      <article data-card="" data-reveal="0" onClick="{{ open2 }}" style="grid-column:2 / 6;cursor:pointer;display:flex;flex-direction:column;gap:20px">
+        <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#E6D9C4">
+          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p3" shape="rect" src="uploads/portada.jpg" placeholder="Café Ocre — portada"></image-slot></div>
+          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
+          <span style="font-size:13px;color:#6B4A45">03</span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Café Ocre</span></h3>
+            <p style="margin:0;font-size:15px;color:#6B4A45">Comercial · Córdoba · 2024</p>
+          </div>
+          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
+        </div>
+      </article>
+
+      <article data-card="" data-reveal="120" onClick="{{ open3 }}" style="grid-column:7 / 13;margin-top:30%;cursor:pointer;display:flex;flex-direction:column;gap:20px">
+        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#E6D9C4">
+          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p4" shape="rect" placeholder="Estudio Nogal — portada"></image-slot></div>
+          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
+          <span style="font-size:13px;color:#6B4A45">04</span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Estudio Nogal</span></h3>
+            <p style="margin:0;font-size:15px;color:#6B4A45">Oficina · Buenos Aires · 2023</p>
+          </div>
+          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="estudio" data-screen-label="Estudio" style="padding:0 0 clamp(112px,14vw,200px)">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:48px;align-items:end">
+      <div data-reveal="0" style="grid-column:1 / 6;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#E6D9C4">
+        <image-slot id="retrato" shape="rect" placeholder="Retrato de la diseñadora"></image-slot>
+        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+      </div>
+      <div data-reveal="120" style="grid-column:7 / 13;display:flex;flex-direction:column;gap:28px">
+        <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(03) Estudio</p>
+        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#5C1A26">Detrás de SB</h2>
+        <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">SB es un estudio de interiorismo con un trato directo: la misma persona que te recibe en la primera visita es quien diseña, elige cada material y está presente en obra.</p>
+        <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">Trabajo con materiales nobles, paletas cálidas y piezas hechas a medida, buscando interiores que envejezcan bien y se adapten a quienes los habitan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" data-screen-label="Servicios" style="padding:0 0 clamp(112px,14vw,200px)">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
+      <p data-reveal="0" style="grid-column:1 / 4;margin:0 0 40px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(04) Servicios</p>
+      <div style="grid-column:1 / 13;border-top:1px solid rgba(92,26,38,.2)">
+        <div data-row="" data-reveal="0" onClick="{{ toContact }}" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:12px;padding:40px 0;border-bottom:1px solid rgba(92,26,38,.2);cursor:pointer;align-items:baseline">
+          <h3 data-rowtitle="" style="grid-column:1 / 7;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Interiorismo integral</span></h3>
+          <p style="grid-column:7 / 12;margin:0;max-width:52ch;font-size:17px;line-height:1.6">Proyecto completo: distribución, materiales, iluminación, mobiliario a medida y dirección de obra.</p>
+          <span data-arrow="" data-hide-sm="" style="grid-column:12 / 13;justify-self:end;font-size:22px;color:#5C1A26">→</span>
+        </div>
+        <div data-row="" data-reveal="60" onClick="{{ toContact }}" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:12px;padding:40px 0;border-bottom:1px solid rgba(92,26,38,.2);cursor:pointer;align-items:baseline">
+          <h3 data-rowtitle="" style="grid-column:1 / 7;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Reformas</span></h3>
+          <p style="grid-column:7 / 12;margin:0;max-width:52ch;font-size:17px;line-height:1.6">Cocinas, baños y renovaciones parciales con documentación técnica y seguimiento de obra.</p>
+          <span data-arrow="" data-hide-sm="" style="grid-column:12 / 13;justify-self:end;font-size:22px;color:#5C1A26">→</span>
+        </div>
+        <div data-row="" data-reveal="120" onClick="{{ toContact }}" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:12px;padding:40px 0;border-bottom:1px solid rgba(92,26,38,.2);cursor:pointer;align-items:baseline">
+          <h3 data-rowtitle="" style="grid-column:1 / 7;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Asesoría y styling</span></h3>
+          <p style="grid-column:7 / 12;margin:0;max-width:52ch;font-size:17px;line-height:1.6">Una o dos sesiones para ordenar ideas y definir paleta, mobiliario y objetos.</p>
+          <span data-arrow="" data-hide-sm="" style="grid-column:12 / 13;justify-self:end;font-size:22px;color:#5C1A26">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" data-screen-label="Proceso" style="background:#5C1A26;color:#F3EBDD;padding:clamp(112px,14vw,200px) 0">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:clamp(48px,6vw,88px)">
+      <div data-reveal="0" style="grid-column:1 / 13;display:flex;flex-direction:column;gap:20px">
+        <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#E2CFB3">(05) Proceso</p>
+        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#F3EBDD">Cómo trabajamos</h2>
+      </div>
+      <div data-reveal="0" style="grid-column:1 / 4;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(226,207,179,.4)">
+        <span style="font-family:Gloock,serif;font-size:40px;line-height:1;color:#E2CFB3">01</span>
+        <h3 style="margin:0;font-size:20px;font-weight:600">Escucha</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#EADCCB">Visita al espacio, conversación sobre necesidades, tiempos y presupuesto.</p>
+      </div>
+      <div data-reveal="100" style="grid-column:4 / 7;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(226,207,179,.4)">
+        <span style="font-family:Gloock,serif;font-size:40px;line-height:1;color:#E2CFB3">02</span>
+        <h3 style="margin:0;font-size:20px;font-weight:600">Concepto</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#EADCCB">Distribución, paleta y referencias materiales para validar la dirección.</p>
+      </div>
+      <div data-reveal="200" style="grid-column:7 / 10;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(226,207,179,.4)">
+        <span style="font-family:Gloock,serif;font-size:40px;line-height:1;color:#E2CFB3">03</span>
+        <h3 style="margin:0;font-size:20px;font-weight:600">Proyecto</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#EADCCB">Planos, renders, detalles de carpintería y presupuesto de proveedores.</p>
+      </div>
+      <div data-reveal="300" style="grid-column:10 / 13;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(226,207,179,.4)">
+        <span style="font-family:Gloock,serif;font-size:40px;line-height:1;color:#E2CFB3">04</span>
+        <h3 style="margin:0;font-size:20px;font-weight:600">Obra y styling</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#EADCCB">Seguimiento en obra y ambientación final hasta la entrega.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Testimonio" style="padding:clamp(112px,14vw,200px) 0">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
+      <figure data-reveal="0" style="grid-column:2 / 12;margin:0;display:flex;flex-direction:column;gap:32px;align-items:center;text-align:center">
+        <blockquote style="margin:0;font-family:Gloock,serif;font-size:clamp(28px,3.2vw,48px);line-height:1.2;color:#5C1A26;max-width:30ch;text-wrap:balance">“Entendió nuestra forma de vivir mejor que nosotros. La casa se siente nuestra desde el primer día.”</blockquote>
+        <figcaption style="font-size:15px;color:#6B4A45">Familia R. — Casa Alameda</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<main style="padding-top:72px">
+  <div data-screen-label="Proyecto — hero" style="position:relative;width:100%;height:calc(100vh - 72px);min-height:420px;overflow:hidden;background:#E6D9C4">
+    <div ref="{{ detRef }}" style="position:absolute;inset:0;will-change:transform"><image-slot id="cover-{{ cur.id }}" shape="rect" src="{{ cur.cover }}" placeholder="Foto principal — {{ cur.name }}"></image-slot></div>
+    <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+  </div>
+
+  <section style="padding:clamp(56px,7vw,96px) 0 clamp(96px,12vw,160px)">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:48px">
+      <button onClick="{{ toProjects }}" style="grid-column:1 / 13;justify-self:start;all:unset;cursor:pointer;font-size:14px;color:#6B4A45;border-bottom:1px solid transparent;transition:color .3s,border-color .3s" style-hover="color:#5C1A26;border-bottom-color:#5C1A26">← Todos los proyectos</button>
+      <div data-reveal="0" style="grid-column:1 / 9;display:flex;flex-direction:column;gap:24px">
+        <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">{{ cur.kind }}</p>
+        <h1 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(48px,7vw,112px);line-height:.98;letter-spacing:-.02em;color:#5C1A26">{{ cur.name }}</h1>
+        <p style="margin:0;max-width:56ch;font-size:20px;line-height:1.55;text-wrap:pretty">{{ cur.lead }}</p>
+      </div>
+      <dl data-reveal="120" style="grid-column:10 / 13;margin:0;align-self:end;display:grid;grid-template-columns:auto 1fr;column-gap:20px;font-size:15px">
+        <dt style="padding:12px 0;border-top:1px solid rgba(92,26,38,.2);color:#6B4A45">Ubicación</dt><dd style="margin:0;padding:12px 0;border-top:1px solid rgba(92,26,38,.2);text-align:right">{{ cur.loc }}</dd>
+        <dt style="padding:12px 0;border-top:1px solid rgba(92,26,38,.2);color:#6B4A45">Año</dt><dd style="margin:0;padding:12px 0;border-top:1px solid rgba(92,26,38,.2);text-align:right">{{ cur.year }}</dd>
+        <dt style="padding:12px 0;border-top:1px solid rgba(92,26,38,.2);color:#6B4A45">Superficie</dt><dd style="margin:0;padding:12px 0;border-top:1px solid rgba(92,26,38,.2);text-align:right">{{ cur.area }}</dd>
+        <dt style="padding:12px 0;border-top:1px solid rgba(92,26,38,.2);border-bottom:1px solid rgba(92,26,38,.2);color:#6B4A45">Alcance</dt><dd style="margin:0;padding:12px 0;border-top:1px solid rgba(92,26,38,.2);border-bottom:1px solid rgba(92,26,38,.2);text-align:right">{{ cur.scope }}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section style="padding:0 0 clamp(96px,12vw,160px)">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:clamp(48px,6vw,96px)">
+      <div data-reveal="0" style="grid-column:4 / 10;display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:32px;color:#5C1A26">El encargo</h2>
+        <p style="margin:0;max-width:62ch;font-size:18px;line-height:1.65;text-wrap:pretty">{{ cur.brief }}</p>
+      </div>
+      <div data-reveal="0" style="grid-column:1 / 8;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#E6D9C4">
+        <image-slot id="{{ cur.id }}-g1" shape="rect" placeholder="Galería — imagen 1"></image-slot>
+        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+      </div>
+      <div data-reveal="120" style="grid-column:8 / 13;margin-top:40%;position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#E6D9C4">
+        <image-slot id="{{ cur.id }}-g2" shape="rect" placeholder="Galería — detalle"></image-slot>
+        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+      </div>
+      <div data-reveal="0" style="grid-column:4 / 10;display:flex;flex-direction:column;gap:20px">
+        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:32px;color:#5C1A26">La propuesta</h2>
+        <p style="margin:0;max-width:62ch;font-size:18px;line-height:1.65;text-wrap:pretty">{{ cur.solution }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:8px">
+          <sc-for list="{{ cur.materials }}" as="m" hint-placeholder-count="4">
+            <span style="padding:8px 14px;border-radius:6px;background:#E6D9C4;font-size:14px;color:#2B1A17">{{ m }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div data-reveal="0" style="grid-column:1 / 13;position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#E6D9C4">
+        <image-slot id="{{ cur.id }}-g3" shape="rect" placeholder="Galería — vista general"></image-slot>
+        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+      </div>
+      <button data-row="" onClick="{{ openNext }}" style="grid-column:1 / 13;all:unset;cursor:pointer;display:flex;flex-direction:column;gap:16px;padding:48px 0;border-top:1px solid rgba(92,26,38,.2);border-bottom:1px solid rgba(92,26,38,.2)">
+        <span style="font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">Siguiente proyecto</span>
+        <span data-rowtitle="" style="display:flex;align-items:baseline;gap:20px;font-family:Gloock,serif;font-size:clamp(40px,6vw,96px);line-height:1;letter-spacing:-.02em;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:6px">{{ next.name }}</span><span data-arrow="">→</span></span>
+      </button>
+    </div>
+  </section>
+</main>
+</sc-if>
+
+<section id="contacto" data-screen-label="Contacto" style="background:#5C1A26;color:#F3EBDD;padding:clamp(112px,14vw,200px) 0 0">
+  <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:56px">
+    <div data-reveal="0" style="grid-column:1 / 6;display:flex;flex-direction:column;gap:28px">
+      <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#E2CFB3">(06) Contacto</p>
+      <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#F3EBDD">Hablemos de tu espacio</h2>
+      <p style="margin:0;max-width:44ch;font-size:18px;line-height:1.65;color:#EADCCB">Respondo en menos de 48 horas para coordinar una primera visita o llamada.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px">
+        <a href="mailto:hola@sb-interiores.com" style="color:#F3EBDD">hola@sb-interiores.com</a>
+        <a href="#" style="color:#F3EBDD">Instagram</a>
+      </div>
+    </div>
+    <div data-reveal="120" style="grid-column:7 / 13">
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:24px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+            <label style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#EADCCB">Nombre
+              <input value="{{ name }}" onChange="{{ setName }}" placeholder="Tu nombre" style="height:52px;padding:0 16px;border-radius:6px;border:1px solid rgba(243,235,221,.4);background:transparent;color:#F3EBDD;font:16px 'Hanken Grotesk',sans-serif;outline:none;transition:border-color .25s,background .25s" style-focus="border-color:#F3EBDD;background:rgba(243,235,221,.06)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#EADCCB">Email
+              <input value="{{ email }}" onChange="{{ setEmail }}" placeholder="tu@email.com" style="height:52px;padding:0 16px;border-radius:6px;border:1px solid rgba(243,235,221,.4);background:transparent;color:#F3EBDD;font:16px 'Hanken Grotesk',sans-serif;outline:none;transition:border-color .25s,background .25s" style-focus="border-color:#F3EBDD;background:rgba(243,235,221,.06)">
+            </label>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#EADCCB">Tipo de proyecto
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+                <button type="button" onClick="{{ c.onClick }}" style="height:40px;padding:0 16px;border-radius:6px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font:500 14px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#EADCCB">Contame sobre el espacio
+            <textarea value="{{ msg }}" onChange="{{ setMsg }}" rows="4" placeholder="Ambientes, metros aproximados, fechas…" style="padding:14px 16px;border-radius:6px;border:1px solid rgba(243,235,221,.4);background:transparent;color:#F3EBDD;font:16px/1.5 'Hanken Grotesk',sans-serif;outline:none;resize:vertical;transition:border-color .25s,background .25s" style-focus="border-color:#F3EBDD;background:rgba(243,235,221,.06)"></textarea>
+          </label>
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+            <button data-btn="" type="submit" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border:0;border-radius:6px;background:#F3EBDD;color:#5C1A26;font:600 16px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .3s,transform .2s" style-hover="background:#FFFFFF" style-active="transform:scale(.97)">Reservar consulta <span data-arrow="">→</span></button>
+            <span style="font-size:14px;color:#F3EBDD">{{ err }}</span>
+          </div>
+        </form>
+      </sc-if>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;padding:40px;border-radius:6px;border:1px solid rgba(226,207,179,.4)">
+          <span style="font-family:Gloock,serif;font-size:40px;line-height:1.1;color:#F3EBDD">Gracias, {{ name }}.</span>
+          <p style="margin:0;font-size:18px;line-height:1.6;color:#EADCCB">Recibí tu mensaje. Te escribo a {{ email }} en menos de 48 horas.</p>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  <footer style="max-width:1440px;margin:clamp(96px,12vw,160px) auto 0;padding:0 clamp(20px,4vw,64px) 32px;display:flex;flex-direction:column;gap:24px">
+    <div style="font-family:Gloock,serif;font-size:clamp(160px,30vw,440px);line-height:.78;letter-spacing:-.04em;color:#E2CFB3">SB</div>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(226,207,179,.4);font-size:14px;color:#EADCCB">
+      <span>SB — Diseño de interiores</span>
+      <span>© 2026</span>
+    </div>
+  </footer>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;skeletonMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1400,&quot;min&quot;:0,&quot;max&quot;:5000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '' };
+  navRef = React.createRef(); heroRef = React.createRef(); frameRef = React.createRef();
+  headRef = React.createRef(); leftRef = React.createRef(); rightRef = React.createRef();
+  cueRef = React.createRef(); detRef = React.createRef();
+  projects = [
+    { id: 'p1', cover: 'uploads/portada-52634290.jpg', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
+      lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
+      brief: 'Una familia de cuatro necesitaba más amplitud en las áreas comunes sin perder el carácter original de la casa. El pedido era claro: menos pasillos, más lugares para estar juntos y espacio de guardado que no se note.',
+      solution: 'Se unificaron cocina, comedor y estar en un solo ambiente abierto al patio. La carpintería de roble a medida resuelve el guardado en todo el perímetro y los pisos calcáreos originales se restauraron y conservaron.',
+      materials: ['Roble natural', 'Calcáreo restaurado', 'Lino', 'Microcemento'] },
+    { id: 'p2', cover: 'uploads/despues.jpg', name: 'Departamento Lumen', kind: 'Reforma', loc: 'Rosario', year: '2024', area: '85 m²', scope: 'Reforma parcial',
+      lead: 'Un departamento oscuro transformado en un espacio luminoso mediante una paleta clara y aberturas reubicadas.',
+      brief: 'La propietaria buscaba un lugar de calma para trabajar desde casa. El departamento tenía poca luz natural y una distribución fragmentada en ambientes pequeños.',
+      solution: 'Se eliminó un tabique para integrar el estar con el escritorio y se reemplazaron puertas ciegas por paños vidriados. La paleta de cal y madera clara multiplica la luz disponible.',
+      materials: ['Pintura a la cal', 'Fresno', 'Vidrio esmerilado', 'Algodón'] },
+    { id: 'p3', cover: 'uploads/portada.jpg', name: 'Café Ocre', kind: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
+      lead: 'Un café de barrio pensado para quedarse: barra de terrazo, luz cálida y asientos que invitan a una segunda taza.',
+      brief: 'Los dueños querían un local que funcionara tanto para el paso rápido de la mañana como para encuentros largos por la tarde, con un presupuesto ajustado.',
+      solution: 'Una barra central ordena los dos ritmos de uso. Los tonos tierra y el terrazo hecho in situ dan identidad con materiales locales y de bajo mantenimiento.',
+      materials: ['Terrazo in situ', 'Ladrillo visto', 'Cuero curtido', 'Latón'] },
+    { id: 'p4', name: 'Estudio Nogal', kind: 'Oficina', loc: 'Buenos Aires', year: '2023', area: '60 m²', scope: 'Interiorismo y mobiliario',
+      lead: 'Una oficina pequeña para un equipo creativo, con mobiliario a medida que se adapta a distintos modos de trabajo.',
+      brief: 'Un equipo de seis personas necesitaba concentración, reuniones y un espacio para recibir clientes en una sola planta.',
+      solution: 'Una biblioteca de nogal divide sin cerrar y alberga material, plantas y archivo. Las mesas móviles permiten pasar de la rutina diaria a una presentación en minutos.',
+      materials: ['Nogal', 'Linóleo', 'Acero pintado', 'Lana'] }
+  ];
+
+  componentDidMount() {
+    this.raf = 0;
+    this.onScroll = () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.tick(); }); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    this.refresh();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    if (this.io) this.io.disconnect();
+    clearTimeout(this.skT);
+  }
+  setView(v) {
+    this.setState({ view: v }, () => {
+      const a = this.pending; this.pending = null;
+      window.scrollTo(0, 0);
+      if (a) setTimeout(() => this.scrollToId(a), 80);
+      this.refresh();
+    });
+  }
+  refresh() {
+    cancelAnimationFrame(this.waitRaf);
+    const t0 = performance.now();
+    const wait = () => {
+      const v = this.state.view, ready = v === -1 ? this.heroRef.current : (v !== null && this.detRef.current);
+      if (!ready && performance.now() - t0 < 2000) { this.waitRaf = requestAnimationFrame(wait); return; }
+      this.setupReveal(); this.runSkeleton(); this.tick();
+    };
+    this.waitRaf = requestAnimationFrame(wait);
+  }
+  scrollToId(id) {
+    const el = document.getElementById(id); if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' });
+  }
+  goTo(id) {
+    if (this.state.view !== -1) { this.pending = id; this.setView(-1); }
+    else this.scrollToId(id);
+  }
+  open(i) { this.setState({ view: null }, () => requestAnimationFrame(() => this.setView(i))); }
+
+  setupReveal() {
+    if (this.props.reveal === false) return;
+    if (!this.io) this.io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.style.opacity = '1'; en.target.style.transform = 'none'; this.io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.dataset.rv) return; el.dataset.rv = '1';
+      if (el.getBoundingClientRect().top < innerHeight * 0.95) return;
+      const d = +el.getAttribute('data-reveal') || 0, ez = 'cubic-bezier(.2,.7,.2,1)';
+      el.style.opacity = '0'; el.style.transform = 'translateY(32px)';
+      el.style.transition = `opacity .9s ${ez} ${d}ms, transform 1s ${ez} ${d}ms`;
+      this.io.observe(el);
+    });
+  }
+  runSkeleton() {
+    const ms = this.props.skeletonMs ?? 1400;
+    const els = document.querySelectorAll('[data-skel]');
+    els.forEach(el => { el.style.animation = 'skel 1.4s linear infinite'; el.style.transition = 'none'; el.style.opacity = '1'; });
+    clearTimeout(this.skT);
+    this.skT = setTimeout(() => els.forEach(el => { el.style.transition = 'opacity .8s ease'; el.style.opacity = '0'; }), ms);
+  }
+  tick() {
+    const vh = innerHeight, vw = innerWidth, y = scrollY;
+    if (this.navRef.current) this.navRef.current.style.borderBottomColor = y > 8 ? 'rgba(92,26,38,.14)' : 'transparent';
+    const h = this.heroRef.current, fr = this.frameRef.current;
+    if (h && fr) {
+      const r = h.getBoundingClientRect(), total = h.offsetHeight - vh;
+      const p = Math.min(1, Math.max(0, -r.top / (total * 0.7)));
+      const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const hd0 = this.headRef.current;
+      const avail = vh - (hd0 ? hd0.offsetTop + hd0.offsetHeight : vh * 0.5) - vh * 0.05;
+      const sm = vw < 860, w0 = sm ? vw * 0.78 : vw * 0.36;
+      const h0 = Math.max(80, Math.min(vh * (sm ? 0.38 : 0.42), avail - vh * 0.06));
+      const lw = Math.min(vw * 0.13, (avail - vh * 0.12) * 0.75), rw = Math.min(vw * 0.10, (avail - vh * 0.26) * 0.8);
+      if (this.leftRef.current) { this.leftRef.current.style.width = lw + 'px'; this.leftRef.current.style.visibility = lw < 48 ? 'hidden' : 'visible'; }
+      if (this.rightRef.current) { this.rightRef.current.style.width = rw + 'px'; this.rightRef.current.style.visibility = rw < 48 ? 'hidden' : 'visible'; }
+      fr.style.width = (w0 + (vw - w0) * e) + 'px';
+      fr.style.height = (h0 + ((vh - 72) - h0) * e) + 'px';
+      fr.style.bottom = (vh * 0.06 * (1 - e)) + 'px';
+      fr.style.borderRadius = (6 * (1 - e)) + 'px';
+      const hd = this.headRef.current;
+      if (hd) { hd.style.transform = `translateY(${-p * vh * 0.55}px)`; hd.style.opacity = Math.max(0, 1 - p * 2.3); }
+      const l = this.leftRef.current, rr = this.rightRef.current;
+      if (l) { l.style.transform = `translate3d(${-p * vw * 0.2}px,${-p * vh * 0.7}px,0)`; l.style.opacity = Math.max(0, 1 - p * 1.4); }
+      if (rr) { rr.style.transform = `translate3d(${p * vw * 0.2}px,${-p * vh * 0.9}px,0)`; rr.style.opacity = Math.max(0, 1 - p * 1.4); }
+      if (this.cueRef.current) this.cueRef.current.style.opacity = Math.max(0, 1 - p * 5);
+    }
+    const d = this.detRef.current;
+    if (d) { const k = Math.min(1, y / vh); d.style.transform = `translateY(${y * 0.25}px) scale(${1 + k * 0.06})`; }
+  }
+
+  renderVals() {
+    const s = this.state, v = s.view;
+    const cur = v !== null && v >= 0 ? this.projects[v] : this.projects[0];
+    const next = this.projects[((v ?? 0) + 1) % this.projects.length];
+    return {
+      navRef: this.navRef, heroRef: this.heroRef, frameRef: this.frameRef, headRef: this.headRef,
+      leftRef: this.leftRef, rightRef: this.rightRef, cueRef: this.cueRef, detRef: this.detRef,
+      isHome: v === -1, isDetail: v !== null && v >= 0, cur, next,
+      open0: () => this.open(0), open1: () => this.open(1), open2: () => this.open(2), open3: () => this.open(3),
+      openNext: () => this.open((v + 1) % this.projects.length),
+      goHome: () => { if (v !== -1) this.setView(-1); else window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      toProjects: () => this.goTo('proyectos'), toStudio: () => this.goTo('estudio'),
+      toProcess: () => this.goTo('proceso'), toContact: () => this.scrollToId('contacto'),
+      name: s.name, email: s.email, msg: s.msg, err: s.err, sent: s.sent, notSent: !s.sent,
+      setName: e => this.setState({ name: e.target.value, err: '' }),
+      setEmail: e => this.setState({ email: e.target.value, err: '' }),
+      setMsg: e => this.setState({ msg: e.target.value }),
+      chips: ['Vivienda', 'Comercial', 'Reforma', 'Asesoría'].map(label => {
+        const on = s.type === label;
+        return { label, onClick: () => this.setState({ type: label }),
+          bg: on ? '#F3EBDD' : 'transparent', fg: on ? '#5C1A26' : '#F3EBDD', bd: on ? '#F3EBDD' : 'rgba(243,235,221,.4)' };
+      }),
+      submit: e => {
+        e.preventDefault();
+        if (!s.name.trim()) return this.setState({ err: 'Falta tu nombre.' });
+        if (!/^\S+@\S+\.\S+$/.test(s.email)) return this.setState({ err: 'Revisá el email.' });
+        this.setState({ sent: true });
+      }
+    };
+  }
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var STORAGE_KEY = 'sbPortfolioComments';
+  var active = false;
+  var comments = [];
+  var pendingPoint = null;
+
+  function load() {
+    try { comments = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch (e) { comments = []; }
+  }
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+  }
+
+  function getViewKey() {
+    var detailH1 = document.querySelector('main h1');
+    var hasBack = Array.from(document.querySelectorAll('button')).some(function (b) {
+      return (b.textContent || '').indexOf('Todos los proyectos') !== -1;
+    });
+    if (hasBack && detailH1) return 'detail:' + detailH1.textContent.trim();
+    return 'home';
+  }
+  function getViewLabel(viewKey) {
+    if (viewKey === 'home') return 'Inicio';
+    return 'Proyecto: ' + viewKey.slice(7);
+  }
+
+  function el(tag, attrs, html) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  // ---- toast ----
+  var toast = el('div', { id: 'sb-toast' });
+  document.body.appendChild(toast);
+  var toastT;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('sb-show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toast.classList.remove('sb-show'); }, 2200);
+  }
+
+  // ---- toggle buttons ----
+  var toggleBtn = el('button', { id: 'sb-comment-toggle', type: 'button' }, '💬 Dejar comentario');
+  var panelToggleBtn = el('button', { id: 'sb-comment-panel-toggle', type: 'button' }, '📋 Comentarios (0)');
+  document.body.appendChild(toggleBtn);
+  document.body.appendChild(panelToggleBtn);
+
+  // ---- hover highlight box ----
+  var hoverBox = el('div', { id: 'sb-hover-box' });
+  document.body.appendChild(hoverBox);
+
+  // ---- pins layer ----
+  var pinsLayer = el('div', { id: 'sb-comment-pins' });
+  document.body.appendChild(pinsLayer);
+
+  // ---- comment form ----
+  var form = el('div', { id: 'sb-comment-form' },
+    '<div class="sb-meta"></div>' +
+    '<textarea placeholder="¿Qué no te gusta de esto? Contanos qué cambiarías…"></textarea>' +
+    '<div class="sb-actions">' +
+    '<button type="button" class="sb-cancel">Cancelar</button>' +
+    '<button type="button" class="sb-save">Guardar</button>' +
+    '</div>');
+  document.body.appendChild(form);
+  var formMeta = form.querySelector('.sb-meta');
+  var formTextarea = form.querySelector('textarea');
+
+  function closeForm() {
+    form.style.display = 'none';
+    pendingPoint = null;
+  }
+  form.querySelector('.sb-cancel').addEventListener('click', closeForm);
+  form.querySelector('.sb-save').addEventListener('click', function () {
+    var text = formTextarea.value.trim();
+    if (!text || !pendingPoint) { closeForm(); return; }
+    var comment = {
+      id: 'c' + Date.now() + Math.random().toString(36).slice(2, 7),
+      viewKey: pendingPoint.viewKey,
+      screenLabel: pendingPoint.screenLabel,
+      snippet: pendingPoint.snippet,
+      x: pendingPoint.x,
+      y: pendingPoint.y,
+      text: text,
+      createdAt: new Date().toISOString(),
+      resolved: false
+    };
+    comments.push(comment);
+    save();
+    renderPins();
+    renderPanelList();
+    closeForm();
+    showToast('Comentario guardado ✓');
+  });
+
+  function openFormAt(clientX, clientY, data) {
+    pendingPoint = data;
+    formMeta.textContent = (data.screenLabel ? 'Sección: ' + data.screenLabel : 'Sección sin nombre') +
+      (data.snippet ? ' — "' + data.snippet + '"' : '');
+    formTextarea.value = '';
+    form.style.display = 'block';
+    var fw = 300, fh = 220;
+    var left = Math.min(Math.max(8, clientX), window.innerWidth - fw - 8);
+    var top = Math.min(Math.max(8, clientY), window.innerHeight - fh - 8);
+    form.style.left = left + 'px';
+    form.style.top = top + 'px';
+    setTimeout(function () { formTextarea.focus(); }, 0);
+  }
+
+  // ---- pins ----
+  function renderPins() {
+    pinsLayer.innerHTML = '';
+    var viewKey = getViewKey();
+    var visible = comments.filter(function (c) { return c.viewKey === viewKey; });
+    visible.forEach(function (c, i) {
+      var pin = el('div', { class: 'sb-pin' + (c.resolved ? ' sb-resolved' : ''), title: c.text }, String(i + 1));
+      pin.style.left = c.x + 'px';
+      pin.style.top = c.y + 'px';
+      pin.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openPanel();
+        highlightItemInPanel(c.id);
+      });
+      pinsLayer.appendChild(pin);
+    });
+    panelToggleBtn.textContent = '📋 Comentarios (' + comments.length + ')';
+  }
+
+  // ---- panel ----
+  var panel = el('div', { id: 'sb-comment-panel' },
+    '<div class="sb-panel-head"><h2>Comentarios</h2><button type="button" class="sb-close">✕</button></div>' +
+    '<div class="sb-list"></div>' +
+    '<div class="sb-panel-foot">' +
+    '<button type="button" class="sb-export">Exportar JSON</button>' +
+    '<button type="button" class="sb-clear">Vaciar todo</button>' +
+    '</div>');
+  document.body.appendChild(panel);
+  var panelList = panel.querySelector('.sb-list');
+  panel.querySelector('.sb-close').addEventListener('click', closePanel);
+  panel.querySelector('.sb-export').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(comments, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'sb-portfolio-comentarios.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  panel.querySelector('.sb-clear').addEventListener('click', function () {
+    if (!comments.length) return;
+    if (!confirm('¿Borrar todos los comentarios? Esta acción no se puede deshacer.')) return;
+    comments = [];
+    save();
+    renderPins();
+    renderPanelList();
+  });
+
+  function openPanel() { panel.classList.add('sb-open'); }
+  function closePanel() { panel.classList.remove('sb-open'); }
+  panelToggleBtn.addEventListener('click', function () {
+    panel.classList.contains('sb-open') ? closePanel() : openPanel();
+  });
+
+  function highlightItemInPanel(id) {
+    var node = panel.querySelector('[data-id="' + id + '"]');
+    if (node) { node.scrollIntoView({ block: 'center' }); node.style.boxShadow = '0 0 0 2px #c96442'; setTimeout(function () { node.style.boxShadow = ''; }, 1200); }
+  }
+
+  function renderPanelList() {
+    panelList.innerHTML = '';
+    if (!comments.length) {
+      panelList.appendChild(el('p', { class: 'sb-empty' }, 'Todavía no hay comentarios. Activá "Dejar comentario" y hacé clic en cualquier parte de la página que quieras cambiar.'));
+      return;
+    }
+    comments.slice().reverse().forEach(function (c) {
+      var item = el('div', { class: 'sb-item' + (c.resolved ? ' sb-resolved' : ''), 'data-id': c.id });
+      item.appendChild(el('span', { class: 'sb-badge' }, getViewLabel(c.viewKey) + (c.screenLabel ? ' · ' + c.screenLabel : '')));
+      if (c.snippet) item.appendChild(el('p', { class: 'sb-snippet' }, '"' + c.snippet + '"'));
+      item.appendChild(el('p', { class: 'sb-text' }, c.text.replace(/</g, '&lt;')));
+      var actions = el('div', { class: 'sb-item-actions' });
+      var resolveBtn = el('button', { type: 'button' }, c.resolved ? 'Marcar pendiente' : 'Marcar resuelto');
+      resolveBtn.addEventListener('click', function () {
+        c.resolved = !c.resolved;
+        save(); renderPins(); renderPanelList();
+      });
+      var delBtn = el('button', { type: 'button' }, 'Eliminar');
+      delBtn.addEventListener('click', function () {
+        comments = comments.filter(function (x) { return x.id !== c.id; });
+        save(); renderPins(); renderPanelList();
+      });
+      actions.appendChild(resolveBtn);
+      actions.appendChild(delBtn);
+      item.appendChild(actions);
+      panelList.appendChild(item);
+    });
+  }
+
+  // ---- comment mode on/off ----
+  function setActive(on) {
+    active = on;
+    document.body.classList.toggle('sb-commenting', active);
+    toggleBtn.classList.toggle('sb-active', active);
+    toggleBtn.textContent = active ? '✕ Salir de comentarios' : '💬 Dejar comentario';
+    hoverBox.style.display = 'none';
+    closeForm();
+  }
+  toggleBtn.addEventListener('click', function () { setActive(!active); });
+
+  var IGNORE_SEL = '#sb-comment-toggle,#sb-comment-panel-toggle,#sb-comment-form,#sb-comment-panel,#sb-comment-pins,#sb-toast,.sb-pin';
+  function isIgnored(node) {
+    return !!(node && node.closest && node.closest(IGNORE_SEL));
+  }
+
+  document.addEventListener('mousemove', function (e) {
+    if (!active) return;
+    var t = e.target;
+    if (isIgnored(t)) { hoverBox.style.display = 'none'; return; }
+    var r = t.getBoundingClientRect();
+    hoverBox.style.display = 'block';
+    hoverBox.style.left = r.left + 'px';
+    hoverBox.style.top = r.top + 'px';
+    hoverBox.style.width = r.width + 'px';
+    hoverBox.style.height = r.height + 'px';
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!active) return;
+    var t = e.target;
+    if (isIgnored(t)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var screenLabel = t.closest('[data-screen-label]');
+    var text = (t.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 90);
+    openFormAt(e.clientX, e.clientY, {
+      viewKey: getViewKey(),
+      screenLabel: screenLabel ? screenLabel.getAttribute('data-screen-label') : null,
+      snippet: text,
+      x: window.scrollX + e.clientX,
+      y: window.scrollY + e.clientY
+    });
+  }, true);
+
+  window.addEventListener('scroll', function () {
+    if (active) hoverBox.style.display = 'none';
+  }, { passive: true });
+
+  var lastViewKey = null;
+  function checkViewChange() {
+    var vk = getViewKey();
+    if (vk !== lastViewKey) { lastViewKey = vk; renderPins(); }
+  }
+  var root = document.getElementById('dc-root');
+  if (root) {
+    new MutationObserver(checkViewChange).observe(root, { childList: true, subtree: true });
+  }
+  window.addEventListener('load', function () { setTimeout(checkViewChange, 300); });
+
+  load();
+  lastViewKey = getViewKey();
+  renderPins();
+  renderPanelList();
+})();
+</script>
+</body>
+</html>

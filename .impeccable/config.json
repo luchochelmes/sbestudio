@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "SB Portfolio.dc.html"
+        ],
+        "createdAt": "2026-12-08T23:47:20.174Z",
+        "reason": "verbatim import of user's pre-existing Claude Design project; brand cream background was chosen by the user in their own design, not generated here"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "SB Portfolio.dc.html"
+        ],
+        "createdAt": "2026-12-08T23:47:20.333Z",
+        "reason": "verbatim import of user's pre-existing Claude Design project; numbered section kickers (01)-(06) are part of the user's existing design system, not generated here"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "SB Portfolio.dc.html"
+        ],
+        "createdAt": "2026-12-08T23:47:20.544Z",
+        "reason": "verbatim import of user's pre-existing Claude Design project; project-detail kind label above h1 is part of the user's existing design, not generated here"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "SB Portfolio.dc.html"
+        ],
+        "createdAt": "2026-12-08T23:47:20.695Z",
+        "reason": "verbatim import of user's pre-existing Claude Design project; 1.2 line-height is on a short display-serif pull-quote (not flowing body text), part of the user's existing design"
+      }
+    ]
+  }
+}
