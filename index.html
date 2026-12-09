@@ -163,7 +163,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <main>
-  <section data-screen-label="Hero" style="position:relative;height:calc(100svh - 72px);min-height:420px;overflow:hidden;background:#E2CFB3" onMouseEnter="{{ heroMouseEnter }}" onMouseLeave="{{ heroMouseLeave }}" onFocus="{{ heroFocusIn }}" onBlur="{{ heroFocusOut }}" onPointerDown="{{ heroTouchStart }}" onPointerUp="{{ heroTouchEnd }}">
+  <section data-screen-label="Hero" style="position:relative;height:calc(100svh - 72px);min-height:420px;overflow:hidden;background:#E2CFB3" onPointerDown="{{ heroTouchStart }}" onPointerUp="{{ heroTouchEnd }}">
     <sc-for list="{{ heroSlidesView }}" as="hs" hint-placeholder-count="3">
       <div style="position:absolute;inset:0;opacity:{{ hs.opacity }};transition:opacity 1.2s ease">
         <div style="position:absolute;inset:0;transform:scale({{ hs.scale }});transition:transform 5.2s linear">
@@ -601,7 +601,7 @@ class Component extends DCLogic {
     this.syncViewFromUrl(true);
     this.refresh();
     this.heroReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.heroPausedFlags = { hover: false, focus: false, hidden: document.hidden };
+    this.heroPausedFlags = { hidden: document.hidden };
     this.onVis = () => { this.heroPausedFlags.hidden = document.hidden; };
     document.addEventListener('visibilitychange', this.onVis);
     this.heroTimer = setInterval(() => this.heroTick(), 50);
@@ -629,7 +629,7 @@ class Component extends DCLogic {
   heroTick() {
     if (this.heroReduced || this.state.view !== -1) return;
     const f = this.heroPausedFlags;
-    if (f.hover || f.focus || f.hidden) return;
+    if (f.hidden) return;
     const e = this.state.heroElapsed + 50;
     if (e >= 5000) this.setState({ heroIdx: (this.state.heroIdx + 1) % this.heroSlides.length, heroElapsed: 0 });
     else this.setState({ heroElapsed: e });
@@ -864,10 +864,6 @@ class Component extends DCLogic {
       heroIndicators: this.heroSlides.map((p, i) => ({ id: p.id, fill: i === heroActiveIdx ? Math.min(100, s.heroElapsed / 5000 * 100) : 0, onClick: () => this.heroGoto(i) })),
       heroActive, heroCategoryLine: heroActive.category + ' · ' + heroActive.loc + ' · ' + heroActive.year,
       heroOpenActive: () => this.open(this.projects.findIndex(p => p.id === heroActive.id)),
-      heroMouseEnter: () => { this.heroPausedFlags.hover = true; },
-      heroMouseLeave: () => { this.heroPausedFlags.hover = false; },
-      heroFocusIn: () => { this.heroPausedFlags.focus = true; },
-      heroFocusOut: () => { this.heroPausedFlags.focus = false; },
       heroTouchStart: e => this.heroTouchStart(e), heroTouchEnd: e => this.heroTouchEnd(e),
       projFilters: ['Todos', 'Vivienda', 'Reforma', 'Comercial', 'Oficina'].map(f => ({
         label: f, onClick: () => this.setState({ projFilter: f }),
