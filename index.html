@@ -72,7 +72,7 @@ a:hover{color:#2B1A17}
 .mnav-panel{position:fixed;inset:72px 0 0 0;z-index:48;background:#F3EBDD;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;flex-direction:column;gap:4px;padding:24px clamp(20px,4vw,64px)}
 .mnav-panel.mnav-open{opacity:1;transform:translateY(0);pointer-events:auto}
 .mnav-panel button{all:unset;cursor:pointer;padding:16px 0;font-size:20px;border-bottom:1px solid rgba(92,26,38,.15);color:#2B1A17}
-@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}}
+@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}.cat-video-track{height:240vh !important}}
 
 /* ---- Modo comentarios ---- */
 body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
@@ -192,6 +192,18 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         <sc-for list="{{ projFilters }}" as="f" hint-placeholder-count="5">
           <button onClick="{{ f.onClick }}" style="height:36px;padding:0 18px;border-radius:9999px;border:0;background:{{ f.bg }};color:{{ f.fg }};font:600 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s">{{ f.label }}</button>
         </sc-for>
+      </div>
+
+      <div ref="{{ catRef }}" style="grid-column:1 / 13;position:relative;height:400vh" class="cat-video-track">
+        <div style="position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;border-radius:6px;background:#2B1A17">
+          <video ref="{{ catVideoElRef }}" muted="" playsInline="" preload="auto" src="{{ catVideoSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.6) 0%,rgba(43,26,23,.1) 60%);pointer-events:none"></div>
+          <sc-for list="{{ catSegments }}" as="c" hint-placeholder-count="4">
+            <button data-cat-idx="{{ c.idx }}" onClick="{{ c.onClick }}" aria-label="Ver proyectos de {{ c.label }}" style="all:unset;cursor:pointer;position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 0 clamp(56px,8vw,96px) clamp(20px,4vw,64px);opacity:0;pointer-events:none;transition:opacity .4s ease">
+              <span style="font-family:Gloock,serif;font-size:clamp(40px,7vw,100px);color:#F3EBDD;line-height:1;text-wrap:balance">{{ c.label }}</span>
+            </button>
+          </sc-for>
+        </div>
       </div>
 
       <div class="proj-grid" style="grid-column:1 / 13">
@@ -469,6 +481,9 @@ class Component extends DCLogic {
   state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '', mobileOpen: false,
     heroIdx: 0, heroElapsed: 0, heroManualPause: false, projFilter: 'Todos', compareX: 60 };
   navRef = React.createRef(); detRef = React.createRef(); compareRef = React.createRef();
+  catRef = React.createRef(); catVideoElRef = React.createRef();
+  categories = ['Vivienda', 'Reforma', 'Comercial', 'Oficina'];
+  catVideoSrc = '';
   projects = [
     { id: 'p1', slug: 'casa-alameda', cover: 'uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
       lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
@@ -705,6 +720,22 @@ class Component extends DCLogic {
     if (this.navRef.current) this.navRef.current.style.borderBottomColor = y > 8 ? 'rgba(92,26,38,.14)' : 'transparent';
     const d = this.detRef.current;
     if (d) { const k = Math.min(1, y / vh); d.style.transform = `translateY(${y * 0.25}px) scale(${1 + k * 0.06})`; }
+    const cs = this.catRef.current;
+    if (cs) {
+      const topOffset = 72;
+      const r = cs.getBoundingClientRect();
+      const track = Math.max(1, cs.offsetHeight - (vh - topOffset));
+      const scrolled = Math.min(track, Math.max(0, -r.top));
+      const segH = track / this.categories.length;
+      const activeIdx = Math.min(this.categories.length - 1, Math.floor(scrolled / segH));
+      document.querySelectorAll('[data-cat-idx]').forEach(node => {
+        const on = Number(node.dataset.catIdx) === activeIdx;
+        node.style.opacity = on ? '1' : '0';
+        node.style.pointerEvents = on ? 'auto' : 'none';
+      });
+      const v = this.catVideoElRef.current;
+      if (v && v.duration) v.currentTime = (scrolled / track) * v.duration;
+    }
   }
 
   renderVals() {
@@ -747,6 +778,11 @@ class Component extends DCLogic {
       compareRef: this.compareRef, compareX: s.compareX,
       compareDrag: e => this.compareDrag(e), compareKey: e => this.compareKey(e),
       compareInsetPct: 100 - s.compareX,
+      catRef: this.catRef, catVideoElRef: this.catVideoElRef, catVideoSrc: this.catVideoSrc,
+      catSegments: this.categories.map((label, i) => ({
+        idx: i, label,
+        onClick: () => this.setState({ projFilter: label }, () => this.scrollToId('proyectos'))
+      })),
       open0: () => this.open(0), open1: () => this.open(1), open2: () => this.open(2), open3: () => this.open(3),
       openNext: () => this.open((v + 1) % this.projects.length),
       goHome: () => { if (v !== -1) this.setView(-1); else window.scrollTo({ top: 0, behavior: 'smooth' }); },
