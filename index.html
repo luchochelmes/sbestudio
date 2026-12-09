@@ -184,7 +184,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
       <article data-card="" data-reveal="120" onClick="{{ open3 }}" style="grid-column:7 / 13;margin-top:30%;cursor:pointer;display:flex;flex-direction:column;gap:20px">
         <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#E6D9C4">
-          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p4" shape="rect" placeholder="Estudio Nogal — portada"></image-slot></div>
+          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p4" shape="rect" src="uploads/despues-nogal.jpg" placeholder="Estudio Nogal — portada"></image-slot></div>
           <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
         </div>
         <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
@@ -202,7 +202,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
   <section id="estudio" data-screen-label="Estudio" style="padding:0 0 clamp(112px,14vw,200px)">
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:48px;align-items:end">
       <div data-reveal="0" style="grid-column:1 / 6;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#E6D9C4">
-        <image-slot id="retrato" shape="rect" placeholder="Retrato de la diseñadora"></image-slot>
+        <image-slot id="retrato" shape="rect" src="uploads/sb-ella.jpeg" placeholder="Retrato de la diseñadora"></image-slot>
         <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
       </div>
       <div data-reveal="120" style="grid-column:7 / 13;display:flex;flex-direction:column;gap:28px">
@@ -314,7 +314,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         <p style="margin:0;max-width:62ch;font-size:18px;line-height:1.65;text-wrap:pretty">{{ cur.brief }}</p>
       </div>
       <div data-reveal="0" style="grid-column:1 / 8;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#E6D9C4">
-        <image-slot id="{{ cur.id }}-g1" shape="rect" placeholder="Galería — imagen 1"></image-slot>
+        <image-slot id="{{ cur.id }}-g1" shape="rect" src="{{ cur.gallery1 }}" placeholder="Galería — imagen 1"></image-slot>
         <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
       </div>
       <div data-reveal="120" style="grid-column:8 / 13;margin-top:40%;position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#E6D9C4">
@@ -416,7 +416,7 @@ class Component extends DCLogic {
       brief: 'La propietaria buscaba un lugar de calma para trabajar desde casa. El departamento tenía poca luz natural y una distribución fragmentada en ambientes pequeños.',
       solution: 'Eliminé un tabique para integrar el estar con el escritorio y reemplacé las puertas ciegas por paños vidriados. Elegí una paleta de cal y madera clara que multiplica la luz disponible.',
       materials: ['Pintura a la cal', 'Fresno', 'Vidrio esmerilado', 'Algodón'] },
-    { id: 'p3', cover: 'uploads/portada.jpg', name: 'Café Ocre', kind: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
+    { id: 'p3', cover: 'uploads/portada.jpg', gallery1: 'uploads/local-comercial.jpg', name: 'Café Ocre', kind: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
       lead: 'Un café de barrio pensado para quedarse: barra de terrazo, luz cálida y asientos que invitan a una segunda taza.',
       brief: 'Los dueños querían un local que funcionara tanto para el paso rápido de la mañana como para encuentros largos por la tarde, con un presupuesto ajustado.',
       solution: 'Propuse una barra central que ordena los dos ritmos de uso. Elegí tonos tierra y un terrazo hecho in situ para darle identidad con materiales locales y de bajo mantenimiento.',
