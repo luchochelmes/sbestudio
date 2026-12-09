@@ -144,7 +144,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     <div style="display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)">
       <div data-hide-sm="" style="display:flex;gap:clamp(16px,2.4vw,32px);font-size:15px">
         <button onClick="{{ toProjects }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#65683F">Proyectos</button>
-        <button onClick="{{ toStudio }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#65683F">Estudio</button>
+        <button onClick="{{ toStudio }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#65683F">Sobre mí</button>
         <button onClick="{{ toProcess }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#65683F">Proceso</button>
       </div>
       <button data-btn="" data-hide-sm="" onClick="{{ toContact }}" style="display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:0;border-radius:6px;background:#65683F;color:#F3EBDD;font:500 15px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .3s,transform .2s" style-hover="background:#4D502E" style-active="transform:scale(.97)">Reservar consulta <span data-arrow="">→</span></button>
@@ -154,7 +154,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 </nav>
 <div class="{{ mobileNavClass }}">
   <button onClick="{{ toProjects }}">Proyectos</button>
-  <button onClick="{{ toStudio }}">Estudio</button>
+  <button onClick="{{ toStudio }}">Sobre mí</button>
   <button onClick="{{ toProcess }}">Proceso</button>
   <button onClick="{{ toContact }}" style="color:#5C1A26;font-weight:600">Reservar consulta →</button>
 </div>
@@ -178,7 +178,6 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
       <span style="display:block;margin-top:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E2CFB3">{{ heroCategoryLine }}</span>
     </button>
     <div style="position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(56px,7vw,88px);display:flex;align-items:center;gap:14px">
-      <button onClick="{{ heroToggle }}" aria-label="Pausar o reanudar el carrusel" style="all:unset;cursor:pointer;color:#F3EBDD;font-size:13px;opacity:.85">{{ heroPausedLabel }}</button>
       <div style="display:flex;gap:8px">
         <sc-for list="{{ heroIndicators }}" as="hi" hint-placeholder-count="3">
           <button onClick="{{ hi.onClick }}" aria-label="Ir al proyecto" style="all:unset;cursor:pointer;width:34px;height:3px;background:rgba(243,235,221,.35);position:relative;overflow:hidden">
@@ -521,7 +520,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 <script type="text/x-dc" data-dc-script data-props="{&quot;skeletonMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1400,&quot;min&quot;:0,&quot;max&quot;:5000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '', mobileOpen: false,
-    heroIdx: 0, heroElapsed: 0, heroManualPause: false, projFilter: 'Todos', compareX: 60,
+    heroIdx: 0, heroElapsed: 0, projFilter: 'Todos', compareX: 60,
     };
   navRef = React.createRef(); detRef = React.createRef(); compareRef = React.createRef();
   recRef = React.createRef(); recViewportRef = React.createRef(); recStripRef = React.createRef();
@@ -628,7 +627,7 @@ class Component extends DCLogic {
   heroTick() {
     if (this.heroReduced || this.state.view !== -1) return;
     const f = this.heroPausedFlags;
-    if (this.state.heroManualPause || f.hover || f.focus || f.hidden) return;
+    if (f.hover || f.focus || f.hidden) return;
     const e = this.state.heroElapsed + 50;
     if (e >= 5000) this.setState({ heroIdx: (this.state.heroIdx + 1) % this.heroSlides.length, heroElapsed: 0 });
     else this.setState({ heroElapsed: e });
@@ -867,8 +866,6 @@ class Component extends DCLogic {
       heroMouseLeave: () => { this.heroPausedFlags.hover = false; },
       heroFocusIn: () => { this.heroPausedFlags.focus = true; },
       heroFocusOut: () => { this.heroPausedFlags.focus = false; },
-      heroToggle: () => this.setState(st => ({ heroManualPause: !st.heroManualPause })),
-      heroPausedLabel: s.heroManualPause ? '▶ Reanudar' : '❚❚ Pausar',
       heroTouchStart: e => this.heroTouchStart(e), heroTouchEnd: e => this.heroTouchEnd(e),
       projFilters: ['Todos', 'Vivienda', 'Reforma', 'Comercial', 'Oficina'].map(f => ({
         label: f, onClick: () => this.setState({ projFilter: f }),
