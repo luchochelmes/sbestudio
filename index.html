@@ -39,7 +39,13 @@ a:hover{color:#2B1A17}
 [data-card] [data-arrow],[data-row] [data-arrow]{color:#65683F !important}
 [data-card] [data-line],[data-row] [data-line]{background-image:linear-gradient(#65683F,#65683F) !important}
 .mb-tile{border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(43,26,23,.18)}
-.proj-grid{--fila-h:clamp(280px,34vw,520px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--fila-h);gap:6px;margin-top:8px}
+#proyectos{scroll-margin-top:72px}
+.proj-grid{--fila-h:clamp(280px,34vw,520px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--fila-h);gap:6px;margin-top:8px;scroll-margin-top:72px}
+.rec-title{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.rec-title.rec-in{opacity:1;transform:translateY(0)}
+.rec-title.rec-out{opacity:0;transform:translateY(-16px)}
+.rec-title.rec-final .rec-cta{display:inline-flex}
+@media (prefers-reduced-motion:reduce){.rec-title{transition:none}}
 .proj-cell{position:relative;cursor:pointer;overflow:hidden;background:#E6D9C4;outline:none}
 .proj-cell image-slot{display:block;width:100%;height:100%}
 .proj-cat{display:inline-block;font:600 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E2CFB3;opacity:0;transform:translateX(30px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
@@ -72,7 +78,7 @@ a:hover{color:#2B1A17}
 .mnav-panel{position:fixed;inset:72px 0 0 0;z-index:48;background:#F3EBDD;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;flex-direction:column;gap:4px;padding:24px clamp(20px,4vw,64px)}
 .mnav-panel.mnav-open{opacity:1;transform:translateY(0);pointer-events:auto}
 .mnav-panel button{all:unset;cursor:pointer;padding:16px 0;font-size:20px;border-bottom:1px solid rgba(92,26,38,.15);color:#2B1A17}
-@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}.cat-video-track{height:240vh !important}}
+@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}}
 
 /* ---- Modo comentarios ---- */
 body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
@@ -194,19 +200,41 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         </sc-for>
       </div>
 
-      <div ref="{{ catRef }}" style="grid-column:1 / 13;position:relative;height:400vh" class="cat-video-track">
-        <div style="position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;border-radius:6px;background:#2B1A17">
-          <video ref="{{ catVideoElRef }}" muted="" playsInline="" preload="auto" src="{{ catVideoSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.6) 0%,rgba(43,26,23,.1) 60%);pointer-events:none"></div>
-          <sc-for list="{{ catSegments }}" as="c" hint-placeholder-count="4">
-            <button data-cat-idx="{{ c.idx }}" onClick="{{ c.onClick }}" aria-label="Ver proyectos de {{ c.label }}" style="all:unset;cursor:pointer;position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 0 clamp(56px,8vw,96px) clamp(20px,4vw,64px);opacity:0;pointer-events:none;transition:opacity .4s ease">
-              <span style="font-family:Gloock,serif;font-size:clamp(40px,7vw,100px);color:#F3EBDD;line-height:1;text-wrap:balance">{{ c.label }}</span>
-            </button>
-          </sc-for>
+      <sc-if value="{{ recReduced }}" hint-placeholder-val="{{ false }}">
+      <div aria-label="Recorrido: {{ recEtiqueta }}" style="grid-column:1 / 13;position:relative;height:calc(70svh - 72px);min-height:360px;border-radius:6px;overflow:hidden;background:#2B1A17">
+        <img src="uploads/portada-52634290.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.62) 0%,rgba(43,26,23,.08) 62%)"></div>
+        <div style="position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);bottom:clamp(40px,6vw,72px)">
+          <p style="margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E2CFB3">{{ recEtiqueta }}</p>
+          <p style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,5vw,56px);line-height:1.08;color:#F3EBDD">Cada ambiente<br><span style="color:#E2CFB3">cuenta algo.</span></p>
         </div>
       </div>
+      </sc-if>
 
-      <div class="proj-grid" style="grid-column:1 / 13">
+      <sc-if value="{{ recFull }}" hint-placeholder-val="{{ true }}">
+      <div ref="{{ recRef }}" aria-label="Recorrido: {{ recEtiqueta }}" style="grid-column:1 / 13;position:relative;height:250vh">
+        <div style="position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden;border-radius:6px;background:#2B1A17">
+          <video ref="{{ recVideoRef }}" aria-hidden="true" muted="" playsInline="" preload="metadata" poster="uploads/portada-52634290.jpg" src="{{ recVideoSrc }}" onError="{{ recOnError }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.62) 0%,rgba(43,26,23,.08) 62%);pointer-events:none"></div>
+
+          <button onClick="{{ recSkip }}" style="position:absolute;top:clamp(16px,2.4vw,28px);right:clamp(16px,2.4vw,28px);all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:9999px;background:rgba(243,235,221,.92);color:#2B1A17;font:600 13px/1 'Hanken Grotesk',sans-serif">Ver proyectos ↓</button>
+
+          <div style="position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);bottom:clamp(40px,6vw,72px)">
+            <p ref="{{ recLabelRef }}" style="margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E2CFB3"></p>
+            <div ref="{{ recTitleRef }}" class="rec-title">
+              <p style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,5.6vw,64px);line-height:1.08;color:#F3EBDD"><span class="rec-l1"></span><br><span class="rec-l2" style="color:#E2CFB3"></span></p>
+              <button onClick="{{ recOpenVideoProject }}" class="rec-cta" style="all:unset;cursor:pointer;display:none;margin-top:18px;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:6px;background:#65683F;color:#F3EBDD;font:500 15px/1 'Hanken Grotesk',sans-serif">Ver el proyecto <span>→</span></button>
+            </div>
+            <div style="margin-top:22px;height:2px;background:rgba(243,235,221,.3);max-width:220px">
+              <div ref="{{ recBarRef }}" style="height:100%;width:0%;background:#F3EBDD"></div>
+            </div>
+          </div>
+          <div ref="{{ recFadeRef }}" style="position:absolute;inset:0;background:#F3EBDD;opacity:0;pointer-events:none;transition:opacity .1s linear"></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <div id="proyectos-grid" class="proj-grid" style="grid-column:1 / 13">
         <sc-for list="{{ gridItems }}" as="g" hint-placeholder-count="4">
           <article class="proj-cell" onClick="{{ g.open }}" onKeyDown="{{ g.keyOpen }}" tabindex="0" role="link" aria-label="{{ g.name }}, {{ g.category }}" style="grid-column:span {{ g.span }}">
             <image-slot id="grid-{{ g.id }}" shape="rect" src="{{ g.cover }}" alt="{{ g.name }}" placeholder="{{ g.name }}"></image-slot>
@@ -479,11 +507,22 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 <script type="text/x-dc" data-dc-script data-props="{&quot;skeletonMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1400,&quot;min&quot;:0,&quot;max&quot;:5000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '', mobileOpen: false,
-    heroIdx: 0, heroElapsed: 0, heroManualPause: false, projFilter: 'Todos', compareX: 60 };
+    heroIdx: 0, heroElapsed: 0, heroManualPause: false, projFilter: 'Todos', compareX: 60,
+    recLoaded: false, recActive: 0, recPosterOnly: false };
   navRef = React.createRef(); detRef = React.createRef(); compareRef = React.createRef();
-  catRef = React.createRef(); catVideoElRef = React.createRef();
-  categories = ['Vivienda', 'Reforma', 'Comercial', 'Oficina'];
-  catVideoSrc = '';
+  recRef = React.createRef(); recVideoRef = React.createRef(); recTitleRef = React.createRef();
+  recLabelRef = React.createRef(); recBarRef = React.createRef(); recFadeRef = React.createRef();
+  // TODO: confirmar con la clienta cual es el proyecto real del video y ajustar textos/etiqueta al contenido real del recorrido.
+  proyectoDelVideo = 'p1';
+  recEtiqueta = 'Casa Alameda · Vivienda';
+  recStops = [
+    { desde: 0, linea1: 'Cada ambiente', linea2: 'cuenta algo.' },
+    { desde: 0.30, linea1: 'La calidez', linea2: 'del roble natural.' },
+    { desde: 0.62, linea1: 'La luz', linea2: 'sobre el lino.' },
+    { desde: 0.86, linea1: 'Mis', linea2: 'proyectos.', final: true }
+  ];
+  recReducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  recIsIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '');
   projects = [
     { id: 'p1', slug: 'casa-alameda', cover: 'uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
       lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
@@ -562,6 +601,19 @@ class Component extends DCLogic {
     this.onVis = () => { this.heroPausedFlags.hidden = document.hidden; };
     document.addEventListener('visibilitychange', this.onVis);
     this.heroTimer = setInterval(() => this.heroTick(), 50);
+    if (this.recIsIOS) this.setState({ recPosterOnly: true });
+    if (!this.recReducedMotion) {
+      this.recIO = new IntersectionObserver(entries => entries.forEach(en => {
+        if (en.isIntersecting) {
+          if (!this.state.recLoaded) this.setState({ recLoaded: true });
+          this.recInView = true;
+          this.recLoopStart();
+        } else {
+          this.recInView = false;
+        }
+      }), { rootMargin: '600px 0px 600px 0px' });
+      if (this.recRef.current) this.recIO.observe(this.recRef.current);
+    }
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
@@ -570,7 +622,13 @@ class Component extends DCLogic {
     document.removeEventListener('visibilitychange', this.onVis);
     clearInterval(this.heroTimer);
     if (this.io) this.io.disconnect();
+    if (this.recIO) this.recIO.disconnect();
+    cancelAnimationFrame(this.recRafId);
+    clearTimeout(this._recSwapT);
     clearTimeout(this.skT);
+  }
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.recActive !== this.state.recActive) this.applyRecStop(this.state.recActive, true);
   }
   heroTick() {
     if (this.heroReduced || this.state.view !== -1) return;
@@ -640,6 +698,7 @@ class Component extends DCLogic {
       const v = this.state.view, ready = v === -1 ? true : (v !== null && this.detRef.current);
       if (!ready && performance.now() - t0 < 2000) { this.waitRaf = requestAnimationFrame(wait); return; }
       this.setupReveal(); this.runSkeleton(); this.tick(); this.initMemoria();
+      if (!this.recReducedMotion && this.recTitleRef.current) this.applyRecStop(this.state.recActive, false);
     };
     this.waitRaf = requestAnimationFrame(wait);
   }
@@ -720,22 +779,68 @@ class Component extends DCLogic {
     if (this.navRef.current) this.navRef.current.style.borderBottomColor = y > 8 ? 'rgba(92,26,38,.14)' : 'transparent';
     const d = this.detRef.current;
     if (d) { const k = Math.min(1, y / vh); d.style.transform = `translateY(${y * 0.25}px) scale(${1 + k * 0.06})`; }
-    const cs = this.catRef.current;
-    if (cs) {
-      const topOffset = 72;
-      const r = cs.getBoundingClientRect();
-      const track = Math.max(1, cs.offsetHeight - (vh - topOffset));
-      const scrolled = Math.min(track, Math.max(0, -r.top));
-      const segH = track / this.categories.length;
-      const activeIdx = Math.min(this.categories.length - 1, Math.floor(scrolled / segH));
-      document.querySelectorAll('[data-cat-idx]').forEach(node => {
-        const on = Number(node.dataset.catIdx) === activeIdx;
-        node.style.opacity = on ? '1' : '0';
-        node.style.pointerEvents = on ? 'auto' : 'none';
-      });
-      const v = this.catVideoElRef.current;
-      if (v && v.duration) v.currentTime = (scrolled / track) * v.duration;
+  }
+  recLoopStart() {
+    if (this.recRafId) return;
+    const step = () => {
+      if (!this.recInView) { this.recRafId = 0; return; }
+      this.recRafId = requestAnimationFrame(step);
+      this.recComputeAndApply();
+    };
+    this.recRafId = requestAnimationFrame(step);
+  }
+  recComputeAndApply() {
+    const el = this.recRef.current; if (!el) return;
+    const vh = innerHeight, topOffset = 72;
+    const r = el.getBoundingClientRect();
+    const track = Math.max(1, el.offsetHeight - (vh - topOffset));
+    const scrolled = Math.min(track, Math.max(0, -r.top));
+    const target = scrolled / track;
+    const prev = this.recSmoothed || 0;
+    let p = prev + (target - prev) * 0.18;
+    if (Math.abs(p - target) < 0.0006) p = target;
+    this.recSmoothed = p;
+    if (Math.abs(p - prev) < 0.0008 && p !== 0 && p !== 1) return;
+    if (this.recBarRef.current) this.recBarRef.current.style.width = (p * 100) + '%';
+    const v = this.recVideoRef.current;
+    if (v && !this.state.recPosterOnly && v.duration) {
+      const want = p * v.duration;
+      if (Math.abs(v.currentTime - want) > 0.03) { try { v.currentTime = want; } catch (e) {} }
     }
+    if (this.recFadeRef.current) {
+      const fadeStart = 0.92;
+      const fo = p > fadeStart ? Math.min(1, (p - fadeStart) / (1 - fadeStart)) : 0;
+      this.recFadeRef.current.style.opacity = fo;
+    }
+    const stops = this.recStops;
+    let idx = 0;
+    for (let i = 0; i < stops.length; i++) if (p >= stops[i].desde) idx = i;
+    if (idx !== this.state.recActive) this.setState({ recActive: idx });
+  }
+  applyRecStop(idx, animate) {
+    const stop = this.recStops[idx];
+    const titleEl = this.recTitleRef.current; if (!titleEl) return;
+    const l1 = titleEl.querySelector('.rec-l1'), l2 = titleEl.querySelector('.rec-l2');
+    const labelEl = this.recLabelRef.current;
+    const setText = () => {
+      l1.textContent = stop.linea1; l2.textContent = stop.linea2;
+      if (labelEl) labelEl.textContent = this.recEtiqueta;
+      titleEl.classList.toggle('rec-final', !!stop.final);
+    };
+    if (!animate) { setText(); titleEl.classList.add('rec-in'); return; }
+    titleEl.classList.remove('rec-in'); titleEl.classList.add('rec-out');
+    clearTimeout(this._recSwapT);
+    this._recSwapT = setTimeout(() => {
+      setText();
+      titleEl.classList.remove('rec-out');
+      requestAnimationFrame(() => titleEl.classList.add('rec-in'));
+    }, 220);
+  }
+  recPickSrc() {
+    const conn = navigator.connection || navigator.webkitConnection || navigator.mozConnection;
+    const narrow = typeof matchMedia === 'function' && matchMedia('(max-width:860px)').matches;
+    const slow = !!(conn && (conn.saveData || /2g/.test(conn.effectiveType || '')));
+    return (narrow || slow) ? 'assets/recorrido-mobile.mp4' : 'assets/recorrido.mp4';
   }
 
   renderVals() {
@@ -778,11 +883,13 @@ class Component extends DCLogic {
       compareRef: this.compareRef, compareX: s.compareX,
       compareDrag: e => this.compareDrag(e), compareKey: e => this.compareKey(e),
       compareInsetPct: 100 - s.compareX,
-      catRef: this.catRef, catVideoElRef: this.catVideoElRef, catVideoSrc: this.catVideoSrc,
-      catSegments: this.categories.map((label, i) => ({
-        idx: i, label,
-        onClick: () => this.setState({ projFilter: label }, () => this.scrollToId('proyectos'))
-      })),
+      recReduced: this.recReducedMotion, recFull: !this.recReducedMotion, recEtiqueta: this.recEtiqueta,
+      recRef: this.recRef, recVideoRef: this.recVideoRef, recTitleRef: this.recTitleRef,
+      recLabelRef: this.recLabelRef, recBarRef: this.recBarRef, recFadeRef: this.recFadeRef,
+      recVideoSrc: (s.recLoaded && !s.recPosterOnly) ? this.recPickSrc() : '',
+      recOnError: () => this.setState({ recPosterOnly: true }),
+      recSkip: () => this.scrollToId('proyectos-grid'),
+      recOpenVideoProject: () => this.open(this.projects.findIndex(p => p.id === this.proyectoDelVideo)),
       open0: () => this.open(0), open1: () => this.open(1), open2: () => this.open(2), open3: () => this.open(3),
       openNext: () => this.open((v + 1) % this.projects.length),
       goHome: () => { if (v !== -1) this.setView(-1); else window.scrollTo({ top: 0, behavior: 'smooth' }); },
