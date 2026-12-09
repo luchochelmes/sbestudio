@@ -29,6 +29,9 @@ a:hover{color:#2B1A17}
 [data-card]:hover [data-arrow],[data-btn]:hover [data-arrow],[data-row]:hover [data-arrow]{transform:translateX(6px)}
 [data-rowtitle]{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 [data-row]:hover [data-rowtitle]{transform:translateX(14px)}
+[data-card] [data-arrow],[data-row] [data-arrow]{color:#6B6E47 !important}
+[data-card] [data-line],[data-row] [data-line]{background-image:linear-gradient(#6B6E47,#6B6E47) !important}
+.mb-tile{border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(43,26,23,.18)}
 @media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}}
 
 /* ---- Modo comentarios ---- */
@@ -78,15 +81,15 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
   <div style="max-width:1440px;height:100%;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px">
     <button onClick="{{ goHome }}" style="all:unset;cursor:pointer;display:flex;align-items:baseline;gap:12px">
       <span style="font-family:Gloock,serif;font-size:30px;line-height:1;color:#5C1A26;letter-spacing:-.01em">SB</span>
-      <span data-hide-sm="" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6B4A45">Diseño de interiores</span>
+      <span data-hide-sm="" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#6B4A45">Estudiante de Diseño de Interiores</span>
     </button>
     <div style="display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)">
       <div data-hide-sm="" style="display:flex;gap:clamp(16px,2.4vw,32px);font-size:15px">
-        <button onClick="{{ toProjects }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#5C1A26">Proyectos</button>
-        <button onClick="{{ toStudio }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#5C1A26">Estudio</button>
-        <button onClick="{{ toProcess }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#5C1A26">Proceso</button>
+        <button onClick="{{ toProjects }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#6B6E47">Proyectos</button>
+        <button onClick="{{ toStudio }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#6B6E47">Estudio</button>
+        <button onClick="{{ toProcess }}" style="all:unset;cursor:pointer;color:#2B1A17;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s" style-hover="border-bottom-color:#6B6E47">Proceso</button>
       </div>
-      <button data-btn="" onClick="{{ toContact }}" style="display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:0;border-radius:6px;background:#5C1A26;color:#F3EBDD;font:500 15px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .3s,transform .2s" style-hover="background:#44121C" style-active="transform:scale(.97)">Reservar consulta <span data-arrow="">→</span></button>
+      <button data-btn="" onClick="{{ toContact }}" style="display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:0;border-radius:6px;background:#6B6E47;color:#F3EBDD;font:500 15px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .3s,transform .2s" style-hover="background:#52543A" style-active="transform:scale(.97)">Reservar consulta <span data-arrow="">→</span></button>
     </div>
   </div>
 </nav>
@@ -97,7 +100,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     <div style="position:sticky;top:0;height:100vh;overflow:hidden">
       <div ref="{{ headRef }}" style="position:absolute;left:0;right:0;top:calc(72px + 7vh);will-change:transform,opacity">
         <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
-          <p style="grid-column:1 / 13;margin:0 0 24px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">SB — Estudio de interiorismo</p>
+          <p style="grid-column:1 / 13;margin:0 0 24px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">SB — Estudiante de Diseño de Interiores</p>
           <h1 style="grid-column:1 / 10;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,min(7vw,10vh),116px);line-height:.98;letter-spacing:-.02em;color:#5C1A26;text-wrap:balance">Espacios serenos, hechos para quedarse.</h1>
         </div>
       </div>
@@ -121,7 +124,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:40px">
       <p data-reveal="0" style="grid-column:1 / 4;margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(01) Enfoque</p>
       <h2 data-reveal="80" style="grid-column:4 / 12;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(30px,3.4vw,52px);line-height:1.15;letter-spacing:-.01em;color:#5C1A26;text-wrap:pretty">Un espacio bien resuelto se nota en cómo se vive, no solo en cómo se ve.</h2>
-      <p data-reveal="160" style="grid-column:4 / 10;margin:0;max-width:62ch;font-size:18px;line-height:1.65;color:#2B1A17;text-wrap:pretty">Cada proyecto empieza escuchando: rutinas, objetos que importan, la luz de cada ambiente y el presupuesto real. Con eso definimos una dirección material clara y la acompañamos hasta el último detalle de obra.</p>
+      <p data-reveal="160" style="grid-column:4 / 10;margin:0;max-width:62ch;font-size:18px;line-height:1.65;color:#2B1A17;text-wrap:pretty">Cada proyecto empieza escuchando: rutinas, objetos que importan, la luz de cada ambiente y el presupuesto real. Con eso defino una dirección material clara, armo un moodboard de referencias y la acompaño hasta el último detalle de obra.</p>
     </div>
   </section>
 
@@ -203,10 +206,16 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#E6D9C4 30%,#F1E8D9 50%,#E6D9C4 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
       </div>
       <div data-reveal="120" style="grid-column:7 / 13;display:flex;flex-direction:column;gap:28px">
-        <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(03) Estudio</p>
+        <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(03) Sobre mí</p>
         <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#5C1A26">Detrás de SB</h2>
-        <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">SB es un estudio de interiorismo con un trato directo: la misma persona que te recibe en la primera visita es quien diseña, elige cada material y está presente en obra.</p>
-        <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">Trabajo con materiales nobles, paletas cálidas y piezas hechas a medida, buscando interiores que envejezcan bien y se adapten a quienes los habitan.</p>
+        <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">Soy estudiante de Diseño de Interiores en la Universidad Provincial de Córdoba. Trabajo con un trato directo y personal: soy yo quien te recibe en la primera visita, quien diseña, elige cada material y está presente en obra.</p>
+        <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">Cada proyecto arranca con un moodboard propio: colores, texturas y referencias que después traduzco en materiales nobles, paletas cálidas y piezas hechas a medida, buscando interiores que envejezcan bien y se adapten a quienes los habitan.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;padding-top:8px">
+          <div class="mb-tile" style="width:104px;height:104px;transform:rotate(-4deg)"><image-slot id="moodboard-1" shape="rect" placeholder="Color"></image-slot></div>
+          <div class="mb-tile" style="width:104px;height:104px;transform:rotate(3deg);margin-top:16px"><image-slot id="moodboard-2" shape="rect" placeholder="Textura"></image-slot></div>
+          <div class="mb-tile" style="width:104px;height:104px;transform:rotate(-2deg)"><image-slot id="moodboard-3" shape="rect" placeholder="Material"></image-slot></div>
+          <div class="mb-tile" style="width:104px;height:104px;transform:rotate(4deg);margin-top:10px"><image-slot id="moodboard-4" shape="rect" placeholder="Referencia"></image-slot></div>
+        </div>
       </div>
     </div>
   </section>
@@ -238,7 +247,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:clamp(48px,6vw,88px)">
       <div data-reveal="0" style="grid-column:1 / 13;display:flex;flex-direction:column;gap:20px">
         <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#E2CFB3">(05) Proceso</p>
-        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#F3EBDD">Cómo trabajamos</h2>
+        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#F3EBDD">Cómo trabajo</h2>
       </div>
       <div data-reveal="0" style="grid-column:1 / 4;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(226,207,179,.4)">
         <span style="font-family:Gloock,serif;font-size:40px;line-height:1;color:#E2CFB3">01</span>
@@ -247,8 +256,8 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
       </div>
       <div data-reveal="100" style="grid-column:4 / 7;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(226,207,179,.4)">
         <span style="font-family:Gloock,serif;font-size:40px;line-height:1;color:#E2CFB3">02</span>
-        <h3 style="margin:0;font-size:20px;font-weight:600">Concepto</h3>
-        <p style="margin:0;font-size:16px;line-height:1.6;color:#EADCCB">Distribución, paleta y referencias materiales para validar la dirección.</p>
+        <h3 style="margin:0;font-size:20px;font-weight:600">Moodboard</h3>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#EADCCB">Armo un moodboard con paleta, texturas y referencias para validar la dirección juntos.</p>
       </div>
       <div data-reveal="200" style="grid-column:7 / 10;display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid rgba(226,207,179,.4)">
         <span style="font-family:Gloock,serif;font-size:40px;line-height:1;color:#E2CFB3">03</span>
@@ -367,7 +376,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
             <textarea value="{{ msg }}" onChange="{{ setMsg }}" rows="4" placeholder="Ambientes, metros aproximados, fechas…" style="padding:14px 16px;border-radius:6px;border:1px solid rgba(243,235,221,.4);background:transparent;color:#F3EBDD;font:16px/1.5 'Hanken Grotesk',sans-serif;outline:none;resize:vertical;transition:border-color .25s,background .25s" style-focus="border-color:#F3EBDD;background:rgba(243,235,221,.06)"></textarea>
           </label>
           <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-            <button data-btn="" type="submit" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border:0;border-radius:6px;background:#F3EBDD;color:#5C1A26;font:600 16px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .3s,transform .2s" style-hover="background:#FFFFFF" style-active="transform:scale(.97)">Reservar consulta <span data-arrow="">→</span></button>
+            <button data-btn="" type="submit" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border:0;border-radius:6px;background:#6B6E47;color:#F3EBDD;font:600 16px/1 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .3s,transform .2s" style-hover="background:#52543A" style-active="transform:scale(.97)">Reservar consulta <span data-arrow="">→</span></button>
             <span style="font-size:14px;color:#F3EBDD">{{ err }}</span>
           </div>
         </form>
@@ -383,7 +392,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
   <footer style="max-width:1440px;margin:clamp(96px,12vw,160px) auto 0;padding:0 clamp(20px,4vw,64px) 32px;display:flex;flex-direction:column;gap:24px">
     <div style="font-family:Gloock,serif;font-size:clamp(160px,30vw,440px);line-height:.78;letter-spacing:-.04em;color:#E2CFB3">SB</div>
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(226,207,179,.4);font-size:14px;color:#EADCCB">
-      <span>SB — Diseño de interiores</span>
+      <span>SB — Estudiante de Diseño de Interiores</span>
       <span>© 2026</span>
     </div>
   </footer>
@@ -400,22 +409,22 @@ class Component extends DCLogic {
     { id: 'p1', cover: 'uploads/portada-52634290.jpg', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
       lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
       brief: 'Una familia de cuatro necesitaba más amplitud en las áreas comunes sin perder el carácter original de la casa. El pedido era claro: menos pasillos, más lugares para estar juntos y espacio de guardado que no se note.',
-      solution: 'Se unificaron cocina, comedor y estar en un solo ambiente abierto al patio. La carpintería de roble a medida resuelve el guardado en todo el perímetro y los pisos calcáreos originales se restauraron y conservaron.',
+      solution: 'Unifiqué cocina, comedor y estar en un solo ambiente abierto al patio. Diseñé una carpintería de roble a medida que resuelve el guardado en todo el perímetro, y restauré los pisos calcáreos originales.',
       materials: ['Roble natural', 'Calcáreo restaurado', 'Lino', 'Microcemento'] },
     { id: 'p2', cover: 'uploads/despues.jpg', name: 'Departamento Lumen', kind: 'Reforma', loc: 'Rosario', year: '2024', area: '85 m²', scope: 'Reforma parcial',
       lead: 'Un departamento oscuro transformado en un espacio luminoso mediante una paleta clara y aberturas reubicadas.',
       brief: 'La propietaria buscaba un lugar de calma para trabajar desde casa. El departamento tenía poca luz natural y una distribución fragmentada en ambientes pequeños.',
-      solution: 'Se eliminó un tabique para integrar el estar con el escritorio y se reemplazaron puertas ciegas por paños vidriados. La paleta de cal y madera clara multiplica la luz disponible.',
+      solution: 'Eliminé un tabique para integrar el estar con el escritorio y reemplacé las puertas ciegas por paños vidriados. Elegí una paleta de cal y madera clara que multiplica la luz disponible.',
       materials: ['Pintura a la cal', 'Fresno', 'Vidrio esmerilado', 'Algodón'] },
     { id: 'p3', cover: 'uploads/portada.jpg', name: 'Café Ocre', kind: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
       lead: 'Un café de barrio pensado para quedarse: barra de terrazo, luz cálida y asientos que invitan a una segunda taza.',
       brief: 'Los dueños querían un local que funcionara tanto para el paso rápido de la mañana como para encuentros largos por la tarde, con un presupuesto ajustado.',
-      solution: 'Una barra central ordena los dos ritmos de uso. Los tonos tierra y el terrazo hecho in situ dan identidad con materiales locales y de bajo mantenimiento.',
+      solution: 'Propuse una barra central que ordena los dos ritmos de uso. Elegí tonos tierra y un terrazo hecho in situ para darle identidad con materiales locales y de bajo mantenimiento.',
       materials: ['Terrazo in situ', 'Ladrillo visto', 'Cuero curtido', 'Latón'] },
     { id: 'p4', name: 'Estudio Nogal', kind: 'Oficina', loc: 'Buenos Aires', year: '2023', area: '60 m²', scope: 'Interiorismo y mobiliario',
       lead: 'Una oficina pequeña para un equipo creativo, con mobiliario a medida que se adapta a distintos modos de trabajo.',
       brief: 'Un equipo de seis personas necesitaba concentración, reuniones y un espacio para recibir clientes en una sola planta.',
-      solution: 'Una biblioteca de nogal divide sin cerrar y alberga material, plantas y archivo. Las mesas móviles permiten pasar de la rutina diaria a una presentación en minutos.',
+      solution: 'Diseñé una biblioteca de nogal que divide sin cerrar y alberga material, plantas y archivo. Sumé mesas móviles para pasar de la rutina diaria a una presentación en minutos.',
       materials: ['Nogal', 'Linóleo', 'Acero pintado', 'Lana'] }
   ];
 
