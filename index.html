@@ -43,24 +43,6 @@ a:hover{color:#2B1A17}
 .mb-tile{border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(43,26,23,.18)}
 #proyectos{scroll-margin-top:72px}
 .proj-grid{--fila-h:clamp(280px,34vw,520px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--fila-h);gap:6px;margin-top:8px;scroll-margin-top:72px}
-.rec2-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,4vw,64px);height:100%}
-.rec2-title{position:relative;z-index:2;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(48px,7vw,120px);line-height:.95;letter-spacing:-.02em;color:#5C1A26}
-.rec2-panel{position:relative;overflow:hidden;border-radius:6px;background:#2B1A17;aspect-ratio:3/4;height:calc(100svh - 72px)}
-.rec2-viewport{position:absolute;inset:0;overflow:hidden;will-change:transform}
-.rec2-strip{position:absolute;top:0;left:0;height:100%;will-change:transform}
-.rec2-strip img{position:absolute;top:0;height:100%;width:auto;display:block;object-fit:cover}
-.rec2-strip img:not(:first-child){mask-image:linear-gradient(to right,transparent 0,#000 60px,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 60px,#000 100%)}
-.rec2-mgrad{display:none;position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(43,26,23,.55) 0%,rgba(43,26,23,0) 50%);pointer-events:none}
-.rec2-dots{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:8px}
-.rec2-dot{width:6px;height:6px;border-radius:50%;background:rgba(243,235,221,.4);transition:background .3s,transform .3s}
-.rec2-dot.on{background:#F3EBDD;transform:scale(1.4)}
-@media (max-width:860px){
-  .rec2-sticky{display:flex;align-items:center}
-  .rec2-row{display:grid;grid-template-columns:1fr;grid-template-areas:"stack";height:auto;width:100%;gap:0;align-items:stretch}
-  .rec2-panel{grid-area:stack;width:100%;height:auto}
-  .rec2-mgrad{grid-area:stack;display:block;align-self:stretch}
-  .rec2-title{grid-area:stack;position:relative;align-self:end;justify-self:start;margin:0 20px 24px;font-size:clamp(32px,9vw,56px);color:#F3EBDD}
-}
 .proj-cell{position:relative;cursor:pointer;overflow:hidden;background:#E6D9C4;outline:none}
 .proj-cell image-slot{display:block;width:100%;height:100%}
 .proj-cat{display:inline-block;font:600 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E2CFB3;opacity:0;transform:translateX(30px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
@@ -213,41 +195,9 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         </sc-for>
       </div>
 
-      <sc-if value="{{ recReduced }}" hint-placeholder-val="{{ false }}">
-      <div aria-label="Recorrido fotográfico del dormitorio" style="grid-column:1 / 13;display:flex;flex-direction:column;gap:20px">
-        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-.02em;color:#5C1A26">Recorrido</h2>
-        <div style="display:flex;flex-direction:column;gap:12px;max-width:420px">
-          <img src="uploads/recorrido/01-frontal.webp" alt="Dormitorio, vista frontal de la cama contra la pared de listones de madera" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px">
-          <img src="uploads/recorrido/02-lateral.webp" alt="Dormitorio, vista lateral de la cama junto al placard con el estante curvo" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px">
-          <img src="uploads/recorrido/03-escritorio.webp" alt="Dormitorio, pared con el televisor y el escritorio flotante" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px">
-        </div>
+      <div style="grid-column:1 / 13;position:relative;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#2B1A17">
+        <video ref="{{ projVideoRef }}" aria-hidden="true" muted="" loop="" playsInline="" preload="metadata" poster="uploads/proyectos-poster.jpg" src="assets/proyectos.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
       </div>
-      </sc-if>
-
-      <sc-if value="{{ recFull }}" hint-placeholder-val="{{ true }}">
-      <div ref="{{ recRef }}" aria-label="Recorrido fotográfico del dormitorio" style="grid-column:1 / 13;position:relative;height:400svh">
-        <div class="rec2-sticky" style="position:sticky;top:72px;height:calc(100svh - 72px);overflow:hidden">
-          <div class="rec2-row">
-            <h2 class="rec2-title">Recorrido</h2>
-            <div class="rec2-panel">
-              <div class="rec2-mgrad"></div>
-              <div ref="{{ recViewportRef }}" class="rec2-viewport">
-                <div ref="{{ recStripRef }}" class="rec2-strip">
-                  <img src="uploads/recorrido/01-frontal.webp" alt="Dormitorio, vista frontal de la cama contra la pared de listones de madera" fetchpriority="high">
-                  <img src="uploads/recorrido/02-lateral.webp" alt="Dormitorio, vista lateral de la cama junto al placard con el estante curvo" loading="lazy">
-                  <img src="uploads/recorrido/03-escritorio.webp" alt="Dormitorio, pared con el televisor y el escritorio flotante" loading="lazy">
-                </div>
-              </div>
-              <div class="rec2-dots">
-                <span class="rec2-dot on" data-rec-dot="0"></span>
-                <span class="rec2-dot" data-rec-dot="1"></span>
-                <span class="rec2-dot" data-rec-dot="2"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      </sc-if>
 
       <div id="proyectos-grid" class="proj-grid" style="grid-column:1 / 13">
         <sc-for list="{{ gridItems }}" as="g" hint-placeholder-count="4">
@@ -525,8 +475,8 @@ class Component extends DCLogic {
     heroIdx: 0, heroElapsed: 0, projFilter: 'Todos', compareX: 60,
     };
   navRef = React.createRef(); detRef = React.createRef(); compareRef = React.createRef();
-  recRef = React.createRef(); recViewportRef = React.createRef(); recStripRef = React.createRef();
-  recReducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  projVideoRef = React.createRef();
+  motionReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   projects = [
     { id: 'p1', slug: 'casa-alameda', cover: 'uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
       lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
@@ -605,25 +555,15 @@ class Component extends DCLogic {
     this.onVis = () => { this.heroPausedFlags.hidden = document.hidden; };
     document.addEventListener('visibilitychange', this.onVis);
     this.heroTimer = setInterval(() => this.heroTick(), 50);
-    if (!this.recReducedMotion) {
-      this.recIO = new IntersectionObserver(entries => entries.forEach(en => {
-        this.recInView = en.isIntersecting;
-        if (en.isIntersecting) this.recLoopStart();
-      }), { rootMargin: '400px 0px 400px 0px' });
-      if (this.recRef.current) this.recIO.observe(this.recRef.current);
-      window.addEventListener('resize', this.recOnResize = () => { this.recGeom = null; });
-    }
+    if (!this.motionReduced && this.projVideoRef.current) this.projVideoRef.current.play().catch(() => {});
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
     window.removeEventListener('popstate', this.onPopState);
     document.removeEventListener('visibilitychange', this.onVis);
-    if (this.recOnResize) window.removeEventListener('resize', this.recOnResize);
     clearInterval(this.heroTimer);
     if (this.io) this.io.disconnect();
-    if (this.recIO) this.recIO.disconnect();
-    cancelAnimationFrame(this.recRafId);
     clearTimeout(this.skT);
   }
   heroTick() {
@@ -775,70 +715,6 @@ class Component extends DCLogic {
     const d = this.detRef.current;
     if (d) { const k = Math.min(1, y / vh); d.style.transform = `translateY(${y * 0.25}px) scale(${1 + k * 0.06})`; }
   }
-  recLoopStart() {
-    if (this.recRafId) return;
-    const step = () => {
-      if (!this.recInView) { this.recRafId = 0; return; }
-      this.recRafId = requestAnimationFrame(step);
-      this.recComputeAndApply();
-    };
-    this.recRafId = requestAnimationFrame(step);
-  }
-  // Measures the 3 rendered photo widths (height:100% of the panel, width auto-from-aspect)
-  // and derives, per photo, the translateX that centers it in the panel -- the 3 "paradas".
-  recMeasure() {
-    const strip = this.recStripRef.current, viewport = this.recViewportRef.current;
-    if (!strip || !viewport) return false;
-    const imgs = Array.from(strip.querySelectorAll('img'));
-    if (imgs.length < 3 || imgs.some(im => !im.complete || !im.naturalWidth)) return false;
-    const panelW = viewport.clientWidth, panelH = viewport.clientHeight;
-    if (!panelW || !panelH) return false;
-    const OVERLAP = 60;
-    let x = 0; const offsets = [], widths = [];
-    imgs.forEach(im => {
-      const w = (im.naturalWidth / im.naturalHeight) * panelH;
-      offsets.push(x); widths.push(w);
-      im.style.left = x + 'px'; im.style.width = w + 'px';
-      x += w - OVERLAP;
-    });
-    const totalW = offsets[2] + widths[2];
-    strip.style.width = totalW + 'px';
-    const xAt = i => panelW / 2 - (offsets[i] + widths[i] / 2);
-    this.recGeom = { xKeyframes: [xAt(0), xAt(1), xAt(2)], scaleKeyframes: [1.03, 1.09, 1.04] };
-    return true;
-  }
-  recComputeAndApply() {
-    const el = this.recRef.current; if (!el) return;
-    if (!this.recGeom && !this.recMeasure()) return;
-    const vh = innerHeight, topOffset = 72;
-    const r = el.getBoundingClientRect();
-    const track = Math.max(1, el.offsetHeight - (vh - topOffset));
-    const scrolled = Math.min(track, Math.max(0, -r.top));
-    const target = scrolled / track;
-    const prev = this.recSmoothed || 0;
-    let p = prev + (target - prev) * 0.18;
-    if (Math.abs(p - target) < 0.0006) p = target;
-    this.recSmoothed = p;
-    if (Math.abs(p - prev) < 0.0008 && p !== 0 && p !== 1) return;
-    const { xKeyframes, scaleKeyframes } = this.recGeom;
-    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    let x, scale;
-    if (p <= 0.5) {
-      const t = ease(p / 0.5);
-      x = xKeyframes[0] + (xKeyframes[1] - xKeyframes[0]) * t;
-      scale = scaleKeyframes[0] + (scaleKeyframes[1] - scaleKeyframes[0]) * t;
-    } else {
-      const t = ease((p - 0.5) / 0.5);
-      x = xKeyframes[1] + (xKeyframes[2] - xKeyframes[1]) * t;
-      scale = scaleKeyframes[1] + (scaleKeyframes[2] - scaleKeyframes[1]) * t;
-    }
-    const strip = this.recStripRef.current, viewport = this.recViewportRef.current;
-    if (strip) strip.style.transform = `translate3d(${x}px,0,0)`;
-    if (viewport) viewport.style.transform = `scale(${scale})`;
-    const idx = p < 0.25 ? 0 : (p < 0.75 ? 1 : 2);
-    document.querySelectorAll('[data-rec-dot]').forEach(d => d.classList.toggle('on', Number(d.dataset.recDot) === idx));
-  }
-
   renderVals() {
     const s = this.state, v = s.view;
     const cur = v !== null && v >= 0 ? this.projects[v] : this.projects[0];
@@ -873,8 +749,7 @@ class Component extends DCLogic {
       compareRef: this.compareRef, compareX: s.compareX,
       compareDrag: e => this.compareDrag(e), compareKey: e => this.compareKey(e),
       compareInsetPct: 100 - s.compareX,
-      recReduced: this.recReducedMotion, recFull: !this.recReducedMotion,
-      recRef: this.recRef, recViewportRef: this.recViewportRef, recStripRef: this.recStripRef,
+      projVideoRef: this.projVideoRef,
       open0: () => this.open(0), open1: () => this.open(1), open2: () => this.open(2), open3: () => this.open(3),
       openNext: () => this.open((v + 1) % this.projects.length),
       goHome: () => { if (v !== -1) this.setView(-1); else window.scrollTo({ top: 0, behavior: 'smooth' }); },
