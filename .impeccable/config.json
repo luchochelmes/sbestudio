@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-12-08T23:47:20.695Z",
         "reason": "verbatim import of user's pre-existing Claude Design project; 1.2 line-height is on a short display-serif pull-quote (not flowing body text), part of the user's existing design"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T17:57:00.654Z",
+        "reason": "Literal wood-grain and linen-weave swatches in the moodboard pieces, representing real material samples (Roble natural, Lino crudo) — not decorative filler"
       }
     ]
   }
