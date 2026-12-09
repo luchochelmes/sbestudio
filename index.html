@@ -39,11 +39,40 @@ a:hover{color:#2B1A17}
 [data-card] [data-arrow],[data-row] [data-arrow]{color:#65683F !important}
 [data-card] [data-line],[data-row] [data-line]{background-image:linear-gradient(#65683F,#65683F) !important}
 .mb-tile{border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(43,26,23,.18)}
+.proj-grid{--fila-h:clamp(280px,34vw,520px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--fila-h);gap:6px;margin-top:8px}
+.proj-cell{position:relative;cursor:pointer;overflow:hidden;background:#E6D9C4;outline:none}
+.proj-cell image-slot{display:block;width:100%;height:100%}
+.proj-cat{display:inline-block;font:600 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E2CFB3;opacity:0;transform:translateX(30px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
+.proj-name{display:inline-block;margin-top:6px;font-family:Gloock,serif;font-size:clamp(22px,2.4vw,30px);color:#F3EBDD;opacity:0;transform:translateX(-30px);transition:opacity .35s ease .05s,transform .5s cubic-bezier(.22,.61,.36,1) .05s}
+.proj-cell:hover .proj-cat,.proj-cell:focus-visible .proj-cat,.proj-cell:hover .proj-name,.proj-cell:focus-visible .proj-name{opacity:1;transform:none}
+.proj-cell:focus-visible{box-shadow:inset 0 0 0 3px #F3EBDD}
+@media (hover:none){.proj-cat,.proj-name{opacity:1;transform:none}}
+@media (max-width:1023px) and (min-width:640px){.proj-grid{grid-template-columns:repeat(2,1fr)}.proj-cell{grid-column:span 1 !important}}
+@media (max-width:639px){.proj-grid{grid-template-columns:1fr;--fila-h:clamp(240px,75vw,420px)}.proj-cell{grid-column:1 / -1 !important}}
+.memoria{border-top:1px solid rgba(43,26,23,.2);border-bottom:1px solid rgba(43,26,23,.2)}
+.memoria summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:600 13px/1 'Hanken Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#2B1A17;cursor:pointer;list-style:none}
+.memoria summary::-webkit-details-marker{display:none}
+.memoria summary::after{content:'→';font-size:16px;flex:none}
+.memoria[open] summary::after{content:'—'}
+.memoria summary:hover{color:#5C1A26}
+.memoria-body{overflow:hidden;max-height:0;opacity:0;transition:max-height .4s cubic-bezier(.2,.7,.2,1),opacity .4s ease}
+.memoria-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:4px 0 32px;max-width:68ch}
+@media (max-width:860px){.memoria-inner{grid-template-columns:1fr;max-width:none}}
+.memoria-inner p{margin:0;font-size:16px;line-height:1.65;color:#2B1A17}
+.memoria-inner h3{margin:0 0 12px;font-family:Gloock,serif;font-weight:400;font-size:22px;color:#5C1A26}
+.compare{position:relative;width:100%;aspect-ratio:2.2/1;border-radius:0;overflow:hidden;background:#E6D9C4;touch-action:pan-y;cursor:ew-resize}
+.compare image-slot{display:block;width:100%;height:100%}
+.compare .cmp-after{position:absolute;inset:0}
+.compare .cmp-before{position:absolute;inset:0;z-index:1}
+.compare .cmp-handle{position:absolute;top:0;bottom:0;width:2px;background:#F3EBDD;z-index:3;pointer-events:none}
+.compare .cmp-knob{position:absolute;top:50%;width:72px;height:72px;border-radius:50%;background:#5C1A26;color:#F3EBDD;display:flex;align-items:center;justify-content:center;font:600 10px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:translate(-50%,-50%);z-index:4;box-shadow:0 6px 18px rgba(43,26,23,.3)}
+.compare .cmp-tag{position:absolute;top:16px;z-index:4;padding:6px 12px;border-radius:4px;background:rgba(243,235,221,.85);color:#2B1A17;font:600 11px/1 'Hanken Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:639px){.compare{aspect-ratio:4/3}}
 [data-show-sm]{display:none !important}
 .mnav-panel{position:fixed;inset:72px 0 0 0;z-index:48;background:#F3EBDD;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;flex-direction:column;gap:4px;padding:24px clamp(20px,4vw,64px)}
 .mnav-panel.mnav-open{opacity:1;transform:translateY(0);pointer-events:auto}
 .mnav-panel button{all:unset;cursor:pointer;padding:16px 0;font-size:20px;border-bottom:1px solid rgba(92,26,38,.15);color:#2B1A17}
-@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}[data-screen-label="Hero"]{height:170svh !important}}
+@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}}
 
 /* ---- Modo comentarios ---- */
 body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
@@ -114,61 +143,30 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <main>
-  <section ref="{{ heroRef }}" data-screen-label="Hero" style="position:relative;height:280svh">
-    <div style="position:sticky;top:0;height:100svh;overflow:hidden">
-      <div ref="{{ headRef }}" style="position:absolute;left:0;right:0;top:calc(72px + 7svh);will-change:transform,opacity">
-        <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
-          <p style="grid-column:1 / 13;margin:0 0 24px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">SB — Estudiante de Diseño de Interiores</p>
-          <h1 style="grid-column:1 / 10;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,min(7vw,10svh),116px);line-height:.98;letter-spacing:-.02em;color:#5C1A26;text-wrap:balance">Diseño con intención, espacios con identidad.</h1>
+  <section data-screen-label="Hero" style="position:relative;height:calc(100svh - 72px);min-height:420px;overflow:hidden;background:#E2CFB3" onMouseEnter="{{ heroMouseEnter }}" onMouseLeave="{{ heroMouseLeave }}" onFocus="{{ heroFocusIn }}" onBlur="{{ heroFocusOut }}" onPointerDown="{{ heroTouchStart }}" onPointerUp="{{ heroTouchEnd }}">
+    <sc-for list="{{ heroSlidesView }}" as="hs" hint-placeholder-count="3">
+      <div style="position:absolute;inset:0;opacity:{{ hs.opacity }};transition:opacity 1.2s ease">
+        <div style="position:absolute;inset:0;transform:scale({{ hs.scale }});transition:transform 5.2s linear">
+          <image-slot id="hero-slide-{{ hs.id }}" shape="rect" src="{{ hs.cover }}" alt="{{ hs.name }}" placeholder="{{ hs.name }}"></image-slot>
         </div>
       </div>
-      <div ref="{{ leftRef }}" data-hide-sm="" style="position:absolute;left:clamp(20px,4vw,64px);bottom:12svh;width:13vw;aspect-ratio:3/4;border-radius:6px;overflow:hidden;will-change:transform">
-        <image-slot id="hero-l" shape="rect" src="uploads/portada.webp" alt="Detalle de material: tono crema cálido" placeholder="Detalle material"></image-slot>
-        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#AF8E71 30%,#D3B69C 50%,#AF8E71 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
-      </div>
-      <div ref="{{ rightRef }}" data-hide-sm="" style="position:absolute;right:clamp(20px,4vw,64px);bottom:26svh;width:10vw;aspect-ratio:4/5;border-radius:6px;overflow:hidden;will-change:transform">
-        <image-slot id="hero-r" shape="rect" src="uploads/portada-f36aa089.jpg" alt="Fachada de una vivienda de ladrillo con jardín" placeholder="Objeto"></image-slot>
-        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#817568 30%,#AAA094 50%,#817568 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
-      </div>
-      <div ref="{{ frameRef }}" style="position:absolute;left:50%;bottom:6svh;width:36vw;height:42svh;transform:translateX(-50%);border-radius:6px;overflow:hidden;will-change:width,height">
-        <image-slot id="hero-main" shape="rect" src="uploads/portada-961e6819.jpg" alt="Living luminoso con claraboya, plantas y piso de madera" placeholder="Foto principal — ambiente insignia"></image-slot>
-        <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#8B8066 30%,#B3A992 50%,#8B8066 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
-      </div>
-      <p ref="{{ cueRef }}" style="position:absolute;left:clamp(20px,4vw,64px);bottom:4svh;margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">Desliza para entrar ↓</p>
-
-      <div ref="{{ chipsRef }}" data-hide-sm="" style="position:absolute;left:clamp(20px,4vw,64px);top:38svh;display:flex;gap:10px;will-change:transform,opacity">
-        <div style="transform:rotate(-2deg);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;padding:10px 10px 8px;border-radius:4px;box-shadow:0 10px 24px rgba(43,26,23,.18)">
-          <span style="display:block;width:46px;height:46px;border-radius:3px;background:#5C1A26"></span>
-          <span style="font:600 11px/1.3 'Hanken Grotesk',sans-serif;color:#2B1A17;text-align:center">Bordó<br>vino</span>
-        </div>
-        <div style="transform:rotate(3deg);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;padding:10px 10px 8px;border-radius:4px;box-shadow:0 10px 24px rgba(43,26,23,.18);margin-top:14px">
-          <span style="display:block;width:46px;height:46px;border-radius:3px;background:#65683F"></span>
-          <span style="font:600 11px/1.3 'Hanken Grotesk',sans-serif;color:#2B1A17;text-align:center">Oliva<br>seco</span>
-        </div>
-        <div style="transform:rotate(-1deg);display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;padding:10px 10px 8px;border-radius:4px;box-shadow:0 10px 24px rgba(43,26,23,.18)">
-          <span style="display:block;width:46px;height:46px;border-radius:3px;background:#E2CFB3"></span>
-          <span style="font:600 11px/1.3 'Hanken Grotesk',sans-serif;color:#2B1A17;text-align:center">Arena<br>tostada</span>
-        </div>
-      </div>
-
-      <div ref="{{ swatchRef }}" data-hide-sm="" style="position:absolute;right:clamp(20px,4vw,64px);top:42svh;will-change:transform,opacity">
-        <div style="transform:rotate(4deg);width:92px;background:#fff;padding:8px 8px 10px;border-radius:4px;box-shadow:0 10px 24px rgba(43,26,23,.18)">
-          <div style="width:100%;aspect-ratio:1;border-radius:2px;background:repeating-linear-gradient(100deg,#B98654 0px,#C89566 6px,#AE7B49 12px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)"></div>
-          <p style="margin:8px 0 0;font:600 11px/1.35 'Hanken Grotesk',sans-serif;color:#2B1A17;text-align:center">MAD-01<br>Roble natural</p>
-        </div>
-      </div>
-
-      <div ref="{{ tagRef }}" data-hide-sm="" style="position:absolute;left:clamp(20px,4vw,64px);bottom:34svh;will-change:transform,opacity">
-        <div style="transform:rotate(-3deg);width:92px;background:#fff;padding:8px 8px 10px;border-radius:4px;box-shadow:0 10px 24px rgba(43,26,23,.18)">
-          <div style="width:100%;aspect-ratio:1;border-radius:2px;background:repeating-linear-gradient(45deg,#EADFCB 0px,#EADFCB 4px,#DDCFB2 4px,#DDCFB2 8px)"></div>
-          <p style="margin:8px 0 0;font:600 11px/1.35 'Hanken Grotesk',sans-serif;color:#2B1A17;text-align:center">TEX-03<br>Lino crudo</p>
-        </div>
-      </div>
-
-      <div ref="{{ noteRef }}" data-hide-sm="" style="position:absolute;right:clamp(20px,4vw,64px);bottom:14svh;will-change:transform,opacity">
-        <div style="transform:rotate(2deg);width:150px;background:#FBF4E3;padding:16px 16px 20px;border-radius:2px;box-shadow:0 10px 24px rgba(43,26,23,.2)">
-          <p style="margin:0;font-family:'Caveat',cursive;font-size:22px;line-height:1.25;color:#2B1A17">Visita 14/03 — luz de la tarde, calma.</p>
-        </div>
+    </sc-for>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.6) 0%,rgba(43,26,23,0) 55%);pointer-events:none"></div>
+    <div style="position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);top:clamp(96px,16vw,168px);pointer-events:none">
+      <h1 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,6.4vw,64px);line-height:1.05;color:#F3EBDD;max-width:16ch;text-wrap:balance">Diseño con intención, espacios con identidad.</h1>
+    </div>
+    <button onClick="{{ heroOpenActive }}" style="all:unset;cursor:pointer;position:absolute;right:clamp(20px,4vw,64px);bottom:clamp(56px,7vw,88px);text-align:right;max-width:60vw">
+      <span style="display:block;font-family:Gloock,serif;font-size:clamp(22px,2.6vw,28px);color:#F3EBDD">{{ heroActive.name }}</span>
+      <span style="display:block;margin-top:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E2CFB3">{{ heroCategoryLine }}</span>
+    </button>
+    <div style="position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(56px,7vw,88px);display:flex;align-items:center;gap:14px">
+      <button onClick="{{ heroToggle }}" aria-label="Pausar o reanudar el carrusel" style="all:unset;cursor:pointer;color:#F3EBDD;font-size:13px;opacity:.85">{{ heroPausedLabel }}</button>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ heroIndicators }}" as="hi" hint-placeholder-count="3">
+          <button onClick="{{ hi.onClick }}" aria-label="Ir al proyecto" style="all:unset;cursor:pointer;width:34px;height:3px;background:rgba(243,235,221,.35);position:relative;overflow:hidden">
+            <span style="position:absolute;inset:0;width:{{ hi.fill }}%;background:#F3EBDD"></span>
+          </button>
+        </sc-for>
       </div>
     </div>
   </section>
@@ -190,65 +188,45 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         </div>
       </div>
 
-      <article data-card="" data-reveal="0" onClick="{{ open0 }}" style="grid-column:1 / 8;cursor:pointer;display:flex;flex-direction:column;gap:20px">
-        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#E6D9C4">
-          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p1" shape="rect" src="uploads/portada-52634290.jpg" alt="Casa Alameda: cocina y estar integrados con hormigón a la vista" placeholder="Casa Alameda — portada"></image-slot></div>
-          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#5F5B54 30%,#8D8982 50%,#5F5B54 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
-          <span style="font-size:13px;color:#6B4A45">01</span>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Casa Alameda</span></h3>
-            <p style="margin:0;font-size:15px;color:#6B4A45">Vivienda · Buenos Aires · 2025</p>
-          </div>
-          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
-        </div>
-      </article>
+      <div data-reveal="40" style="grid-column:1 / 13;display:flex;gap:10px;flex-wrap:wrap">
+        <sc-for list="{{ projFilters }}" as="f" hint-placeholder-count="5">
+          <button onClick="{{ f.onClick }}" style="height:36px;padding:0 18px;border-radius:9999px;border:0;background:{{ f.bg }};color:{{ f.fg }};font:600 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s">{{ f.label }}</button>
+        </sc-for>
+      </div>
 
-      <article data-card="" data-reveal="120" onClick="{{ open1 }}" style="grid-column:9 / 13;margin-top:22%;cursor:pointer;display:flex;flex-direction:column;gap:20px">
-        <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#E6D9C4">
-          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p2" shape="rect" src="uploads/portada-961e6819.jpg" alt="Departamento Lumen: ambiente luminoso con claraboya" placeholder="Departamento Lumen — portada"></image-slot></div>
-          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#8B8066 30%,#B3A992 50%,#8B8066 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
-          <span style="font-size:13px;color:#6B4A45">02</span>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Departamento Lumen</span></h3>
-            <p style="margin:0;font-size:15px;color:#6B4A45">Reforma · Rosario · 2024</p>
-          </div>
-          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
-        </div>
-      </article>
+      <div class="proj-grid" style="grid-column:1 / 13">
+        <sc-for list="{{ gridItems }}" as="g" hint-placeholder-count="4">
+          <article class="proj-cell" onClick="{{ g.open }}" onKeyDown="{{ g.keyOpen }}" tabindex="0" role="link" aria-label="{{ g.name }}, {{ g.category }}" style="grid-column:span {{ g.span }}">
+            <image-slot id="grid-{{ g.id }}" shape="rect" src="{{ g.cover }}" alt="{{ g.name }}" placeholder="{{ g.name }}"></image-slot>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.55) 0%,rgba(43,26,23,0) 60%);pointer-events:none"></div>
+            <div style="position:absolute;left:28px;bottom:24px;right:28px;pointer-events:none">
+              <span class="proj-cat">{{ g.category }}</span><br>
+              <span class="proj-name">{{ g.name }}</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
 
-      <article data-card="" data-reveal="0" onClick="{{ open2 }}" style="grid-column:2 / 6;cursor:pointer;display:flex;flex-direction:column;gap:20px">
-        <div style="position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#E6D9C4">
-          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p3" shape="rect" src="uploads/portada.jpg" alt="Café Ocre: barra de terrazo y luz cálida" placeholder="Café Ocre — portada"></image-slot></div>
-          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#666261 30%,#928F8E 50%,#666261 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
+  <section style="padding:0 0 clamp(80px,10vw,128px)">
+    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:28px">
+      <div data-reveal="0" style="grid-column:1 / 9;max-width:900px;display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B4A45">• El proceso</p>
+        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,4.4vw,56px);line-height:1.1;color:#5C1A26;text-wrap:balance">Del proyecto<br>al espacio habitado.</h2>
+        <p style="margin:0;max-width:62ch;font-size:18px;line-height:1.6;color:#2B1A17">Cada proyecto se piensa antes de construirse. Desliza para comparar la propuesta con el resultado.</p>
+        <button onClick="{{ toProcess }}" style="all:unset;cursor:pointer;align-self:flex-start;font-size:15px;color:#5C1A26;border-bottom:1px solid #5C1A26;padding-bottom:2px">Conoce cómo trabajo</button>
+      </div>
+      <div data-reveal="80" style="grid-column:1 / 13">
+        <div ref="{{ compareRef }}" class="compare" onPointerDown="{{ compareDrag }}">
+          <div class="cmp-after"><image-slot id="compare-after" shape="rect" placeholder="Después"></image-slot></div>
+          <div class="cmp-before" style="clip-path:inset(0 {{ compareInsetPct }}% 0 0)"><image-slot id="compare-before" shape="rect" placeholder="Antes"></image-slot></div>
+          <span class="cmp-tag" style="left:16px">Antes</span>
+          <span class="cmp-tag" style="right:16px">Después</span>
+          <div class="cmp-handle" style="left:{{ compareX }}%"></div>
+          <div class="cmp-knob" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ compareX }}" aria-label="Comparar antes y después" onKeyDown="{{ compareKey }}" style="left:{{ compareX }}%">ARRASTRA</div>
         </div>
-        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
-          <span style="font-size:13px;color:#6B4A45">03</span>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Café Ocre</span></h3>
-            <p style="margin:0;font-size:15px;color:#6B4A45">Comercial · Córdoba · 2024</p>
-          </div>
-          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
-        </div>
-      </article>
-
-      <article data-card="" data-reveal="120" onClick="{{ open3 }}" style="grid-column:7 / 13;margin-top:30%;cursor:pointer;display:flex;flex-direction:column;gap:20px">
-        <div style="position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#E6D9C4">
-          <div data-zoom="" style="position:absolute;inset:0"><image-slot id="cover-p4" shape="rect" src="uploads/despues-nogal.jpg" alt="Estudio Nogal: carpintería y luces empotradas" placeholder="Estudio Nogal — portada"></image-slot></div>
-          <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#6A6658 30%,#969386 50%,#6A6658 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
-        </div>
-        <div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline">
-          <span style="font-size:13px;color:#6B4A45">04</span>
-          <div style="display:flex;flex-direction:column;gap:6px">
-            <h3 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Estudio Nogal</span></h3>
-            <p style="margin:0;font-size:15px;color:#6B4A45">Oficina · Buenos Aires · 2023</p>
-          </div>
-          <span data-arrow="" style="font-size:22px;color:#5C1A26">→</span>
-        </div>
-      </article>
+      </div>
     </div>
   </section>
 
@@ -367,29 +345,31 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     </div>
   </section>
 
-  <section style="padding:0 0 clamp(80px,10vw,128px)">
+  <section style="padding:0 0 clamp(8px,1vw,16px)">
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
-      <div data-reveal="0" style="grid-column:4 / 10;display:flex;flex-direction:column;gap:20px">
-        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:32px;color:#5C1A26">El encargo</h2>
-        <p style="margin:0;max-width:62ch;font-size:18px;line-height:1.65;text-wrap:pretty">{{ cur.brief }}</p>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding:0 0 clamp(80px,10vw,128px)">
-    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:28px">
-      <div data-reveal="0" style="grid-column:4 / 10;display:flex;flex-direction:column;gap:16px">
-        <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:32px;color:#5C1A26">El tablero</h2>
-        <p style="margin:0;max-width:62ch;font-size:18px;line-height:1.65;text-wrap:pretty">{{ cur.solution }}</p>
-      </div>
-      <div data-reveal="80" style="grid-column:4 / 13;display:flex;flex-wrap:wrap;gap:18px;padding-top:8px">
-        <sc-for list="{{ cur.materials }}" as="m" hint-placeholder-count="4">
-          <div style="display:flex;flex-direction:column;gap:8px;width:108px">
-            <span style="display:block;width:100%;aspect-ratio:1;border-radius:6px;background:{{ m.color }};box-shadow:0 6px 16px rgba(43,26,23,.18)"></span>
-            <span style="font-size:13px;line-height:1.3;color:#2B1A17">{{ m.name }}</span>
+      <details class="memoria" style="grid-column:1 / 13">
+        <summary>Memoria descriptiva</summary>
+        <div class="memoria-body">
+          <div class="memoria-inner">
+            <div>
+              <h3>El encargo</h3>
+              <p>{{ cur.brief }}</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <h3>La propuesta</h3>
+              <p>{{ cur.solution }}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:4px">
+                <sc-for list="{{ cur.materials }}" as="m" hint-placeholder-count="4">
+                  <div style="display:flex;flex-direction:column;gap:8px;width:108px">
+                    <span style="display:block;width:100%;aspect-ratio:1;border-radius:6px;background:{{ m.color }};box-shadow:0 6px 16px rgba(43,26,23,.18)"></span>
+                    <span style="font-size:13px;line-height:1.3;color:#2B1A17">{{ m.name }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
           </div>
-        </sc-for>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -486,13 +466,11 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;skeletonMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1400,&quot;min&quot;:0,&quot;max&quot;:5000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '', mobileOpen: false };
-  navRef = React.createRef(); heroRef = React.createRef(); frameRef = React.createRef();
-  headRef = React.createRef(); leftRef = React.createRef(); rightRef = React.createRef();
-  cueRef = React.createRef(); detRef = React.createRef();
-  chipsRef = React.createRef(); swatchRef = React.createRef(); noteRef = React.createRef(); tagRef = React.createRef();
+  state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '', mobileOpen: false,
+    heroIdx: 0, heroElapsed: 0, heroManualPause: false, projFilter: 'Todos', compareX: 60 };
+  navRef = React.createRef(); detRef = React.createRef(); compareRef = React.createRef();
   projects = [
-    { id: 'p1', slug: 'casa-alameda', cover: 'uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
+    { id: 'p1', slug: 'casa-alameda', cover: 'uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
       lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
       brief: 'Una familia de cuatro necesitaba más amplitud en las áreas comunes sin perder el carácter original de la casa. El pedido era claro: menos pasillos, más lugares para estar juntos y espacio de guardado que no se note.',
       solution: 'Unifiqué cocina, comedor y estar en un solo ambiente abierto al patio. Diseñé una carpintería de roble a medida que resuelve el guardado en todo el perímetro, y restauré los pisos calcáreos originales.',
@@ -507,7 +485,7 @@ class Component extends DCLogic {
         'Por qué roble: calidez sin ruido visual, y envejece bien con el uso diario.',
         'Por qué restaurar el piso: una casa de los años 60 no necesita negar su historia.'
       ] },
-    { id: 'p2', slug: 'departamento-lumen', cover: 'uploads/portada-961e6819.jpg', skelDark: '#8B8066', skelLight: '#B3A992', name: 'Departamento Lumen', kind: 'Reforma', loc: 'Rosario', year: '2024', area: '85 m²', scope: 'Reforma parcial',
+    { id: 'p2', slug: 'departamento-lumen', cover: 'uploads/portada-961e6819.jpg', skelDark: '#8B8066', skelLight: '#B3A992', name: 'Departamento Lumen', kind: 'Reforma', category: 'Reforma', loc: 'Rosario', year: '2024', area: '85 m²', scope: 'Reforma parcial',
       lead: 'Un departamento oscuro transformado en un espacio luminoso mediante una paleta clara y aberturas reubicadas.',
       brief: 'La propietaria buscaba un lugar de calma para trabajar desde casa. El departamento tenía poca luz natural y una distribución fragmentada en ambientes pequeños.',
       solution: 'Eliminé un tabique para integrar el estar con el escritorio y reemplacé las puertas ciegas por paños vidriados. Elegí una paleta de cal y madera clara que multiplica la luz disponible.',
@@ -522,7 +500,7 @@ class Component extends DCLogic {
         'Por qué paños vidriados: la luz entra sin perder la privacidad del escritorio.',
         'Por qué cal y fresno: tonos claros que multiplican la poca luz natural.'
       ] },
-    { id: 'p3', slug: 'cafe-ocre', cover: 'uploads/portada.jpg', gallery1: 'uploads/local-comercial.jpg', skelDark: '#666261', skelLight: '#928F8E', name: 'Café Ocre', kind: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
+    { id: 'p3', slug: 'cafe-ocre', cover: 'uploads/portada.jpg', gallery1: 'uploads/local-comercial.jpg', skelDark: '#666261', skelLight: '#928F8E', name: 'Café Ocre', kind: 'Comercial', category: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
       lead: 'Un café de barrio pensado para quedarse: barra de terrazo, luz cálida y asientos que invitan a una segunda taza.',
       brief: 'Los dueños querían un local que funcionara tanto para el paso rápido de la mañana como para encuentros largos por la tarde, con un presupuesto ajustado.',
       solution: 'Propuse una barra central que ordena los dos ritmos de uso. Elegí tonos tierra y un terrazo hecho in situ para darle identidad con materiales locales y de bajo mantenimiento.',
@@ -537,7 +515,7 @@ class Component extends DCLogic {
         'Por qué terrazo in situ: identidad propia con materiales locales y bajo mantenimiento.',
         'Por qué tonos tierra: un local que invita a quedarse, no solo a pasar.'
       ] },
-    { id: 'p4', slug: 'estudio-nogal', cover: 'uploads/despues-nogal.jpg', skelDark: '#6A6658', skelLight: '#969386', name: 'Estudio Nogal', kind: 'Oficina', loc: 'Buenos Aires', year: '2023', area: '60 m²', scope: 'Interiorismo y mobiliario',
+    { id: 'p4', slug: 'estudio-nogal', cover: 'uploads/despues-nogal.jpg', skelDark: '#6A6658', skelLight: '#969386', name: 'Estudio Nogal', kind: 'Oficina', category: 'Oficina', loc: 'Buenos Aires', year: '2023', area: '60 m²', scope: 'Interiorismo y mobiliario',
       lead: 'Una oficina pequeña para un equipo creativo, con mobiliario a medida que se adapta a distintos modos de trabajo.',
       brief: 'Un equipo de seis personas necesitaba concentración, reuniones y un espacio para recibir clientes en una sola planta.',
       solution: 'Diseñé una biblioteca de nogal que divide sin cerrar y alberga material, plantas y archivo. Sumé mesas móviles para pasar de la rutina diaria a una presentación en minutos.',
@@ -553,6 +531,7 @@ class Component extends DCLogic {
         'Por qué linóleo: resiste el tránsito diario sin perder calidez.'
       ] }
   ];
+  heroSlides = this.projects.filter(p => p.id !== 'p3').map(p => ({ id: p.id, cover: p.cover, name: p.name, category: p.category, loc: p.loc, year: p.year }));
 
   componentDidMount() {
     this.raf = 0;
@@ -563,13 +542,54 @@ class Component extends DCLogic {
     window.addEventListener('popstate', this.onPopState);
     this.syncViewFromUrl(true);
     this.refresh();
+    this.heroReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.heroPausedFlags = { hover: false, focus: false, hidden: document.hidden };
+    this.onVis = () => { this.heroPausedFlags.hidden = document.hidden; };
+    document.addEventListener('visibilitychange', this.onVis);
+    this.heroTimer = setInterval(() => this.heroTick(), 50);
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
     window.removeEventListener('popstate', this.onPopState);
+    document.removeEventListener('visibilitychange', this.onVis);
+    clearInterval(this.heroTimer);
     if (this.io) this.io.disconnect();
     clearTimeout(this.skT);
+  }
+  heroTick() {
+    if (this.heroReduced || this.state.view !== -1) return;
+    const f = this.heroPausedFlags;
+    if (this.state.heroManualPause || f.hover || f.focus || f.hidden) return;
+    const e = this.state.heroElapsed + 50;
+    if (e >= 5000) this.setState({ heroIdx: (this.state.heroIdx + 1) % this.heroSlides.length, heroElapsed: 0 });
+    else this.setState({ heroElapsed: e });
+  }
+  heroGoto(i) { this.setState({ heroIdx: i, heroElapsed: 0 }); }
+  heroStep(dir) { this.setState(s => ({ heroIdx: (s.heroIdx + dir + this.heroSlides.length) % this.heroSlides.length, heroElapsed: 0 })); }
+  heroTouchStart(e) { this.heroTX = e.clientX; }
+  heroTouchEnd(e) {
+    if (this.heroTX == null) return;
+    const dx = e.clientX - this.heroTX; this.heroTX = null;
+    if (Math.abs(dx) > 40) this.heroStep(dx < 0 ? 1 : -1);
+  }
+  compareSetFromClientX(clientX) {
+    const el = this.compareRef && this.compareRef.current; if (!el) return;
+    const r = el.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(100, (clientX - r.left) / r.width * 100));
+    this.setState({ compareX: pct });
+  }
+  compareDrag(e) {
+    e.preventDefault();
+    this.compareSetFromClientX(e.clientX);
+    const move = ev => this.compareSetFromClientX(ev.clientX);
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  }
+  compareKey(e) {
+    if (e.key === 'ArrowLeft') this.setState(s => ({ compareX: Math.max(0, s.compareX - 5) }));
+    if (e.key === 'ArrowRight') this.setState(s => ({ compareX: Math.min(100, s.compareX + 5) }));
   }
   slugFor(v) { return v >= 0 ? this.projects[v].slug : null; }
   pathFor(v) { return v >= 0 ? ('/proyectos/' + this.slugFor(v)) : '/'; }
@@ -602,11 +622,51 @@ class Component extends DCLogic {
     cancelAnimationFrame(this.waitRaf);
     const t0 = performance.now();
     const wait = () => {
-      const v = this.state.view, ready = v === -1 ? this.heroRef.current : (v !== null && this.detRef.current);
+      const v = this.state.view, ready = v === -1 ? true : (v !== null && this.detRef.current);
       if (!ready && performance.now() - t0 < 2000) { this.waitRaf = requestAnimationFrame(wait); return; }
-      this.setupReveal(); this.runSkeleton(); this.tick();
+      this.setupReveal(); this.runSkeleton(); this.tick(); this.initMemoria();
     };
     this.waitRaf = requestAnimationFrame(wait);
+  }
+  initMemoria() {
+    document.querySelectorAll('.memoria').forEach(details => {
+      if (details.dataset.mInit) return;
+      details.dataset.mInit = '1';
+      const summary = details.querySelector('summary');
+      const body = details.querySelector('.memoria-body');
+      summary.addEventListener('click', e => {
+        e.preventDefault();
+        if (details.dataset.mAnim) return;
+        if (details.open) {
+          body.style.maxHeight = body.scrollHeight + 'px';
+          body.style.opacity = '1';
+          requestAnimationFrame(() => {
+            details.dataset.mAnim = '1';
+            body.style.maxHeight = '0px';
+            body.style.opacity = '0';
+          });
+          body.addEventListener('transitionend', function te() {
+            body.removeEventListener('transitionend', te);
+            details.open = false;
+            delete details.dataset.mAnim;
+          }, { once: true });
+        } else {
+          details.open = true;
+          body.style.maxHeight = '0px';
+          body.style.opacity = '0';
+          requestAnimationFrame(() => {
+            details.dataset.mAnim = '1';
+            body.style.maxHeight = body.scrollHeight + 'px';
+            body.style.opacity = '1';
+          });
+          body.addEventListener('transitionend', function te() {
+            body.removeEventListener('transitionend', te);
+            body.style.maxHeight = 'none';
+            delete details.dataset.mAnim;
+          }, { once: true });
+        }
+      });
+    });
   }
   scrollToId(id) {
     const el = document.getElementById(id); if (!el) return;
@@ -641,42 +701,8 @@ class Component extends DCLogic {
     this.skT = setTimeout(() => els.forEach(el => { el.style.transition = 'opacity .8s ease'; el.style.opacity = '0'; }), ms);
   }
   tick() {
-    const vh = innerHeight, vw = innerWidth, y = scrollY;
+    const vh = innerHeight, y = scrollY;
     if (this.navRef.current) this.navRef.current.style.borderBottomColor = y > 8 ? 'rgba(92,26,38,.14)' : 'transparent';
-    const h = this.heroRef.current, fr = this.frameRef.current;
-    if (h && fr) {
-      const r = h.getBoundingClientRect(), total = h.offsetHeight - vh;
-      const p = Math.min(1, Math.max(0, -r.top / (total * 0.7)));
-      const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      const hd0 = this.headRef.current;
-      const avail = vh - (hd0 ? hd0.offsetTop + hd0.offsetHeight : vh * 0.5) - vh * 0.05;
-      const sm = vw < 860, w0 = sm ? vw * 0.78 : vw * 0.36;
-      const h0 = Math.max(80, Math.min(vh * (sm ? 0.38 : 0.42), avail - vh * 0.06));
-      const lw = Math.min(vw * 0.13, (avail - vh * 0.12) * 0.75), rw = Math.min(vw * 0.10, (avail - vh * 0.26) * 0.8);
-      if (this.leftRef.current) { this.leftRef.current.style.width = lw + 'px'; this.leftRef.current.style.visibility = lw < 48 ? 'hidden' : 'visible'; }
-      if (this.rightRef.current) { this.rightRef.current.style.width = rw + 'px'; this.rightRef.current.style.visibility = rw < 48 ? 'hidden' : 'visible'; }
-      fr.style.width = (w0 + (vw - w0) * e) + 'px';
-      fr.style.height = (h0 + ((vh - 72) - h0) * e) + 'px';
-      fr.style.bottom = (vh * 0.06 * (1 - e)) + 'px';
-      fr.style.borderRadius = (6 * (1 - e)) + 'px';
-      const hd = this.headRef.current;
-      if (hd) { hd.style.transform = `translateY(${-p * vh * 0.55}px)`; hd.style.opacity = Math.max(0, 1 - p * 2.3); }
-      const l = this.leftRef.current, rr = this.rightRef.current;
-      if (l) { l.style.transform = `translate3d(${-p * vw * 0.2}px,${-p * vh * 0.7}px,0)`; l.style.opacity = Math.max(0, 1 - p * 1.4); }
-      if (rr) { rr.style.transform = `translate3d(${p * vw * 0.2}px,${-p * vh * 0.9}px,0)`; rr.style.opacity = Math.max(0, 1 - p * 1.4); }
-      if (this.cueRef.current) this.cueRef.current.style.opacity = Math.max(0, 1 - p * 5);
-      const pieces = [
-        [this.chipsRef, -0.12, -0.5],
-        [this.swatchRef, 0.16, -0.65],
-        [this.tagRef, -0.18, -0.4],
-        [this.noteRef, 0.14, -0.55]
-      ];
-      pieces.forEach(([ref, kx, ky]) => {
-        const node = ref.current; if (!node) return;
-        node.style.transform = `translate3d(${p * vw * kx}px,${p * vh * ky}px,0)`;
-        node.style.opacity = Math.max(0, 1 - p * 1.8);
-      });
-    }
     const d = this.detRef.current;
     if (d) { const k = Math.min(1, y / vh); d.style.transform = `translateY(${y * 0.25}px) scale(${1 + k * 0.06})`; }
   }
@@ -685,11 +711,42 @@ class Component extends DCLogic {
     const s = this.state, v = s.view;
     const cur = v !== null && v >= 0 ? this.projects[v] : this.projects[0];
     const next = this.projects[((v ?? 0) + 1) % this.projects.length];
+    const heroN = this.heroSlides.length;
+    const heroActiveIdx = s.heroIdx % heroN;
+    const heroActive = this.heroSlides[heroActiveIdx];
+    const filter = s.projFilter || 'Todos';
+    const filtered = this.projects.filter(p => filter === 'Todos' || p.category === filter);
+    const gridItems = filtered.map((p, i) => {
+      const row = Math.floor(i / 2), posInRow = i % 2;
+      let span;
+      if (filtered.length % 2 === 1 && i === filtered.length - 1) span = 3;
+      else span = (row % 2 === 0) ? (posInRow === 0 ? 2 : 1) : (posInRow === 0 ? 1 : 2);
+      const idx = this.projects.indexOf(p);
+      return { id: p.id, name: p.name, category: p.category, cover: p.cover, span, open: () => this.open(idx),
+        keyOpen: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.open(idx); } } };
+    });
     return {
-      navRef: this.navRef, heroRef: this.heroRef, frameRef: this.frameRef, headRef: this.headRef,
-      leftRef: this.leftRef, rightRef: this.rightRef, cueRef: this.cueRef, detRef: this.detRef,
-      chipsRef: this.chipsRef, swatchRef: this.swatchRef, noteRef: this.noteRef, tagRef: this.tagRef,
+      navRef: this.navRef, detRef: this.detRef,
       isHome: v === -1, isDetail: v !== null && v >= 0, cur, next,
+      heroSlidesView: this.heroSlides.map((p, i) => ({ id: p.id, cover: p.cover, name: p.name, opacity: i === heroActiveIdx ? 1 : 0, scale: i === heroActiveIdx ? 1.06 : 1 })),
+      heroIndicators: this.heroSlides.map((p, i) => ({ id: p.id, fill: i === heroActiveIdx ? Math.min(100, s.heroElapsed / 5000 * 100) : 0, onClick: () => this.heroGoto(i) })),
+      heroActive, heroCategoryLine: heroActive.category + ' · ' + heroActive.loc + ' · ' + heroActive.year,
+      heroOpenActive: () => this.open(this.projects.findIndex(p => p.id === heroActive.id)),
+      heroMouseEnter: () => { this.heroPausedFlags.hover = true; },
+      heroMouseLeave: () => { this.heroPausedFlags.hover = false; },
+      heroFocusIn: () => { this.heroPausedFlags.focus = true; },
+      heroFocusOut: () => { this.heroPausedFlags.focus = false; },
+      heroToggle: () => this.setState(st => ({ heroManualPause: !st.heroManualPause })),
+      heroPausedLabel: s.heroManualPause ? '▶ Reanudar' : '❚❚ Pausar',
+      heroTouchStart: e => this.heroTouchStart(e), heroTouchEnd: e => this.heroTouchEnd(e),
+      projFilters: ['Todos', 'Vivienda', 'Reforma', 'Comercial', 'Oficina'].map(f => ({
+        label: f, onClick: () => this.setState({ projFilter: f }),
+        bg: filter === f ? '#5C1A26' : '#E2CFB3', fg: filter === f ? '#F3EBDD' : '#2B1A17'
+      })),
+      gridItems,
+      compareRef: this.compareRef, compareX: s.compareX,
+      compareDrag: e => this.compareDrag(e), compareKey: e => this.compareKey(e),
+      compareInsetPct: 100 - s.compareX,
       open0: () => this.open(0), open1: () => this.open(1), open2: () => this.open(2), open3: () => this.open(3),
       openNext: () => this.open((v + 1) % this.projects.length),
       goHome: () => { if (v !== -1) this.setView(-1); else window.scrollTo({ top: 0, behavior: 'smooth' }); },
