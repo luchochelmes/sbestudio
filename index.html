@@ -59,13 +59,13 @@ a:hover{color:#2B1A17}
 .memoria-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:4px 0 32px;max-width:68ch}
 @media (max-width:860px){.memoria-inner{grid-template-columns:1fr;max-width:none}}
 .memoria-inner p{margin:0;font-size:16px;line-height:1.65;color:#2B1A17}
-.memoria-inner h3{margin:0 0 12px;font-family:Gloock,serif;font-weight:400;font-size:22px;color:#5C1A26}
+.memoria-inner h2{margin:0 0 12px;font-family:Gloock,serif;font-weight:400;font-size:22px;color:#5C1A26}
 .compare{position:relative;width:100%;aspect-ratio:2.2/1;border-radius:0;overflow:hidden;background:#E6D9C4;touch-action:pan-y;cursor:ew-resize}
 .compare image-slot{display:block;width:100%;height:100%}
 .compare .cmp-after{position:absolute;inset:0}
 .compare .cmp-before{position:absolute;inset:0;z-index:1}
 .compare .cmp-handle{position:absolute;top:0;bottom:0;width:2px;background:#F3EBDD;z-index:3;pointer-events:none}
-.compare .cmp-knob{position:absolute;top:50%;width:72px;height:72px;border-radius:50%;background:#5C1A26;color:#F3EBDD;display:flex;align-items:center;justify-content:center;font:600 10px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:translate(-50%,-50%);z-index:4;box-shadow:0 6px 18px rgba(43,26,23,.3)}
+.compare .cmp-knob{position:absolute;top:50%;width:72px;height:72px;border-radius:50%;background:#5C1A26;color:#F3EBDD;display:flex;align-items:center;justify-content:center;font:600 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase;transform:translate(-50%,-50%);z-index:4;box-shadow:0 6px 18px rgba(43,26,23,.3)}
 .compare .cmp-tag{position:absolute;top:16px;z-index:4;padding:6px 12px;border-radius:4px;background:rgba(243,235,221,.85);color:#2B1A17;font:600 11px/1 'Hanken Grotesk',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:639px){.compare{aspect-ratio:4/3}}
 [data-show-sm]{display:none !important}
@@ -151,7 +151,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         </div>
       </div>
     </sc-for>
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.6) 0%,rgba(43,26,23,0) 55%);pointer-events:none"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(43,26,23,.6) 0%,rgba(43,26,23,0) 32%,rgba(43,26,23,0) 58%,rgba(43,26,23,.62) 100%);pointer-events:none"></div>
     <div style="position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);top:clamp(96px,16vw,168px);pointer-events:none">
       <h1 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,6.4vw,64px);line-height:1.05;color:#F3EBDD;max-width:16ch;text-wrap:balance">Diseño con intención, espacios con identidad.</h1>
     </div>
@@ -352,11 +352,11 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         <div class="memoria-body">
           <div class="memoria-inner">
             <div>
-              <h3>El encargo</h3>
+              <h2>El encargo</h2>
               <p>{{ cur.brief }}</p>
             </div>
             <div style="display:flex;flex-direction:column;gap:16px">
-              <h3>La propuesta</h3>
+              <h2>La propuesta</h2>
               <p>{{ cur.solution }}</p>
               <div style="display:flex;flex-wrap:wrap;gap:18px;padding-top:4px">
                 <sc-for list="{{ cur.materials }}" as="m" hint-placeholder-count="4">
