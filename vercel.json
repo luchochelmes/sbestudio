@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!uploads/|support.js|image-slot.js|.image-slots.state.json).*)", "destination": "/index.html" }
+  ]
+}
