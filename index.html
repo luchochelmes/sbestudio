@@ -189,7 +189,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
       <div data-reveal="40" style="grid-column:1 / 13;display:flex;gap:10px;flex-wrap:wrap">
         <sc-for list="{{ projFilters }}" as="f" hint-placeholder-count="5">
-          <button onClick="{{ f.onClick }}" style="height:36px;padding:0 18px;border-radius:9999px;border:1px solid #65683F;background:{{ f.bg }};color:{{ f.fg }};font:600 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s" style-hover="background:#65683F;color:#F3EBDD">{{ f.label }}</button>
+          <button onClick="{{ f.onClick }}" style="height:40px;padding:0 20px;border-radius:9999px;border:none;background:{{ f.bg }};box-shadow:0 2px 10px rgba(43,26,23,.18);color:{{ f.fg }};font:600 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;transition:background .25s,color .25s" style-hover="background:#65683F;color:#F3EBDD">{{ f.label }}</button>
         </sc-for>
       </div>
 
@@ -766,7 +766,7 @@ class Component extends DCLogic {
       heroTouchStart: e => this.heroTouchStart(e), heroTouchEnd: e => this.heroTouchEnd(e),
       projFilters: ['Vivienda', 'Comercial'].map(f => ({
         label: f, onClick: () => this.setState({ projFilter: f }, () => this.setupCategoryVideo()),
-        bg: filter === f ? '#65683F' : 'transparent', fg: filter === f ? '#F3EBDD' : '#65683F'
+        bg: filter === f ? '#65683F' : '#F8F3E9', fg: filter === f ? '#F3EBDD' : '#65683F'
       })),
       catProjects, catHasVideo: !!catVideo, catVideoSrc: catVideo ? catVideo.src : '', catVideoPoster: catVideo ? catVideo.poster : '',
       compareRef: this.compareRef, compareX: s.compareX,
