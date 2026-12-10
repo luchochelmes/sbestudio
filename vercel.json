@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/((?!uploads/|assets/|support.js|image-slot.js|.image-slots.state.json).*)", "destination": "/index.html" }
+    { "source": "/((?!uploads/|assets/|support.js|image-slot.js|.image-slots.state.json|robots.txt|sitemap.xml).*)", "destination": "/index.html" }
   ]
 }
