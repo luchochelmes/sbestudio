@@ -8,9 +8,9 @@
 <meta property="og:title" content="SB — Diseño de interiores">
 <meta property="og:description" content="Portfolio de diseño de interiores: proyectos, proceso y contacto.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="uploads/portada-961e6819.jpg">
+<meta property="og:image" content="/uploads/portada-961e6819.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script src="./support.js"></script>
+<script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
-<script src="./image-slot.js"></script>
+<script src="/image-slot.js"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#F3EBDD;color:#2B1A17;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
@@ -121,7 +121,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 <nav ref="{{ navRef }}" style="position:fixed;top:0;left:0;right:0;z-index:50;height:72px;background:rgba(243,235,221,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s">
   <div style="max-width:1440px;height:100%;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px">
     <button onClick="{{ goHome }}" style="all:unset;cursor:pointer;display:flex;align-items:center">
-      <img src="uploads/logo.png" alt="SB — Diseño interiorista" style="display:block;height:clamp(34px,4vw,42px);width:auto">
+      <img src="/uploads/logo.png" alt="SB — Diseño interiorista" style="display:block;height:clamp(34px,4vw,42px);width:auto">
     </button>
     <div style="display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)">
       <div data-hide-sm="" style="display:flex;gap:clamp(16px,2.4vw,32px);font-size:15px">
@@ -195,7 +195,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
       <sc-if value="{{ catHasVideo }}" hint-placeholder-val="{{ true }}">
       <div style="grid-column:1 / 13;position:relative;width:100%;height:70svh;border-radius:6px;overflow:hidden;background:#2B1A17">
-        <video ref="{{ projVideoRef }}" aria-hidden="true" muted="" loop="" playsInline="" preload="metadata" poster="{{ catVideoPoster }}" src="{{ catVideoSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></video>
+        <video ref="{{ projVideoRef }}" aria-hidden="true" muted="" loop="" playsInline="" preload="metadata" poster="{{ catVideoPoster }}" src="{{ catVideoSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
       </div>
       </sc-if>
 
@@ -238,7 +238,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
   <section id="estudio" data-screen-label="Estudio" style="padding:0 0 clamp(112px,14vw,200px)">
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:48px;align-items:end">
       <div data-reveal="0" style="grid-column:1 / 6;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#E6D9C4">
-        <image-slot id="retrato" shape="rect" src="uploads/sb-ella.png" alt="Retrato de SB, estudiante de Diseño de Interiores" placeholder="Retrato de la diseñadora"></image-slot>
+        <image-slot id="retrato" shape="rect" src="/uploads/sb-ella.png" alt="Retrato de SB, estudiante de Diseño de Interiores" placeholder="Retrato de la diseñadora"></image-slot>
         <div data-skel="" style="position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(100deg,#856F5E 30%,#AE9B8B 50%,#856F5E 70%);background-size:200% 100%;animation:skel 1.4s linear infinite, skelOut .8s ease 1.4s forwards"></div>
       </div>
       <div data-reveal="120" style="grid-column:7 / 13;display:flex;flex-direction:column;gap:28px">
@@ -457,7 +457,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     </div>
   </div>
   <footer style="max-width:1440px;margin:clamp(96px,12vw,160px) auto 0;padding:0 clamp(20px,4vw,64px) 32px;display:flex;flex-direction:column;gap:24px">
-    <img src="uploads/logo-arena.png" alt="" aria-hidden="true" style="width:clamp(260px,55vw,760px);height:auto;display:block">
+    <img src="/uploads/logo-arena.png" alt="" aria-hidden="true" style="width:clamp(260px,55vw,760px);height:auto;display:block">
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(226,207,179,.4);font-size:14px;color:#EADCCB">
       <span>SB — Estudiante de Diseño de Interiores</span>
       <span>© 2026</span>
@@ -475,10 +475,10 @@ class Component extends DCLogic {
   lastHomeScrollY = 0;
   projVideoRef = React.createRef();
   // TODO: agregar video de Comercial (y de cualquier otro rubro) aca cuando este disponible.
-  categoryVideos = { Vivienda: { src: 'assets/proyectos.mp4', poster: 'uploads/proyectos-poster.jpg' } };
+  categoryVideos = { Vivienda: { src: '/assets/proyectos.mp4', poster: '/uploads/proyectos-poster.jpg' } };
   motionReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   projects = [
-    { id: 'p1', slug: 'casa-alameda', cover: 'uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
+    { id: 'p1', slug: 'casa-alameda', cover: '/uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
       lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
       brief: 'Una familia de cuatro necesitaba más amplitud en las áreas comunes sin perder el carácter original de la casa. El pedido era claro: menos pasillos, más lugares para estar juntos y espacio de guardado que no se note.',
       solution: 'Unifiqué cocina, comedor y estar en un solo ambiente abierto al patio. Diseñé una carpintería de roble a medida que resuelve el guardado en todo el perímetro, y restauré los pisos calcáreos originales.',
@@ -493,7 +493,7 @@ class Component extends DCLogic {
         'Por qué roble: calidez sin ruido visual, y envejece bien con el uso diario.',
         'Por qué restaurar el piso: una casa de los años 60 no necesita negar su historia.'
       ] },
-    { id: 'p2', slug: 'departamento-lumen', cover: 'uploads/portada-961e6819.jpg', skelDark: '#8B8066', skelLight: '#B3A992', name: 'Departamento Lumen', kind: 'Reforma', category: 'Reforma', loc: 'Rosario', year: '2024', area: '85 m²', scope: 'Reforma parcial',
+    { id: 'p2', slug: 'departamento-lumen', cover: '/uploads/portada-961e6819.jpg', skelDark: '#8B8066', skelLight: '#B3A992', name: 'Departamento Lumen', kind: 'Reforma', category: 'Reforma', loc: 'Rosario', year: '2024', area: '85 m²', scope: 'Reforma parcial',
       lead: 'Un departamento oscuro transformado en un espacio luminoso mediante una paleta clara y aberturas reubicadas.',
       brief: 'La propietaria buscaba un lugar de calma para trabajar desde casa. El departamento tenía poca luz natural y una distribución fragmentada en ambientes pequeños.',
       solution: 'Eliminé un tabique para integrar el estar con el escritorio y reemplacé las puertas ciegas por paños vidriados. Elegí una paleta de cal y madera clara que multiplica la luz disponible.',
@@ -508,7 +508,7 @@ class Component extends DCLogic {
         'Por qué paños vidriados: la luz entra sin perder la privacidad del escritorio.',
         'Por qué cal y fresno: tonos claros que multiplican la poca luz natural.'
       ] },
-    { id: 'p3', slug: 'cafe-ocre', cover: 'uploads/portada.jpg', gallery1: 'uploads/local-comercial.jpg', skelDark: '#666261', skelLight: '#928F8E', name: 'Café Ocre', kind: 'Comercial', category: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
+    { id: 'p3', slug: 'cafe-ocre', cover: '/uploads/portada.jpg', gallery1: '/uploads/local-comercial.jpg', skelDark: '#666261', skelLight: '#928F8E', name: 'Café Ocre', kind: 'Comercial', category: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
       lead: 'Un café de barrio pensado para quedarse: barra de terrazo, luz cálida y asientos que invitan a una segunda taza.',
       brief: 'Los dueños querían un local que funcionara tanto para el paso rápido de la mañana como para encuentros largos por la tarde, con un presupuesto ajustado.',
       solution: 'Propuse una barra central que ordena los dos ritmos de uso. Elegí tonos tierra y un terrazo hecho in situ para darle identidad con materiales locales y de bajo mantenimiento.',
@@ -523,7 +523,7 @@ class Component extends DCLogic {
         'Por qué terrazo in situ: identidad propia con materiales locales y bajo mantenimiento.',
         'Por qué tonos tierra: un local que invita a quedarse, no solo a pasar.'
       ] },
-    { id: 'p4', slug: 'estudio-nogal', cover: 'uploads/despues-nogal.jpg', skelDark: '#6A6658', skelLight: '#969386', name: 'Estudio Nogal', kind: 'Oficina', category: 'Oficina', loc: 'Buenos Aires', year: '2023', area: '60 m²', scope: 'Interiorismo y mobiliario',
+    { id: 'p4', slug: 'estudio-nogal', cover: '/uploads/despues-nogal.jpg', skelDark: '#6A6658', skelLight: '#969386', name: 'Estudio Nogal', kind: 'Oficina', category: 'Oficina', loc: 'Buenos Aires', year: '2023', area: '60 m²', scope: 'Interiorismo y mobiliario',
       lead: 'Una oficina pequeña para un equipo creativo, con mobiliario a medida que se adapta a distintos modos de trabajo.',
       brief: 'Un equipo de seis personas necesitaba concentración, reuniones y un espacio para recibir clientes en una sola planta.',
       solution: 'Diseñé una biblioteca de nogal que divide sin cerrar y alberga material, plantas y archivo. Sumé mesas móviles para pasar de la rutina diaria a una presentación en minutos.',
