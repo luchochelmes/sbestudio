@@ -21,7 +21,6 @@
 <script src="./image-slot.js"></script>
 <style>
 *{box-sizing:border-box}
-html{overflow-x:hidden;width:100%}
 html,body{margin:0;background:#F3EBDD;color:#2B1A17;font-family:'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
 body{overflow-x:hidden;max-width:100vw}
 a{color:#5C1A26;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -41,16 +40,16 @@ a:hover{color:#2B1A17}
 [data-card] [data-arrow],[data-row] [data-arrow]{color:#65683F !important}
 [data-card] [data-line],[data-row] [data-line]{background-image:linear-gradient(#65683F,#65683F) !important}
 #proyectos{scroll-margin-top:72px}
-.proj-grid{--fila-h:clamp(280px,34vw,520px);display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:var(--fila-h);gap:6px;margin-top:8px;scroll-margin-top:72px}
-.proj-cell{position:relative;cursor:pointer;overflow:hidden;background:#E6D9C4;outline:none}
-.proj-cell image-slot{display:block;width:100%;height:100%}
-.proj-cat{display:inline-block;font:600 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E2CFB3;opacity:0;transform:translateX(30px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
-.proj-name{display:inline-block;margin-top:6px;font-family:Gloock,serif;font-size:clamp(22px,2.4vw,30px);color:#F3EBDD;opacity:0;transform:translateX(-30px);transition:opacity .35s ease .05s,transform .5s cubic-bezier(.22,.61,.36,1) .05s}
-.proj-cell:hover .proj-cat,.proj-cell:focus-visible .proj-cat,.proj-cell:hover .proj-name,.proj-cell:focus-visible .proj-name{opacity:1;transform:none}
-.proj-cell:focus-visible{box-shadow:inset 0 0 0 3px #F3EBDD}
-@media (hover:none){.proj-cat,.proj-name{opacity:1;transform:none}}
-@media (max-width:1023px) and (min-width:640px){.proj-grid{grid-template-columns:repeat(2,1fr)}.proj-cell{grid-column:span 1 !important}}
-@media (max-width:639px){.proj-grid{grid-template-columns:1fr;--fila-h:clamp(240px,75vw,420px)}.proj-cell{grid-column:1 / -1 !important}}
+.cat-gallery{--fila-h:clamp(280px,34vw,440px);display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:var(--fila-h);gap:12px;margin-top:8px;scroll-margin-top:72px}
+.cat-gallery-item{position:relative;border-radius:6px;overflow:hidden;background:#E6D9C4;cursor:pointer;outline:none}
+.cat-gallery-item image-slot{display:block;width:100%;height:100%}
+.cat-gallery-item:focus-visible{box-shadow:inset 0 0 0 3px #F3EBDD}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.55) 0%,rgba(43,26,23,0) 60%);pointer-events:none}
+.cat-cat{display:inline-block;font:600 11px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#E2CFB3;opacity:0;transform:translateX(30px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,.61,.36,1)}
+.cat-name{display:inline-block;margin-top:6px;font-family:Gloock,serif;font-size:clamp(22px,2.4vw,30px);color:#F3EBDD;opacity:0;transform:translateX(-30px);transition:opacity .35s ease .05s,transform .5s cubic-bezier(.22,.61,.36,1) .05s}
+.cat-gallery-item:hover .cat-cat,.cat-gallery-item:focus-visible .cat-cat,.cat-gallery-item:hover .cat-name,.cat-gallery-item:focus-visible .cat-name{opacity:1;transform:none}
+@media (hover:none){.cat-cat,.cat-name{opacity:1;transform:none}}
+@media (max-width:639px){.cat-gallery{grid-template-columns:1fr}.cat-gallery-item{grid-column:1 / -1 !important}}
 .memoria{border-top:1px solid rgba(43,26,23,.2);border-bottom:1px solid rgba(43,26,23,.2)}
 .memoria summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:600 13px/1 'Hanken Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#2B1A17;cursor:pointer;list-style:none}
 .memoria summary::-webkit-details-marker{display:none}
@@ -190,22 +189,24 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
       <div data-reveal="40" style="grid-column:1 / 13;display:flex;gap:10px;flex-wrap:wrap">
         <sc-for list="{{ projFilters }}" as="f" hint-placeholder-count="5">
-          <button onClick="{{ f.onClick }}" style="height:36px;padding:0 18px;border-radius:9999px;border:0;background:{{ f.bg }};color:{{ f.fg }};font:600 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s">{{ f.label }}</button>
+          <button onClick="{{ f.onClick }}" style="height:36px;padding:0 18px;border-radius:9999px;border:1px solid #65683F;background:{{ f.bg }};color:{{ f.fg }};font:600 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s" style-hover="background:#65683F;color:#F3EBDD">{{ f.label }}</button>
         </sc-for>
       </div>
 
+      <sc-if value="{{ catHasVideo }}" hint-placeholder-val="{{ true }}">
       <div style="grid-column:1 / 13;position:relative;width:100%;height:70svh;border-radius:6px;overflow:hidden;background:#2B1A17">
-        <video ref="{{ projVideoRef }}" aria-hidden="true" muted="" loop="" playsInline="" preload="metadata" poster="uploads/proyectos-poster.jpg" src="assets/proyectos.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></video>
+        <video ref="{{ projVideoRef }}" aria-hidden="true" muted="" loop="" playsInline="" preload="metadata" poster="{{ catVideoPoster }}" src="{{ catVideoSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></video>
       </div>
+      </sc-if>
 
-      <div id="proyectos-grid" class="proj-grid" style="grid-column:1 / 13">
-        <sc-for list="{{ gridItems }}" as="g" hint-placeholder-count="4">
-          <article class="proj-cell" onClick="{{ g.open }}" onKeyDown="{{ g.keyOpen }}" tabindex="0" role="link" aria-label="{{ g.name }}, {{ g.category }}" style="grid-column:span {{ g.span }}">
-            <image-slot id="grid-{{ g.id }}" shape="rect" src="{{ g.cover }}" alt="{{ g.name }}" placeholder="{{ g.name }}"></image-slot>
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(43,26,23,.55) 0%,rgba(43,26,23,0) 60%);pointer-events:none"></div>
+      <div id="proyectos-grid" class="cat-gallery" style="grid-column:1 / 13">
+        <sc-for list="{{ catProjects }}" as="g" hint-placeholder-count="2">
+          <article class="cat-gallery-item" onClick="{{ g.open }}" onKeyDown="{{ g.keyOpen }}" tabindex="0" role="link" aria-label="{{ g.name }}, {{ g.category }}" style="grid-column:{{ g.span }}">
+            <image-slot id="catg-{{ g.id }}" shape="rect" src="{{ g.cover }}" alt="{{ g.name }}" placeholder="{{ g.name }}"></image-slot>
+            <div class="cat-overlay"></div>
             <div style="position:absolute;left:28px;bottom:24px;right:28px;pointer-events:none">
-              <span class="proj-cat">{{ g.category }}</span><br>
-              <span class="proj-name">{{ g.name }}</span>
+              <span class="cat-cat">{{ g.category }}</span><br>
+              <span class="cat-name">{{ g.name }}</span>
             </div>
           </article>
         </sc-for>
@@ -328,7 +329,10 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
   <section style="padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,112px)">
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:48px">
-      <button onClick="{{ toProjects }}" style="grid-column:1 / 13;justify-self:start;all:unset;cursor:pointer;font-size:14px;white-space:nowrap;color:#6B4A45;border-bottom:1px solid transparent;transition:color .3s,border-color .3s" style-hover="color:#5C1A26;border-bottom-color:#5C1A26">← Todos los proyectos</button>
+      <div style="grid-column:1 / 13;display:flex;gap:24px;flex-wrap:wrap">
+        <button onClick="{{ atras }}" style="all:unset;cursor:pointer;font-size:14px;white-space:nowrap;color:#6B4A45;border-bottom:1px solid transparent;transition:color .3s,border-color .3s" style-hover="color:#5C1A26;border-bottom-color:#5C1A26">← Atrás</button>
+        <button onClick="{{ toProjects }}" style="all:unset;cursor:pointer;font-size:14px;white-space:nowrap;color:#6B4A45;border-bottom:1px solid transparent;transition:color .3s,border-color .3s" style-hover="color:#5C1A26;border-bottom-color:#5C1A26">Todos los proyectos</button>
+      </div>
       <div data-reveal="0" style="grid-column:1 / 9;display:flex;flex-direction:column;gap:24px">
         <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">{{ cur.kind }}</p>
         <h1 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(48px,7vw,112px);line-height:.98;letter-spacing:-.02em;color:#5C1A26">{{ cur.name }}</h1>
@@ -465,10 +469,13 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 <script type="text/x-dc" data-dc-script data-props="{&quot;skeletonMs&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1400,&quot;min&quot;:0,&quot;max&quot;:5000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '', mobileOpen: false,
-    heroIdx: 0, heroElapsed: 0, projFilter: 'Todos', compareX: 60,
+    heroIdx: 0, heroElapsed: 0, projFilter: 'Vivienda', compareX: 60,
     };
   navRef = React.createRef(); detRef = React.createRef(); compareRef = React.createRef();
+  lastHomeScrollY = 0;
   projVideoRef = React.createRef();
+  // TODO: agregar video de Comercial (y de cualquier otro rubro) aca cuando este disponible.
+  categoryVideos = { Vivienda: { src: 'assets/proyectos.mp4', poster: 'uploads/proyectos-poster.jpg' } };
   motionReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   projects = [
     { id: 'p1', slug: 'casa-alameda', cover: 'uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
@@ -535,6 +542,10 @@ class Component extends DCLogic {
   heroSlides = this.projects.filter(p => p.id !== 'p3').map(p => ({ id: p.id, cover: p.cover, name: p.name, category: p.category, loc: p.loc, year: p.year }));
 
   componentDidMount() {
+    // Own scroll positioning entirely -- the browser's native scroll
+    // restoration on popstate races our own restoreY logic and wins,
+    // snapping back to 0 ~50ms after we set it.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     this.raf = 0;
     this.onScroll = () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.tick(); }); };
     window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -548,14 +559,7 @@ class Component extends DCLogic {
     this.onVis = () => { this.heroPausedFlags.hidden = document.hidden; };
     document.addEventListener('visibilitychange', this.onVis);
     this.heroTimer = setInterval(() => this.heroTick(), 50);
-    const pv = this.projVideoRef.current;
-    if (pv) {
-      // muted/loop as plain HTML attributes don't reliably set the live
-      // IDL properties on <video> through this renderer -- set them directly.
-      pv.muted = true;
-      pv.loop = true;
-      if (!this.motionReduced) pv.play().catch(() => {});
-    }
+    this.setupCategoryVideo();
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
@@ -565,6 +569,18 @@ class Component extends DCLogic {
     clearInterval(this.heroTimer);
     if (this.io) this.io.disconnect();
     clearTimeout(this.skT);
+  }
+  // muted/loop as plain HTML attributes don't reliably set the live IDL
+  // properties on <video> through this renderer -- set them directly, and
+  // (re)start playback. Called on mount and after switching category (this
+  // renderer's componentDidUpdate only exposes prevProps, no prevState, so
+  // category-change detection happens via the pill's setState callback instead).
+  setupCategoryVideo() {
+    const pv = this.projVideoRef.current;
+    if (!pv) return;
+    pv.muted = true;
+    pv.loop = true;
+    if (!this.motionReduced) pv.play().catch(() => {});
   }
   heroTick() {
     if (this.heroReduced || this.state.view !== -1) return;
@@ -614,8 +630,14 @@ class Component extends DCLogic {
       history.replaceState({ view: v }, '', this.pathFor(v));
       this.setState({ view: v });
     } else {
-      this.setState({ view: v }, () => { window.scrollTo(0, 0); this.refresh(); });
+      const restoreY = v === -1 ? this.lastHomeScrollY : 0;
+      this.setState({ view: v }, () => { window.scrollTo(0, restoreY); this.refresh(); });
     }
+  }
+  atras() {
+    const v0 = this.state.view;
+    history.back();
+    setTimeout(() => { if (this.state.view === v0) this.setView(-1); }, 300);
   }
   setView(v) {
     this.setState({ view: v }, () => {
@@ -686,7 +708,10 @@ class Component extends DCLogic {
     if (this.state.view !== -1) { this.pending = id; this.setView(-1); }
     else this.scrollToId(id);
   }
-  open(i) { this.setState({ view: null }, () => requestAnimationFrame(() => this.setView(i))); }
+  open(i) {
+    if (this.state.view === -1) this.lastHomeScrollY = window.scrollY;
+    this.setState({ view: null }, () => requestAnimationFrame(() => this.setView(i)));
+  }
 
   setupReveal() {
     if (this.props.reveal === false) return;
@@ -722,17 +747,15 @@ class Component extends DCLogic {
     const heroN = this.heroSlides.length;
     const heroActiveIdx = s.heroIdx % heroN;
     const heroActive = this.heroSlides[heroActiveIdx];
-    const filter = s.projFilter || 'Todos';
-    const filtered = this.projects.filter(p => filter === 'Todos' || p.category === filter);
-    const gridItems = filtered.map((p, i) => {
-      const row = Math.floor(i / 2), posInRow = i % 2;
-      let span;
-      if (filtered.length % 2 === 1 && i === filtered.length - 1) span = 3;
-      else span = (row % 2 === 0) ? (posInRow === 0 ? 2 : 1) : (posInRow === 0 ? 1 : 2);
+    const filter = s.projFilter || 'Vivienda';
+    const catProjectsRaw = this.projects.filter(p => p.category === filter);
+    const catProjects = catProjectsRaw.map((p, i) => {
       const idx = this.projects.indexOf(p);
-      return { id: p.id, name: p.name, category: p.category, cover: p.cover, span, open: () => this.open(idx),
+      const isLastOdd = catProjectsRaw.length % 2 === 1 && i === catProjectsRaw.length - 1;
+      return { id: p.id, name: p.name, category: p.category, cover: p.cover, span: isLastOdd ? '1 / -1' : 'span 1', open: () => this.open(idx),
         keyOpen: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.open(idx); } } };
     });
+    const catVideo = this.categoryVideos[filter];
     return {
       navRef: this.navRef, detRef: this.detRef,
       isHome: v === -1, isDetail: v !== null && v >= 0, cur, next,
@@ -741,11 +764,11 @@ class Component extends DCLogic {
       heroActive, heroCategoryLine: heroActive.category + ' · ' + heroActive.loc + ' · ' + heroActive.year,
       heroOpenActive: () => this.open(this.projects.findIndex(p => p.id === heroActive.id)),
       heroTouchStart: e => this.heroTouchStart(e), heroTouchEnd: e => this.heroTouchEnd(e),
-      projFilters: ['Todos', 'Vivienda', 'Reforma', 'Comercial', 'Oficina'].map(f => ({
-        label: f, onClick: () => this.setState({ projFilter: f }),
-        bg: filter === f ? '#5C1A26' : '#E2CFB3', fg: filter === f ? '#F3EBDD' : '#2B1A17'
+      projFilters: ['Vivienda', 'Comercial'].map(f => ({
+        label: f, onClick: () => this.setState({ projFilter: f }, () => this.setupCategoryVideo()),
+        bg: filter === f ? '#65683F' : 'transparent', fg: filter === f ? '#F3EBDD' : '#65683F'
       })),
-      gridItems,
+      catProjects, catHasVideo: !!catVideo, catVideoSrc: catVideo ? catVideo.src : '', catVideoPoster: catVideo ? catVideo.poster : '',
       compareRef: this.compareRef, compareX: s.compareX,
       compareDrag: e => this.compareDrag(e), compareKey: e => this.compareKey(e),
       compareInsetPct: 100 - s.compareX,
@@ -753,6 +776,7 @@ class Component extends DCLogic {
       open0: () => this.open(0), open1: () => this.open(1), open2: () => this.open(2), open3: () => this.open(3),
       openNext: () => this.open((v + 1) % this.projects.length),
       goHome: () => { if (v !== -1) this.setView(-1); else window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      atras: () => this.atras(),
       toProjects: () => this.goTo('proyectos'), toStudio: () => this.goTo('estudio'),
       toProcess: () => this.goTo('proceso'),
       toContact: () => { this.setState({ mobileOpen: false }); this.scrollToId('contacto'); },
