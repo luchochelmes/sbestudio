@@ -65,6 +65,33 @@
         ],
         "createdAt": "2026-12-09T17:40:00.000Z",
         "reason": "Hero slider text (pause toggle, progress indicators, category line) sits above an absolutely-positioned dark scrim DIV that is a DOM sibling, not an ancestor, of the text — the static analyzer walks ancestors and reads the section's raw fallback background instead of the rendered, scrim-darkened composite. Verified visually the scrim covers this text's position and provides real contrast; the one genuine instance (hero H1 sitting outside the scrim's prior coverage) was fixed by widening the gradient, not exempted."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T14:32:38.525Z",
+        "reason": "Site-wide editorial numbering system ((01)-(06) eyebrow above each major section heading) used consistently across the whole page; predates this session and is the site's intentional visual identity, not a generic AI kicker."
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T14:32:38.758Z",
+        "reason": "Project-detail header shows the real project category (e.g. 'Vivienda unifamiliar') above the project name as an informational label, not a decorative SaaS-hero kicker; predates this session, unrelated to current task."
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T14:32:38.970Z",
+        "reason": "line-height:1.2 is on a large display-size Gloock serif testimonial blockquote (28-48px), a deliberate headline-style treatment, not dense body copy; predates this session, unrelated to current task."
       }
     ]
   }
