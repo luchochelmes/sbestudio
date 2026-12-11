@@ -317,7 +317,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
         </div>
         <div data-row="" data-reveal="120" onClick="{{ toContact }}" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:12px;padding:40px 0;border-bottom:1px solid rgba(92,26,38,.2);cursor:pointer;align-items:baseline">
           <h3 data-rowtitle="" style="grid-column:1 / 7;margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.1;color:#5C1A26"><span data-line="" style="background-image:linear-gradient(#5C1A26,#5C1A26);background-repeat:no-repeat;background-position:0 100%;padding-bottom:4px">Asesoría y styling</span></h3>
-          <p style="grid-column:7 / 12;margin:0;max-width:52ch;font-size:17px;line-height:1.6">¿Tenés referencias, ideas sueltas o cosas que viste y te gustaron? Las ordenamos juntas y las convertimos en una dirección clara. Te presento opciones en moodboards para que cierres decisiones y sepas qué elegir.</p>
+          <p style="grid-column:7 / 12;margin:0;max-width:52ch;font-size:17px;line-height:1.6">¿Tenés referencias, ideas sueltas o cosas que viste y te gustaron? Las ordenamos juntos y las convertimos en una dirección clara. Te presento opciones en moodboards para que cierres decisiones y sepas qué elegir.</p>
           <span data-arrow="" data-hide-sm="" style="grid-column:12 / 13;justify-self:end;font-size:22px;color:#5C1A26">→</span>
         </div>
       </div>
@@ -946,10 +946,50 @@ class Component extends DCLogic {
   var pendingPoint = null;
 
   function dbToComment(row) {
-    return { id: row.id, viewKey: row.view_key, screenLabel: row.screen_label, snippet: row.snippet, x: row.x, y: row.y, text: row.text, createdAt: row.created_at, resolved: row.resolved };
+    return { id: row.id, viewKey: row.view_key, screenLabel: row.screen_label, snippet: row.snippet, x: row.x, y: row.y,
+      anchorScreen: row.anchor_screen, anchorPath: row.anchor_path, fx: row.fx, fy: row.fy,
+      text: row.text, createdAt: row.created_at, resolved: row.resolved };
   }
   function commentToDb(c) {
-    return { id: c.id, view_key: c.viewKey, screen_label: c.screenLabel, snippet: c.snippet, x: c.x, y: c.y, text: c.text, resolved: c.resolved, created_at: c.createdAt };
+    return { id: c.id, view_key: c.viewKey, screen_label: c.screenLabel, snippet: c.snippet, x: c.x, y: c.y,
+      anchor_screen: c.anchorScreen || null, anchor_path: c.anchorPath || null, fx: c.fx != null ? c.fx : null, fy: c.fy != null ? c.fy : null,
+      text: c.text, resolved: c.resolved, created_at: c.createdAt };
+  }
+  // ---- stable element anchor: survives scroll, resize and responsive
+  // reflow because it's resolved against the CURRENT layout each render,
+  // instead of a page pixel coordinate frozen at click time.
+  function elementAnchor(target) {
+    var root = target.closest('[data-screen-label]');
+    if (!root) return null;
+    var path = [];
+    var node = target;
+    while (node && node !== root) {
+      var parent = node.parentElement;
+      if (!parent) return null;
+      path.unshift(Array.prototype.indexOf.call(parent.children, node));
+      node = parent;
+    }
+    return { screen: root.getAttribute('data-screen-label'), path: path };
+  }
+  function resolveAnchor(anchor) {
+    if (!anchor || !anchor.screen) return null;
+    var roots = document.querySelectorAll('[data-screen-label="' + anchor.screen.replace(/"/g, '') + '"]');
+    for (var r = 0; r < roots.length; r++) {
+      var node = roots[r];
+      for (var i = 0; i < anchor.path.length; i++) {
+        node = node && node.children && node.children[anchor.path[i]];
+      }
+      if (node) return node;
+    }
+    return null;
+  }
+  function pinPosition(c) {
+    var elAnchor = c.anchorScreen ? resolveAnchor({ screen: c.anchorScreen, path: c.anchorPath || [] }) : null;
+    if (elAnchor) {
+      var r = elAnchor.getBoundingClientRect();
+      return { x: window.scrollX + r.left + (c.fx || 0) * r.width, y: window.scrollY + r.top + (c.fy || 0) * r.height };
+    }
+    return { x: c.x, y: c.y };
   }
   function fetchAll() {
     return fetch(REST + '?select=*&order=created_at.asc', { headers: HEADERS })
@@ -1054,6 +1094,10 @@ class Component extends DCLogic {
       snippet: pendingPoint.snippet,
       x: pendingPoint.x,
       y: pendingPoint.y,
+      anchorScreen: pendingPoint.anchorScreen,
+      anchorPath: pendingPoint.anchorPath,
+      fx: pendingPoint.fx,
+      fy: pendingPoint.fy,
       text: text,
       createdAt: new Date().toISOString(),
       resolved: false
@@ -1090,8 +1134,9 @@ class Component extends DCLogic {
     var visible = comments.filter(function (c) { return c.viewKey === viewKey; });
     visible.forEach(function (c, i) {
       var pin = el('div', { class: 'sb-pin' + (c.resolved ? ' sb-resolved' : ''), title: c.text }, String(i + 1));
-      pin.style.left = c.x + 'px';
-      pin.style.top = c.y + 'px';
+      var pos = pinPosition(c);
+      pin.style.left = pos.x + 'px';
+      pin.style.top = pos.y + 'px';
       pin.addEventListener('click', function (e) {
         e.stopPropagation();
         openPanel();
@@ -1214,18 +1259,30 @@ class Component extends DCLogic {
     e.stopPropagation();
     var screenLabel = t.closest('[data-screen-label]');
     var text = (t.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 90);
+    var anchor = elementAnchor(t);
+    var tr = t.getBoundingClientRect();
     openFormAt(e.clientX, e.clientY, {
       viewKey: getViewKey(),
       screenLabel: screenLabel ? screenLabel.getAttribute('data-screen-label') : null,
       snippet: text,
       x: window.scrollX + e.clientX,
-      y: window.scrollY + e.clientY
+      y: window.scrollY + e.clientY,
+      anchorScreen: anchor ? anchor.screen : null,
+      anchorPath: anchor ? anchor.path : null,
+      fx: tr.width ? (e.clientX - tr.left) / tr.width : 0,
+      fy: tr.height ? (e.clientY - tr.top) / tr.height : 0
     });
   }, true);
 
   window.addEventListener('scroll', function () {
     if (active) hoverBox.style.display = 'none';
   }, { passive: true });
+
+  var resizeT;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeT);
+    resizeT = setTimeout(renderPins, 120);
+  });
 
   var lastViewKey = null;
   function checkViewChange() {
