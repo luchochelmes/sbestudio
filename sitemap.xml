@@ -6,26 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sbestudio.vercel.app/proyectos/casa-alameda</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sbestudio.vercel.app/proyectos/departamento-lumen</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sbestudio.vercel.app/proyectos/cafe-ocre</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sbestudio.vercel.app/proyectos/estudio-nogal</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://sbestudio.vercel.app/proyectos/cuarto-cordoba</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>

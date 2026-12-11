@@ -14,12 +14,12 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://sbestudio.vercel.app/" id="og-url">
-<meta property="og:image" content="https://sbestudio.vercel.app/uploads/portada-961e6819.jpg" id="og-image">
+<meta property="og:image" content="https://sbestudio.vercel.app/uploads/cuarto-cordoba-portada.jpg" id="og-image">
 <meta property="og:image:alt" content="SB — Diseño de interiores">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SB — Diseño de interiores | Portfolio en Argentina" id="twitter-title">
 <meta name="twitter:description" content="Portfolio de diseño de interiores: proyectos residenciales y comerciales, proceso de trabajo y contacto." id="twitter-description">
-<meta name="twitter:image" content="https://sbestudio.vercel.app/uploads/portada-961e6819.jpg" id="twitter-image">
+<meta name="twitter:image" content="https://sbestudio.vercel.app/uploads/cuarto-cordoba-portada.jpg" id="twitter-image">
 <link rel="icon" type="image/x-icon" href="/uploads/favicon.ico">
 <link rel="icon" type="image/png" sizes="512x512" href="/uploads/favicon.png">
 <link rel="apple-touch-icon" href="/uploads/apple-touch-icon.png">
@@ -51,12 +51,8 @@
   "@type": "ItemList",
   "name": "Proyectos de diseño de interiores — SB",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "url": "https://sbestudio.vercel.app/proyectos/casa-alameda", "name": "Casa Alameda" },
-    { "@type": "ListItem", "position": 2, "url": "https://sbestudio.vercel.app/proyectos/departamento-lumen", "name": "Departamento Lumen" },
-    { "@type": "ListItem", "position": 3, "url": "https://sbestudio.vercel.app/proyectos/cafe-ocre", "name": "Café Ocre" },
-    { "@type": "ListItem", "position": 4, "url": "https://sbestudio.vercel.app/proyectos/estudio-nogal", "name": "Estudio Nogal" },
-    { "@type": "ListItem", "position": 5, "url": "https://sbestudio.vercel.app/proyectos/cuarto-cordoba", "name": "Cuarto Córdoba" },
-    { "@type": "ListItem", "position": 6, "url": "https://sbestudio.vercel.app/proyectos/fuera-de-foco-bar", "name": "Fuera de Foco - Bar" }
+    { "@type": "ListItem", "position": 1, "url": "https://sbestudio.vercel.app/proyectos/cuarto-cordoba", "name": "Cuarto Córdoba" },
+    { "@type": "ListItem", "position": 2, "url": "https://sbestudio.vercel.app/proyectos/fuera-de-foco-bar", "name": "Fuera de Foco - Bar" }
   ]
 }
 </script>
@@ -354,14 +350,6 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     </div>
   </section>
 
-  <section data-screen-label="Testimonio" style="padding:clamp(112px,14vw,200px) 0">
-    <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
-      <figure data-reveal="0" style="grid-column:2 / 12;margin:0;display:flex;flex-direction:column;gap:32px;align-items:center;text-align:center">
-        <blockquote style="margin:0;font-family:Gloock,serif;font-size:clamp(28px,3.2vw,48px);line-height:1.2;color:#5C1A26;max-width:30ch;text-wrap:balance">“Entendió nuestra forma de vivir mejor que nosotros. La casa se siente nuestra desde el primer día.”</blockquote>
-        <figcaption style="font-size:15px;color:#6B4A45">Familia R. — Casa Alameda</figcaption>
-      </figure>
-    </div>
-  </section>
 </main>
 </sc-if>
 
@@ -538,66 +526,6 @@ class Component extends DCLogic {
   categoryVideos = { Vivienda: { src: '/assets/proyectos.mp4', poster: '/uploads/proyectos-poster.jpg' }, Comercial: { src: '/assets/comercial.mp4', poster: '/uploads/comercial-poster.jpg' } };
   motionReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   projects = [
-    { id: 'p1', slug: 'casa-alameda', cover: '/uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
-      lead: 'Una casa de los años 60 reorganizada alrededor de la luz del patio y de una cocina que funciona como centro de la vida familiar.',
-      brief: 'Una familia de cuatro necesitaba más amplitud en las áreas comunes sin perder el carácter original de la casa. El pedido era claro: menos pasillos, más lugares para estar juntos y espacio de guardado que no se note.',
-      solution: 'Unifiqué cocina, comedor y estar en un solo ambiente abierto al patio. Diseñé una carpintería de roble a medida que resuelve el guardado en todo el perímetro, y restauré los pisos calcáreos originales.',
-      materials: [
-        { name: 'Roble natural', color: '#B98654' },
-        { name: 'Calcáreo restaurado', color: '#C9C1B3' },
-        { name: 'Lino', color: '#D9CBAE' },
-        { name: 'Microcemento', color: '#ACA79C' }
-      ],
-      decisions: [
-        'Por qué unificar: menos paredes, más luz del patio entrando a cada rincón.',
-        'Por qué roble: calidez sin ruido visual, y envejece bien con el uso diario.',
-        'Por qué restaurar el piso: una casa de los años 60 no necesita negar su historia.'
-      ] },
-    { id: 'p2', slug: 'departamento-lumen', cover: '/uploads/portada-961e6819.jpg', skelDark: '#8B8066', skelLight: '#B3A992', name: 'Departamento Lumen', kind: 'Reforma', category: 'Vivienda', loc: 'Rosario', year: '2024', area: '85 m²', scope: 'Reforma parcial',
-      lead: 'Un departamento oscuro transformado en un espacio luminoso mediante una paleta clara y aberturas reubicadas.',
-      brief: 'La propietaria buscaba un lugar de calma para trabajar desde casa. El departamento tenía poca luz natural y una distribución fragmentada en ambientes pequeños.',
-      solution: 'Eliminé un tabique para integrar el estar con el escritorio y reemplacé las puertas ciegas por paños vidriados. Elegí una paleta de cal y madera clara que multiplica la luz disponible.',
-      materials: [
-        { name: 'Pintura a la cal', color: '#EDE6D6' },
-        { name: 'Fresno', color: '#D8C9A8' },
-        { name: 'Vidrio esmerilado', color: '#C7D1CF' },
-        { name: 'Algodón', color: '#EFE7D8' }
-      ],
-      decisions: [
-        'Por qué sacar el tabique: un ambiente que respira en 85 m², no dos cuartos chicos.',
-        'Por qué paños vidriados: la luz entra sin perder la privacidad del escritorio.',
-        'Por qué cal y fresno: tonos claros que multiplican la poca luz natural.'
-      ] },
-    { id: 'p3', slug: 'cafe-ocre', cover: '/uploads/local-comercial.jpg', resultado: ['/uploads/local-comercial.jpg'], skelDark: '#666261', skelLight: '#928F8E', name: 'Café Ocre', kind: 'Comercial', category: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
-      lead: 'Un café de barrio pensado para quedarse: barra de terrazo, luz cálida y asientos que invitan a una segunda taza.',
-      brief: 'Los dueños querían un local que funcionara tanto para el paso rápido de la mañana como para encuentros largos por la tarde, con un presupuesto ajustado.',
-      solution: 'Propuse una barra central que ordena los dos ritmos de uso. Elegí tonos tierra y un terrazo hecho in situ para darle identidad con materiales locales y de bajo mantenimiento.',
-      materials: [
-        { name: 'Terrazo in situ', color: '#C98B5E' },
-        { name: 'Ladrillo visto', color: '#A8503C' },
-        { name: 'Cuero curtido', color: '#7A4B33' },
-        { name: 'Latón', color: '#BBA05A' }
-      ],
-      decisions: [
-        'Por qué barra central: ordena el paso rápido de la mañana y las tardes largas.',
-        'Por qué terrazo in situ: identidad propia con materiales locales y bajo mantenimiento.',
-        'Por qué tonos tierra: un local que invita a quedarse, no solo a pasar.'
-      ] },
-    { id: 'p4', slug: 'estudio-nogal', cover: '/uploads/despues-nogal.jpg', skelDark: '#6A6658', skelLight: '#969386', name: 'Estudio Nogal', kind: 'Oficina', category: 'Comercial', loc: 'Buenos Aires', year: '2023', area: '60 m²', scope: 'Interiorismo y mobiliario',
-      lead: 'Una oficina pequeña para un equipo creativo, con mobiliario a medida que se adapta a distintos modos de trabajo.',
-      brief: 'Un equipo de seis personas necesitaba concentración, reuniones y un espacio para recibir clientes en una sola planta.',
-      solution: 'Diseñé una biblioteca de nogal que divide sin cerrar y alberga material, plantas y archivo. Sumé mesas móviles para pasar de la rutina diaria a una presentación en minutos.',
-      materials: [
-        { name: 'Nogal', color: '#5B4636' },
-        { name: 'Linóleo', color: '#6E8B7A' },
-        { name: 'Acero pintado', color: '#4B4B4B' },
-        { name: 'Lana', color: '#DED9C4' }
-      ],
-      decisions: [
-        'Por qué biblioteca de nogal: divide sin cerrar el espacio para seis personas.',
-        'Por qué mesas móviles: la rutina diaria se convierte en sala de reuniones en minutos.',
-        'Por qué linóleo: resiste el tránsito diario sin perder calidez.'
-      ] },
     { id: 'p5', slug: 'cuarto-cordoba', cover: '/uploads/cuarto-cordoba-portada.jpg', resultado: ['/uploads/cuarto-cordoba-resultado.jpg', '/uploads/cuarto-cordoba-cabezal.jpg', '/uploads/cuarto-cordoba-escritorio.jpg'], name: 'Cuarto Córdoba', kind: 'Dormitorio', category: 'Vivienda', loc: 'Córdoba', year: '2026', area: '18 m²', scope: 'Reforma de dormitorio',
       lead: 'Un dormitorio de guardado improvisado transformado en un cuarto cálido con una pared curva de nogal que organiza todo el almacenaje.',
       brief: 'El cuarto funcionaba como depósito de cajas y placares blancos genéricos, sin un lugar fijo para cada cosa, y con un rincón de escritorio armado con caballetes provisorios.',
@@ -629,7 +557,7 @@ class Component extends DCLogic {
         'Por qué separar el taller de revelado: le da un uso real al entrepiso y conecta con la experiencia analógica.'
       ] }
   ];
-  heroSlides = this.projects.filter(p => p.id !== 'p3').map(p => ({ id: p.id, cover: p.cover, name: p.name, category: p.category, loc: p.loc, year: p.year }));
+  heroSlides = this.projects.map(p => ({ id: p.id, cover: p.cover, name: p.name, category: p.category, loc: p.loc, year: p.year }));
 
   componentDidMount() {
     // Own scroll positioning entirely -- the browser's native scroll
@@ -726,7 +654,7 @@ class Component extends DCLogic {
     const title = this.titleFor(v);
     const desc = this.descFor(v);
     const url = SITE + this.pathFor(v);
-    const image = SITE + (v >= 0 ? this.projects[v].cover : '/uploads/portada-961e6819.jpg');
+    const image = SITE + (v >= 0 ? this.projects[v].cover : '/uploads/cuarto-cordoba-portada.jpg');
     document.title = title;
     const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
     set('meta[name="description"]', 'content', desc);
