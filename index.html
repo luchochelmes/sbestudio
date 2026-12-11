@@ -98,7 +98,7 @@ a:hover{color:#2B1A17}
 .cat-name{display:inline-block;margin-top:6px;font-family:Gloock,serif;font-size:clamp(22px,2.4vw,30px);color:#F3EBDD;opacity:0;transform:translateX(-30px);transition:opacity .35s ease .05s,transform .5s cubic-bezier(.22,.61,.36,1) .05s}
 .cat-gallery-item:hover .cat-cat,.cat-gallery-item:focus-visible .cat-cat,.cat-gallery-item:hover .cat-name,.cat-gallery-item:focus-visible .cat-name{opacity:1;transform:none}
 @media (hover:none){.cat-cat,.cat-name{opacity:1;transform:none}}
-@media (max-width:639px){.cat-gallery{grid-template-columns:1fr}.cat-gallery-item{grid-column:1 / -1 !important}}
+@media (max-width:639px){.cat-gallery{grid-template-columns:1fr}.cat-gallery-item{grid-column:1 / -1 !important}.resultado-extra{grid-template-columns:1fr !important}}
 .memoria{border-top:1px solid rgba(43,26,23,.2);border-bottom:1px solid rgba(43,26,23,.2)}
 .memoria summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:600 13px/1 'Hanken Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#2B1A17;cursor:pointer;list-style:none}
 .memoria summary::-webkit-details-marker{display:none}
@@ -243,7 +243,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
       </div>
 
       <sc-if value="{{ catHasVideo }}" hint-placeholder-val="{{ true }}">
-      <div style="grid-column:1 / 13;position:relative;width:100%;height:70svh;border-radius:6px;overflow:hidden;background:#2B1A17">
+      <div style="grid-column:1 / 13;position:relative;width:100%;height:80svh;margin-top:-5svh;border-radius:6px;overflow:hidden;background:#2B1A17">
         <video ref="{{ projVideoRef }}" aria-hidden="true" muted="" loop="" playsInline="" preload="metadata" poster="{{ catVideoPoster }}" src="{{ catVideoSrc }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
       </div>
       </sc-if>
@@ -433,14 +433,23 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     </div>
   </section>
 
-  <sc-if value="{{ cur.gallery1 }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ resultadoMain }}" hint-placeholder-val="{{ false }}">
   <section style="padding:0 0 clamp(80px,10vw,128px)">
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)">
       <div data-reveal="0" style="grid-column:1 / 13;display:flex;flex-direction:column;gap:20px">
         <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:32px;color:#5C1A26">Resultado</h2>
         <div style="position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#E6D9C4">
-          <image-slot id="{{ cur.id }}-g1" shape="rect" src="{{ cur.gallery1 }}" alt="{{ cur.name }} — resultado" placeholder="Resultado"></image-slot>
+          <image-slot id="{{ cur.id }}-g1" shape="rect" src="{{ resultadoMain }}" alt="{{ cur.name }} — resultado" placeholder="Resultado"></image-slot>
         </div>
+        <sc-if value="{{ hasResultadoExtra }}" hint-placeholder-val="{{ false }}">
+        <div class="resultado-extra" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px">
+          <sc-for list="{{ resultadoExtra }}" as="r" hint-placeholder-count="2">
+            <div style="position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#E6D9C4">
+              <image-slot id="{{ r.id }}" shape="rect" src="{{ r.src }}" alt="{{ cur.name }} — resultado" placeholder="Resultado"></image-slot>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
       </div>
     </div>
   </section>
@@ -555,7 +564,7 @@ class Component extends DCLogic {
         'Por qué paños vidriados: la luz entra sin perder la privacidad del escritorio.',
         'Por qué cal y fresno: tonos claros que multiplican la poca luz natural.'
       ] },
-    { id: 'p3', slug: 'cafe-ocre', cover: '/uploads/local-comercial.jpg', gallery1: '/uploads/local-comercial.jpg', skelDark: '#666261', skelLight: '#928F8E', name: 'Café Ocre', kind: 'Comercial', category: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
+    { id: 'p3', slug: 'cafe-ocre', cover: '/uploads/local-comercial.jpg', resultado: ['/uploads/local-comercial.jpg'], skelDark: '#666261', skelLight: '#928F8E', name: 'Café Ocre', kind: 'Comercial', category: 'Comercial', loc: 'Córdoba', year: '2024', area: '140 m²', scope: 'Integral + identidad espacial',
       lead: 'Un café de barrio pensado para quedarse: barra de terrazo, luz cálida y asientos que invitan a una segunda taza.',
       brief: 'Los dueños querían un local que funcionara tanto para el paso rápido de la mañana como para encuentros largos por la tarde, con un presupuesto ajustado.',
       solution: 'Propuse una barra central que ordena los dos ritmos de uso. Elegí tonos tierra y un terrazo hecho in situ para darle identidad con materiales locales y de bajo mantenimiento.',
@@ -585,7 +594,7 @@ class Component extends DCLogic {
         'Por qué mesas móviles: la rutina diaria se convierte en sala de reuniones en minutos.',
         'Por qué linóleo: resiste el tránsito diario sin perder calidez.'
       ] },
-    { id: 'p5', slug: 'cuarto-cordoba', cover: '/uploads/cuarto-cordoba-portada.jpg', gallery1: '/uploads/cuarto-cordoba-resultado.jpg', name: 'Cuarto Córdoba', kind: 'Dormitorio', category: 'Vivienda', loc: 'Córdoba', year: '2026', area: '18 m²', scope: 'Reforma de dormitorio',
+    { id: 'p5', slug: 'cuarto-cordoba', cover: '/uploads/cuarto-cordoba-portada.jpg', resultado: ['/uploads/cuarto-cordoba-resultado.jpg', '/uploads/cuarto-cordoba-cabezal.jpg', '/uploads/cuarto-cordoba-escritorio.jpg'], name: 'Cuarto Córdoba', kind: 'Dormitorio', category: 'Vivienda', loc: 'Córdoba', year: '2026', area: '18 m²', scope: 'Reforma de dormitorio',
       lead: 'Un dormitorio de guardado improvisado transformado en un cuarto cálido con una pared curva de nogal que organiza todo el almacenaje.',
       brief: 'El cuarto funcionaba como depósito de cajas y placares blancos genéricos, sin un lugar fijo para cada cosa, y con un rincón de escritorio armado con caballetes provisorios.',
       solution: 'Resolví todo el guardado en una biblioteca de nogal curva de piso a techo que envuelve el cabezal, sumé mesas de luz flotantes y un espejo de piso, y del otro lado definí un escritorio con mueble bajo mesada y TV para cerrar el ambiente de trabajo.',
@@ -600,7 +609,7 @@ class Component extends DCLogic {
         'Por qué mesas de luz flotantes: liberan el piso y simplifican la limpieza diaria.',
         'Por qué separar el escritorio: la zona de trabajo necesitaba su propia identidad dentro del mismo cuarto.'
       ] },
-    { id: 'p6', slug: 'fuera-de-foco-bar', cover: '/uploads/fuera-de-foco-portada.jpg', gallery1: '/uploads/fuera-de-foco-resultado.jpg', name: 'Fuera de Foco - Bar', kind: 'Bar temático', category: 'Comercial', loc: 'Córdoba', year: '2026', area: '190 m²', scope: 'Interiorismo comercial integral',
+    { id: 'p6', slug: 'fuera-de-foco-bar', cover: '/uploads/fuera-de-foco-portada.jpg', resultado: ['/uploads/fuera-de-foco-resultado.jpg', '/uploads/fuera-de-foco-fachada.jpg', '/uploads/fuera-de-foco-nichos.jpg'], name: 'Fuera de Foco - Bar', kind: 'Bar temático', category: 'Comercial', loc: 'Córdoba', year: '2026', area: '190 m²', scope: 'Interiorismo comercial integral',
       lead: 'Un bar donde la fotografía analógica se convierte en el eje de la experiencia: se captura, se revela y se comparte.',
       brief: 'El pedido de la cátedra era un local gastronómico con una identidad fuerte y un recorrido claro. Elegimos la fotografía como concepto: cámaras análogicas, rollos y una cabina de fotos personalizable que entrega la imagen al instante en formato Polaroid.',
       solution: 'Organicé el local en un recorrido de ingreso con efecto profundidad, una barra central de servicio, nichos temáticos que recorren la historia de la fotografía (blanco y negro, sepia, color, digital) y un entrepiso con taller de revelado. La cabina de fotos, de chapa curva amarilla, funciona como el objeto de marca del espacio. Trabajo grupal para la cátedra Proyecto II (FAD, Universidad Provincial de Córdoba) junto a Natalia Campo y Martina Morano, bajo la guía del Arq. Daniel Romano.',
@@ -842,6 +851,8 @@ class Component extends DCLogic {
     const s = this.state, v = s.view;
     const cur = v !== null && v >= 0 ? this.projects[v] : this.projects[0];
     const next = this.projects[((v ?? 0) + 1) % this.projects.length];
+    const resultadoMain = cur.resultado ? cur.resultado[0] : null;
+    const resultadoExtra = cur.resultado ? cur.resultado.slice(1).map((src, i) => ({ id: cur.id + '-r' + (i + 2), src })) : [];
     const heroN = this.heroSlides.length;
     const heroActiveIdx = s.heroIdx % heroN;
     const heroActive = this.heroSlides[heroActiveIdx];
@@ -856,7 +867,7 @@ class Component extends DCLogic {
     const catVideo = this.categoryVideos[filter];
     return {
       navRef: this.navRef, detRef: this.detRef,
-      isHome: v === -1, isDetail: v !== null && v >= 0, cur, next,
+      isHome: v === -1, isDetail: v !== null && v >= 0, cur, next, resultadoMain, resultadoExtra, hasResultadoExtra: resultadoExtra.length > 0,
       heroSlidesView: this.heroSlides.map((p, i) => ({ id: p.id, cover: p.cover, name: p.name, opacity: i === heroActiveIdx ? 1 : 0, scale: i === heroActiveIdx ? 1.06 : 1 })),
       heroIndicators: this.heroSlides.map((p, i) => ({ id: p.id, fill: i === heroActiveIdx ? Math.min(100, s.heroElapsed / 5000 * 100) : 0, onClick: () => this.heroGoto(i) })),
       heroActive, heroCategoryLine: heroActive.category + ' · ' + heroActive.loc + ' · ' + heroActive.year,
