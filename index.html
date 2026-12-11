@@ -52,7 +52,8 @@
   "name": "Proyectos de diseño de interiores — SB",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "url": "https://sbestudio.vercel.app/proyectos/cuarto-cordoba", "name": "Cuarto Córdoba" },
-    { "@type": "ListItem", "position": 2, "url": "https://sbestudio.vercel.app/proyectos/fuera-de-foco-bar", "name": "Fuera de Foco - Bar" }
+    { "@type": "ListItem", "position": 2, "url": "https://sbestudio.vercel.app/proyectos/fuera-de-foco-bar", "name": "Fuera de Foco - Bar" },
+    { "@type": "ListItem", "position": 3, "url": "https://sbestudio.vercel.app/proyectos/san-pietro-restobar", "name": "San Pietro Restobar" }
   ]
 }
 </script>
@@ -198,7 +199,9 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     </sc-for>
     <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(43,26,23,.6) 0%,rgba(43,26,23,0) 32%,rgba(43,26,23,0) 58%,rgba(43,26,23,.62) 100%);pointer-events:none"></div>
     <div style="position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);top:clamp(96px,16vw,168px);pointer-events:none">
-      <h1 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,6.4vw,64px);line-height:1.05;color:#F3EBDD;max-width:16ch;text-wrap:balance">Diseño con intención, espacios con identidad.</h1>
+      <div style="display:inline-block;background:rgba(27,16,14,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:clamp(16px,2.6vw,32px) clamp(20px,3.2vw,40px);border-radius:8px">
+        <h1 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,6.4vw,64px);line-height:1.05;color:#F3EBDD;max-width:16ch;text-wrap:balance">Diseño con intención, espacios con identidad.</h1>
+      </div>
     </div>
     <button onClick="{{ heroOpenActive }}" style="all:unset;cursor:pointer;position:absolute;right:clamp(20px,4vw,64px);bottom:clamp(56px,7vw,88px);text-align:right;max-width:60vw">
       <span style="display:block;font-family:Gloock,serif;font-size:clamp(22px,2.6vw,28px);color:#F3EBDD">{{ heroActive.name }}</span>
@@ -555,6 +558,21 @@ class Component extends DCLogic {
         'Por qué nichos por época: convierte sentarse a tomar algo en un recorrido por la historia de la fotografía.',
         'Por qué la cabina amarilla: remite al color de las cajas de rollo y se vuelve el hito del local.',
         'Por qué separar el taller de revelado: le da un uso real al entrepiso y conecta con la experiencia analógica.'
+      ] },
+    { id: 'p7', slug: 'san-pietro-restobar', cover: '/uploads/san-pietro-portada.jpg', resultado: ['/uploads/san-pietro-resultado.jpg', '/uploads/san-pietro-patio.jpg'], name: 'San Pietro Restobar', kind: 'Patio cubierto', category: 'Comercial', loc: 'Córdoba', year: '2026', area: '60 m²', scope: 'Reforma de patio — envolvente integral',
+      lead: 'Un patio semicubierto que expande el comedor de San Pietro Restobar con una cubierta modular de madera, lamas motorizadas y paneles traslúcidos que regulan luz, sombra y ventilación.',
+      brief: 'El restobar necesitaba transformar su patio lateral en un comedor funcional todo el año: el piso de ladrillo original tenía desniveles que complicaban la circulación y la limpieza, el muro lateral quedó con aberturas que no ventilaban, y la cubierta existente no permitía graduar luz, sombra ni ventilación según el clima.',
+      solution: 'Propuse una cubierta modular de 15 paños sobre una retícula de acero —6 fijos de madera, 5 lamas motorizadas y 4 traslúcidos de policarbonato opal— que organiza luz, sombra y ventilación. Cerré las aberturas del muro lateral con un revestimiento continuo de listones de madera que dialoga con la cubierta, y reemplacé el piso de ladrillo por un porcelanato símil madera de uso intensivo, con nivelación previa y desagüe pluvial integrado al sistema. Trabajo grupal para la cátedra (FAD, Universidad Provincial de Córdoba) junto a Natalia Campo y Martina Morano, bajo la guía de la Arq. Valeria Schiavi.',
+      materials: [
+        { name: 'Curupay', color: '#7A4A30' },
+        { name: 'Acero negro mate', color: '#2B2B2B' },
+        { name: 'Porcelanato símil madera', color: '#C9B48E' },
+        { name: 'Policarbonato opal', color: '#DCE3DD' }
+      ],
+      decisions: [
+        'Por qué la cubierta modular: combina paños fijos, móviles y traslúcidos para regular luz, sombra y ventilación según el clima.',
+        'Por qué cerrar el muro con madera continua: transforma aberturas sin uso en una piel que dialoga con la cubierta y le da ritmo al patio.',
+        'Por qué cambiar el piso a porcelanato: resuelve el desnivel original y responde a la higiene y resistencia que exige el uso gastronómico.'
       ] }
   ];
   heroSlides = this.projects.map(p => ({ id: p.id, cover: p.cover, name: p.name, category: p.category, loc: p.loc, year: p.year }));
