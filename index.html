@@ -54,7 +54,9 @@
     { "@type": "ListItem", "position": 1, "url": "https://sbestudio.vercel.app/proyectos/casa-alameda", "name": "Casa Alameda" },
     { "@type": "ListItem", "position": 2, "url": "https://sbestudio.vercel.app/proyectos/departamento-lumen", "name": "Departamento Lumen" },
     { "@type": "ListItem", "position": 3, "url": "https://sbestudio.vercel.app/proyectos/cafe-ocre", "name": "Café Ocre" },
-    { "@type": "ListItem", "position": 4, "url": "https://sbestudio.vercel.app/proyectos/estudio-nogal", "name": "Estudio Nogal" }
+    { "@type": "ListItem", "position": 4, "url": "https://sbestudio.vercel.app/proyectos/estudio-nogal", "name": "Estudio Nogal" },
+    { "@type": "ListItem", "position": 5, "url": "https://sbestudio.vercel.app/proyectos/cuarto-cordoba", "name": "Cuarto Córdoba" },
+    { "@type": "ListItem", "position": 6, "url": "https://sbestudio.vercel.app/proyectos/fuera-de-foco-bar", "name": "Fuera de Foco - Bar" }
   ]
 }
 </script>
@@ -520,7 +522,7 @@ class Component extends DCLogic {
   lastHomeScrollY = 0;
   projVideoRef = React.createRef();
   // TODO: agregar video de Comercial (y de cualquier otro rubro) aca cuando este disponible.
-  categoryVideos = { Vivienda: { src: '/assets/proyectos.mp4', poster: '/uploads/proyectos-poster.jpg' } };
+  categoryVideos = { Vivienda: { src: '/assets/proyectos.mp4', poster: '/uploads/proyectos-poster.jpg' }, Comercial: { src: '/assets/comercial.mp4', poster: '/uploads/comercial-poster.jpg' } };
   motionReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   projects = [
     { id: 'p1', slug: 'casa-alameda', cover: '/uploads/portada-52634290.jpg', skelDark: '#5F5B54', skelLight: '#8D8982', name: 'Casa Alameda', kind: 'Vivienda unifamiliar', category: 'Vivienda', loc: 'Buenos Aires', year: '2025', area: '220 m²', scope: 'Integral',
@@ -582,6 +584,36 @@ class Component extends DCLogic {
         'Por qué biblioteca de nogal: divide sin cerrar el espacio para seis personas.',
         'Por qué mesas móviles: la rutina diaria se convierte en sala de reuniones en minutos.',
         'Por qué linóleo: resiste el tránsito diario sin perder calidez.'
+      ] },
+    { id: 'p5', slug: 'cuarto-cordoba', cover: '/uploads/cuarto-cordoba-portada.jpg', gallery1: '/uploads/cuarto-cordoba-resultado.jpg', name: 'Cuarto Córdoba', kind: 'Dormitorio', category: 'Vivienda', loc: 'Córdoba', year: '2026', area: '18 m²', scope: 'Reforma de dormitorio',
+      lead: 'Un dormitorio de guardado improvisado transformado en un cuarto cálido con una pared curva de nogal que organiza todo el almacenaje.',
+      brief: 'El cuarto funcionaba como depósito de cajas y placares blancos genéricos, sin un lugar fijo para cada cosa, y con un rincón de escritorio armado con caballetes provisorios.',
+      solution: 'Resolví todo el guardado en una biblioteca de nogal curva de piso a techo que envuelve el cabezal, sumé mesas de luz flotantes y un espejo de piso, y del otro lado definí un escritorio con mueble bajo mesada y TV para cerrar el ambiente de trabajo.',
+      materials: [
+        { name: 'Nogal ranurado', color: '#5B4636' },
+        { name: 'Terciopelo oliva', color: '#5F6B45' },
+        { name: 'Latón cepillado', color: '#B59B5A' },
+        { name: 'Alfombra texturada', color: '#C9C4B8' }
+      ],
+      decisions: [
+        'Por qué biblioteca curva: resuelve todo el guardado sin cerrar el rincón de la cama.',
+        'Por qué mesas de luz flotantes: liberan el piso y simplifican la limpieza diaria.',
+        'Por qué separar el escritorio: la zona de trabajo necesitaba su propia identidad dentro del mismo cuarto.'
+      ] },
+    { id: 'p6', slug: 'fuera-de-foco-bar', cover: '/uploads/fuera-de-foco-portada.jpg', gallery1: '/uploads/fuera-de-foco-resultado.jpg', name: 'Fuera de Foco - Bar', kind: 'Bar temático', category: 'Comercial', loc: 'Córdoba', year: '2026', area: '190 m²', scope: 'Interiorismo comercial integral',
+      lead: 'Un bar donde la fotografía analógica se convierte en el eje de la experiencia: se captura, se revela y se comparte.',
+      brief: 'El pedido de la cátedra era un local gastronómico con una identidad fuerte y un recorrido claro. Elegimos la fotografía como concepto: cámaras análogicas, rollos y una cabina de fotos personalizable que entrega la imagen al instante en formato Polaroid.',
+      solution: 'Organicé el local en un recorrido de ingreso con efecto profundidad, una barra central de servicio, nichos temáticos que recorren la historia de la fotografía (blanco y negro, sepia, color, digital) y un entrepiso con taller de revelado. La cabina de fotos, de chapa curva amarilla, funciona como el objeto de marca del espacio. Trabajo grupal para la cátedra Proyecto II (FAD, Universidad Provincial de Córdoba) junto a Natalia Campo y Martina Morano, bajo la guía del Arq. Daniel Romano.',
+      materials: [
+        { name: 'Chapa curva amarilla', color: '#D9A62E' },
+        { name: 'Ecocuero bordó', color: '#6E2430' },
+        { name: 'Silestone negro', color: '#2B2B2B' },
+        { name: 'Vidrio espejado', color: '#8C9A9A' }
+      ],
+      decisions: [
+        'Por qué nichos por época: convierte sentarse a tomar algo en un recorrido por la historia de la fotografía.',
+        'Por qué la cabina amarilla: remite al color de las cajas de rollo y se vuelve el hito del local.',
+        'Por qué separar el taller de revelado: le da un uso real al entrepiso y conecta con la experiencia analógica.'
       ] }
   ];
   heroSlides = this.projects.filter(p => p.id !== 'p3').map(p => ({ id: p.id, cover: p.cover, name: p.name, category: p.category, loc: p.loc, year: p.year }));
