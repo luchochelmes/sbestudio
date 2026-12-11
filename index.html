@@ -120,7 +120,7 @@ a:hover{color:#2B1A17}
 .mnav-panel{position:fixed;inset:72px 0 0 0;z-index:48;background:#F3EBDD;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;flex-direction:column;gap:4px;padding:24px clamp(20px,4vw,64px)}
 .mnav-panel.mnav-open{opacity:1;transform:translateY(0);pointer-events:auto}
 .mnav-panel button{all:unset;cursor:pointer;padding:16px 0;font-size:20px;border-bottom:1px solid rgba(92,26,38,.15);color:#2B1A17}
-@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}}
+@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}[data-row]{grid-template-columns:1fr !important;row-gap:12px !important}[data-row] h3,[data-row]>p{grid-column:1 / -1 !important}}
 
 /* ---- Modo comentarios ---- */
 body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
@@ -209,8 +209,8 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
     <div style="position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(56px,7vw,88px);display:flex;align-items:center;gap:14px">
       <div style="display:flex;gap:8px">
         <sc-for list="{{ heroIndicators }}" as="hi" hint-placeholder-count="3">
-          <button onClick="{{ hi.onClick }}" aria-label="Ir al proyecto" style="all:unset;cursor:pointer;width:34px;height:3px;background:rgba(243,235,221,.35);position:relative;overflow:hidden">
-            <span style="position:absolute;inset:0;width:{{ hi.fill }}%;background:#F3EBDD"></span>
+          <button onClick="{{ hi.onClick }}" aria-label="Ir al proyecto" style="all:unset;cursor:pointer;width:34px;height:24px;display:flex;align-items:center">
+            <span style="display:block;width:100%;height:3px;background:rgba(243,235,221,.35);position:relative;overflow:hidden"><span style="position:absolute;inset:0;width:{{ hi.fill }}%;background:#F3EBDD"></span></span>
           </button>
         </sc-for>
       </div>
