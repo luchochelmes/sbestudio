@@ -122,7 +122,7 @@ a:hover{color:#2B1A17}
 .mnav-panel{position:fixed;inset:72px 0 0 0;z-index:48;background:#F3EBDD;transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;display:flex;flex-direction:column;gap:4px;padding:24px clamp(20px,4vw,64px)}
 .mnav-panel.mnav-open{opacity:1;transform:translateY(0);pointer-events:auto}
 .mnav-panel button{all:unset;cursor:pointer;padding:16px 0;font-size:20px;border-bottom:1px solid rgba(92,26,38,.15);color:#2B1A17}
-@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}[data-row]{grid-template-columns:1fr !important;row-gap:12px !important}[data-row] h3,[data-row]>p{grid-column:1 / -1 !important}}
+@media (max-width:860px){[data-g]>*{grid-column:1 / -1 !important;grid-row:auto !important;margin-top:0 !important}[data-hide-sm]{display:none !important}[data-show-sm]{display:inline-flex !important}[data-row]{grid-template-columns:1fr !important;row-gap:12px !important}[data-row] h3,[data-row]>p{grid-column:1 / -1 !important}}
 
 /* ---- Modo comentarios ---- */
 body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
@@ -286,13 +286,13 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
 
   <section id="estudio" data-screen-label="Estudio" style="padding:0 0 clamp(112px,14vw,200px)">
     <div data-g="" style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);row-gap:48px;align-items:end">
-      <div data-reveal="0" style="grid-column:7 / 13;display:flex;flex-direction:column;gap:28px">
+      <div data-reveal="0" style="grid-column:7 / 13;grid-row:1;display:flex;flex-direction:column;gap:28px">
         <p style="margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B4A45">(03) Sobre mí</p>
         <h2 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1;letter-spacing:-.02em;color:#5C1A26">Detrás de SB</h2>
         <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">Soy estudiante de Diseño de Interiores en la Universidad Provincial de Córdoba. Entiendo cada proyecto como un proceso personal, donde escuchar y conocer a quienes van a habitar el espacio es tan importante como cada decisión de diseño.<br>Trabajo de manera directa y cercana: estoy presente desde el primer encuentro, desarrollo la propuesta, selecciono los materiales y acompaño cada etapa hasta que tu idea se transforme en espacio.</p>
         <p style="margin:0;max-width:60ch;font-size:18px;line-height:1.65;text-wrap:pretty">Cada proyecto comienza con un moodboard propio, donde reúno colores, texturas y referencias que dan forma a una identidad visual. A partir de allí, desarrollo una propuesta material que combina texturas, tonos y piezas pensadas para cada espacio, buscando crear interiores atemporales, funcionales y en sintonía con quienes los habitan.</p>
       </div>
-      <div data-reveal="120" style="grid-column:1 / 6;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#E6D9C4">
+      <div data-reveal="120" style="grid-column:1 / 6;grid-row:1;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#E6D9C4">
         <image-slot id="retrato" shape="rect" src="/uploads/sb-ella.jpg" alt="Retrato de SB, estudiante de Diseño de Interiores" placeholder="Retrato de la diseñadora"></image-slot>
       </div>
     </div>
