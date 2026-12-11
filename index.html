@@ -611,15 +611,24 @@ class Component extends DCLogic {
   // (re)start playback. Called on mount and after switching category (this
   // renderer's componentDidUpdate only exposes prevProps, no prevState, so
   // category-change detection happens via the pill's setState callback instead).
+  //
+  // The <video> is inside an <sc-if>, so on the very first componentDidMount
+  // call projVideoRef.current is still null (the conditional child hasn't
+  // mounted yet) -- re-reading the ref lazily inside tryPlay, and watching
+  // the always-present #proyectos section instead of the video element
+  // itself, means we don't need the ref to exist yet when this is called.
   setupCategoryVideo() {
-    const pv = this.projVideoRef.current;
-    if (this.videoObserver) { this.videoObserver.disconnect(); this.videoObserver = null; }
-    if (!pv) return;
-    pv.muted = true;
-    pv.loop = true;
-    if (this.motionReduced) return;
-    const tryPlay = () => pv.play().catch(() => {});
+    const tryPlay = () => {
+      const v = this.projVideoRef.current;
+      if (!v) return;
+      v.muted = true;
+      v.loop = true;
+      if (!this.motionReduced) v.play().catch(() => {});
+    };
     tryPlay();
+    if (this.videoObserver) return;
+    const section = document.getElementById('proyectos');
+    if (!section) return;
     // Mobile browsers often keep a video paused on first paint even with
     // autoplay attributes set, until it's actually scrolled into view --
     // clicking a category pill happened to retrigger play() while the video
@@ -627,7 +636,7 @@ class Component extends DCLogic {
     this.videoObserver = new IntersectionObserver(es => es.forEach(en => {
       if (en.isIntersecting) tryPlay();
     }), { threshold: 0.25 });
-    this.videoObserver.observe(pv);
+    this.videoObserver.observe(section);
   }
   heroTick() {
     if (this.heroReduced || this.state.view !== -1) return;
