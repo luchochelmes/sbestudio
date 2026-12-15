@@ -858,7 +858,15 @@ class Component extends DCLogic {
       heroOpenActive: () => this.open(this.projects.findIndex(p => p.id === heroActive.id)),
       heroTouchStart: e => this.heroTouchStart(e), heroTouchEnd: e => this.heroTouchEnd(e),
       projFilters: ['Vivienda', 'Comercial'].map(f => ({
-        label: f, onClick: () => this.setState({ projFilter: f }, () => this.setupCategoryVideo()),
+        label: f, onClick: () => {
+          // Pause right away -- otherwise the previous category's video keeps
+          // visibly playing for a frame or two until setupCategoryVideo()'s
+          // load() call lands (setState -> re-render -> callback isn't
+          // instant), so you'd briefly see the wrong clip running.
+          const v = this.projVideoRef.current;
+          if (v) v.pause();
+          this.setState({ projFilter: f }, () => this.setupCategoryVideo());
+        },
         bg: filter === f ? '#65683F' : '#F8F3E9', fg: filter === f ? '#F3EBDD' : '#65683F'
       })),
       catProjects, catHasVideo: !!catVideo, catVideoSrc: catVideo ? catVideo.src : '', catVideoPoster: catVideo ? catVideo.poster : '',
