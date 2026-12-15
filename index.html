@@ -526,7 +526,7 @@ class Component extends DCLogic {
   lastHomeScrollY = 0;
   projVideoRef = React.createRef();
   // TODO: agregar video de Comercial (y de cualquier otro rubro) aca cuando este disponible.
-  categoryVideos = { Vivienda: { src: '/assets/proyectos.mp4', poster: '/uploads/proyectos-poster.jpg' } };
+  categoryVideos = { Vivienda: { src: '/assets/proyectos.mp4', poster: '/uploads/proyectos-poster.jpg' }, Comercial: { src: '/assets/comercial.mp4', poster: '/uploads/comercial-poster.jpg' } };
   motionReduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   projects = [
     { id: 'p5', slug: 'cuarto-cordoba', cover: '/uploads/cuarto-cordoba-portada.jpg', resultado: ['/uploads/cuarto-cordoba-resultado.jpg', '/uploads/cuarto-cordoba-cabezal.jpg', '/uploads/cuarto-cordoba-escritorio.jpg'], name: 'Cuarto Córdoba', kind: 'Dormitorio', category: 'Vivienda', loc: 'Córdoba', year: '2026', area: '18 m²', scope: 'Reforma de dormitorio',
