@@ -509,7 +509,7 @@ body.sb-commenting, body.sb-commenting *{cursor:crosshair !important}
       <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:16px;padding:40px;border-radius:6px;border:1px solid rgba(226,207,179,.4)">
           <span style="font-family:Gloock,serif;font-size:40px;line-height:1.1;color:#F3EBDD">Gracias, {{ name }}.</span>
-          <p style="margin:0;font-size:18px;line-height:1.6;color:#EADCCB">Recibí tu mensaje. Te escribo a {{ email }} en menos de 48 horas.</p>
+          <p style="margin:0;font-size:18px;line-height:1.6;color:#EADCCB">Se abrió WhatsApp con tu consulta cargada — solo falta que envíes el mensaje. Si no se abrió, escribime directo al 3515 17-3575.</p>
         </div>
       </sc-if>
     </div>
@@ -905,6 +905,13 @@ class Component extends DCLogic {
         e.preventDefault();
         if (!s.name.trim()) return this.setState({ err: 'Falta tu nombre.' });
         if (!/^\S+@\S+\.\S+$/.test(s.email)) return this.setState({ err: 'Revisá el email.' });
+        const lines = [
+          'Hola! Soy ' + s.name + '.',
+          'Me interesa una consulta de tipo: ' + s.type + '.',
+          s.msg.trim(),
+          'Mi email: ' + s.email
+        ].filter(function (l) { return l && l.trim(); });
+        window.open('https://wa.me/5493515173575?text=' + encodeURIComponent(lines.join('\n')), '_blank');
         this.setState({ sent: true });
       }
     };
