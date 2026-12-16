@@ -86,6 +86,9 @@ a:hover{color:#2B1A17}
 [data-card] [data-arrow],[data-row] [data-arrow]{color:#65683F !important}
 [data-card] [data-line],[data-row] [data-line]{background-image:linear-gradient(#65683F,#65683F) !important}
 #proyectos{scroll-margin-top:72px}
+@keyframes hero-reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-reveal{animation:hero-reveal .9s cubic-bezier(.2,.7,.2,1) .2s both}
+@media (prefers-reduced-motion:reduce){.hero-reveal{animation:none}}
 .cat-gallery{--fila-h:clamp(280px,34vw,440px);display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:var(--fila-h);gap:12px;margin-top:8px;scroll-margin-top:72px}
 .cat-gallery-item{position:relative;border-radius:6px;overflow:hidden;background:#E6D9C4;cursor:pointer;outline:none}
 .cat-gallery-item image-slot{display:block;width:100%;height:100%}
@@ -173,7 +176,7 @@ a:hover{color:#2B1A17}
     </sc-for>
     <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(43,26,23,.6) 0%,rgba(43,26,23,0) 32%,rgba(43,26,23,0) 58%,rgba(43,26,23,.62) 100%);pointer-events:none"></div>
     <div style="position:absolute;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);top:clamp(96px,16vw,168px);pointer-events:none">
-      <div style="display:inline-block;background:rgba(27,16,14,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:clamp(16px,2.6vw,32px) clamp(20px,3.2vw,40px);border-radius:8px">
+      <div class="hero-reveal" style="display:inline-block;background:rgba(27,16,14,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:clamp(16px,2.6vw,32px) clamp(20px,3.2vw,40px);border-radius:8px">
         <h1 style="margin:0;font-family:Gloock,serif;font-weight:400;font-size:clamp(32px,6.4vw,64px);line-height:1.05;color:#F3EBDD;max-width:16ch;text-wrap:balance">Diseño con intención, espacios con identidad.</h1>
       </div>
     </div>
