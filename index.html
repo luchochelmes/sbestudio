@@ -496,7 +496,7 @@ a:hover{color:#2B1A17}
 <script type="text/x-dc" data-dc-script data-props="{&quot;reveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
   state = { view: -1, type: 'Vivienda', name: '', email: '', msg: '', sent: false, err: '', mobileOpen: false,
-    heroIdx: 0, heroElapsed: 0, projFilter: 'Vivienda', compareX: 60, svcActive: 0,
+    heroIdx: 0, heroElapsed: 0, projFilter: 'Vivienda', projVideoArmed: false, compareX: 60, svcActive: 0,
     };
   navRef = React.createRef(); detRef = React.createRef(); compareRef = React.createRef();
   lastHomeScrollY = 0;
@@ -579,7 +579,7 @@ class Component extends DCLogic {
     this.onVis = () => { this.heroPausedFlags.hidden = document.hidden; };
     document.addEventListener('visibilitychange', this.onVis);
     this.heroTimer = setInterval(() => this.heroTick(), 50);
-    this.setupCategoryVideo();
+    this.armProjVideo();
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
@@ -590,58 +590,56 @@ class Component extends DCLogic {
     if (this.io) this.io.disconnect();
     if (this.videoObserver) this.videoObserver.disconnect();
   }
-  // muted/loop as plain HTML attributes don't reliably set the live IDL
-  // properties on <video> through this renderer -- set them directly, and
-  // (re)start playback. Called on mount and after switching category (this
-  // renderer's componentDidUpdate only exposes prevProps, no prevState, so
-  // category-change detection happens via the pill's setState callback instead).
-  //
-  // The <video> is inside an <sc-if>, so on the very first componentDidMount
-  // call projVideoRef.current is still null (the conditional child hasn't
-  // mounted yet) -- re-reading the ref lazily inside tryPlay, and watching
-  // the always-present #proyectos section instead of the video element
-  // itself, means we don't need the ref to exist yet when this is called.
-  // immediate=true means "play right now" (category switch -- the pill is
-  // inside the Proyectos section, so it's necessarily on-screen already).
-  // Without it, playback waits for the section's first intersection instead
-  // of starting at mount: starting the download the instant the page loads
-  // made the multi-MB clip compete with the Hero images for mobile
-  // bandwidth, which is also why it no longer needs to restart every time
-  // the section scrolls back into view -- once the visitor has actually
-  // seen it play, that's it.
-  setupCategoryVideo(immediate) {
-    const tryPlay = (reload) => {
-      const v = this.projVideoRef.current;
-      if (!v) return;
-      v.muted = true;
-      v.loop = true;
-      // Changing the src attribute on an *existing* <video> element doesn't
-      // make the browser pick up the new source by itself -- without this
-      // explicit reload, switching the Proyectos filter kept playing
-      // whatever was already buffered from the previous category (e.g.
-      // going back to Vivienda after viewing Comercial still showed
-      // Comercial's clip).
-      if (reload) v.load();
-      // The <video> now carries the HTML `autoplay` attribute (mobile
-      // browsers only reliably autoplay-without-a-gesture when it's present
-      // at parse time, not from a scripted .play() call later) -- so for
-      // reduced-motion users we have to explicitly pause what the browser
-      // just started on its own, instead of simply not calling play().
-      if (this.motionReduced) { v.pause(); return; }
-      v.play().catch(() => {});
-    };
-    if (this.videoObserver) { this.videoObserver.disconnect(); this.videoObserver = null; }
-    if (immediate) { tryPlay(true); return; }
+  // The <video> tag itself carries `autoplay` + `preload="auto"` (mobile
+  // browsers only reliably autoplay-without-a-gesture when autoplay is
+  // present at parse time) -- which means the browser starts fetching the
+  // whole clip the instant the element exists in the DOM with a real `src`,
+  // *regardless* of whether it's actually been scrolled into view yet.
+  // Deferring the .load()/.play() calls in JS (what this used to do) didn't
+  // stop that native prefetch, so the multi-MB clip still raced the Hero
+  // images for mobile bandwidth on first paint. The fix has to keep `src`
+  // itself empty (see catVideoSrc in renderVals, gated on projVideoArmed)
+  // until the Proyectos section first intersects the viewport -- only then
+  // does the real URL get attached, which is also the point where this
+  // method calls .load()+.play() on it.
+  armProjVideo() {
+    if (this.state.projVideoArmed) return;
     const section = document.getElementById('proyectos');
-    if (!section) { tryPlay(true); return; }
+    if (!section) { this.setState({ projVideoArmed: true }, () => this.setupCategoryVideo(true)); return; }
     this.videoObserver = new IntersectionObserver(es => es.forEach(en => {
       if (en.isIntersecting) {
-        tryPlay(true);
         this.videoObserver.disconnect();
         this.videoObserver = null;
+        this.setState({ projVideoArmed: true }, () => this.setupCategoryVideo(true));
       }
     }), { threshold: 0.25 });
     this.videoObserver.observe(section);
+  }
+  // muted/loop as plain HTML attributes don't reliably set the live IDL
+  // properties on <video> through this renderer -- set them directly, and
+  // (re)start playback. Called once armProjVideo's observer first fires,
+  // and again after switching category (this renderer's componentDidUpdate
+  // only exposes prevProps, no prevState, so category-change detection
+  // happens via the pill's setState callback instead).
+  setupCategoryVideo(reload) {
+    const v = this.projVideoRef.current;
+    if (!v) return;
+    v.muted = true;
+    v.loop = true;
+    // Changing the src attribute on an *existing* <video> element doesn't
+    // make the browser pick up the new source by itself -- without this
+    // explicit reload, switching the Proyectos filter kept playing
+    // whatever was already buffered from the previous category (e.g.
+    // going back to Vivienda after viewing Comercial still showed
+    // Comercial's clip).
+    if (reload) v.load();
+    // The <video> now carries the HTML `autoplay` attribute (mobile
+    // browsers only reliably autoplay-without-a-gesture when it's present
+    // at parse time, not from a scripted .play() call later) -- so for
+    // reduced-motion users we have to explicitly pause what the browser
+    // just started on its own, instead of simply not calling play().
+    if (this.motionReduced) { v.pause(); return; }
+    v.play().catch(() => {});
   }
   heroTick() {
     if (this.heroReduced || this.state.view !== -1) return;
@@ -857,11 +855,12 @@ class Component extends DCLogic {
           // instant), so you'd briefly see the wrong clip running.
           const v = this.projVideoRef.current;
           if (v) v.pause();
-          this.setState({ projFilter: f }, () => this.setupCategoryVideo(true));
+          if (this.videoObserver) { this.videoObserver.disconnect(); this.videoObserver = null; }
+          this.setState({ projFilter: f, projVideoArmed: true }, () => this.setupCategoryVideo(true));
         },
         bg: filter === f ? '#65683F' : '#F8F3E9', fg: filter === f ? '#F3EBDD' : '#65683F'
       })),
-      catProjects, catHasVideo: !!catVideo, catVideoSrc: catVideo ? catVideo.src : '', catVideoPoster: catVideo ? catVideo.poster : '',
+      catProjects, catHasVideo: !!catVideo, catVideoSrc: (s.projVideoArmed && catVideo) ? catVideo.src : '', catVideoPoster: catVideo ? catVideo.poster : '',
       svcPanels: this.services.map((sv, i) => {
         const active = i === s.svcActive;
         return { id: sv.id, name: sv.name, desc: sv.desc, bg: sv.bg, fgDim: sv.fgDim,
