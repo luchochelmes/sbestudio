@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F3EBDD">
-<title>SB — Diseño de interiores | Portfolio en Argentina</title>
-<meta name="description" content="Portfolio de SB, estudiante de Diseño de Interiores en Argentina. Proyectos residenciales y comerciales en Buenos Aires, Rosario y Córdoba, con un método propio basado en moodboards, materiales nobles y acompañamiento personal en obra.">
+<title>Diseño de interiores en Córdoba | SB Diseño interiorista</title>
+<meta name="description" content="Diseño de interiores en Córdoba, Argentina: interiorismo integral, reformas y asesoría para viviendas y locales. Conocé los proyectos y reservá tu consulta.">
 <link rel="canonical" href="https://sbestudio.vercel.app/" id="canonical-link">
 <meta property="og:site_name" content="SB — Diseño de interiores">
-<meta property="og:title" content="SB — Diseño de interiores | Portfolio en Argentina">
-<meta property="og:description" content="Portfolio de diseño de interiores: proyectos residenciales y comerciales, proceso de trabajo y contacto.">
+<meta property="og:title" content="Diseño de interiores en Córdoba | SB Diseño interiorista">
+<meta property="og:description" content="Interiorismo integral, reformas y asesoría para viviendas y locales en Córdoba. Proyectos, proceso de trabajo y contacto.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://sbestudio.vercel.app/" id="og-url">
 <meta property="og:image" content="https://sbestudio.vercel.app/uploads/cuarto-cordoba-portada.jpg" id="og-image">
 <meta property="og:image:alt" content="SB — Diseño de interiores">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SB — Diseño de interiores | Portfolio en Argentina" id="twitter-title">
-<meta name="twitter:description" content="Portfolio de diseño de interiores: proyectos residenciales y comerciales, proceso de trabajo y contacto." id="twitter-description">
+<meta name="twitter:title" content="Diseño de interiores en Córdoba | SB Diseño interiorista" id="twitter-title">
+<meta name="twitter:description" content="Interiorismo integral, reformas y asesoría para viviendas y locales en Córdoba. Proyectos, proceso de trabajo y contacto." id="twitter-description">
 <meta name="twitter:image" content="https://sbestudio.vercel.app/uploads/cuarto-cordoba-portada.jpg" id="twitter-image">
 <link rel="icon" type="image/x-icon" href="/uploads/favicon.ico">
 <link rel="icon" type="image/png" sizes="512x512" href="/uploads/favicon.png">
@@ -41,7 +41,7 @@
   "email": "mailto:selesbodio10@gmail.com",
   "url": "https://sbestudio.vercel.app/",
   "image": "https://sbestudio.vercel.app/uploads/sb-ella.jpg",
-  "address": { "@type": "PostalAddress", "addressCountry": "AR" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Córdoba", "addressCountry": "AR" },
   "knowsAbout": ["Diseño de interiores", "Moodboards", "Materiales", "Reformas", "Interiorismo comercial"]
 }
 </script>
@@ -680,8 +680,8 @@ class Component extends DCLogic {
   }
   slugFor(v) { return v >= 0 ? this.projects[v].slug : null; }
   pathFor(v) { return v >= 0 ? ('/proyectos/' + this.slugFor(v)) : '/'; }
-  titleFor(v) { return v >= 0 ? (this.projects[v].name + ' — SB — Diseño de interiores') : 'SB — Diseño de interiores | Portfolio en Argentina'; }
-  descFor(v) { return v >= 0 ? this.projects[v].lead : 'Portfolio de SB, estudiante de Diseño de Interiores en Argentina. Proyectos residenciales y comerciales en Buenos Aires, Rosario y Córdoba, con un método propio basado en moodboards, materiales nobles y acompañamiento personal en obra.'; }
+  titleFor(v) { return v >= 0 ? (this.projects[v].name + ' | Diseño de interiores en Córdoba, SB') : 'Diseño de interiores en Córdoba | SB Diseño interiorista'; }
+  descFor(v) { return v >= 0 ? this.projects[v].lead : 'Diseño de interiores en Córdoba, Argentina: interiorismo integral, reformas y asesoría para viviendas y locales. Conocé los proyectos y reservá tu consulta.'; }
   syncHeadMeta(v) {
     const SITE = 'https://sbestudio.vercel.app';
     const title = this.titleFor(v);
